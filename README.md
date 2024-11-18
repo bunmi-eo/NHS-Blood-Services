@@ -1,5 +1,13 @@
 # group 6 - README.md
 
+## Naming Conventions
+- **Classes** - PascalCase
+- **Methods** - camelCase
+- **Variables** - camelCase
+- **Constants** - UPPERCASE
+
+**[!]** Use kebab casing for SQL table names and columns.
+
 ## File Structure
 - `src/main/java/repositories` - Contains all the repository classes (for database interaction)
 - `src/main/java/logic` - Contains all the service classes (for business logic)
@@ -41,6 +49,7 @@
     
     CREATE TABLE diseases (
     disease_ID bigint NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    code bigint,
     name text,
     description text,
     created TIMESTAMP DEFAULT CURRENT_TIMESTAMP
