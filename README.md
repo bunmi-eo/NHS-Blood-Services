@@ -17,10 +17,11 @@
 ## Database Schema
     CREATE TABLE users (
     user_ID bigint NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    email text,
-    password text,
-    salt text,
-    nhs_number bigint,
+    email text NOT NULL,
+    password text NOT NULL,
+    salt text NOT NULL,
+    name text NOT NULL,
+    nhs_number bigint NOT NULL,
     is_staff boolean,
     created TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     ) ENGINE INNODB;
