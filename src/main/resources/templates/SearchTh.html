@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Donors</title>
+    <script>
+        function searchDonors() {
+            const query = document.getElementById('searchInput').value;
+            fetch(`/search?name=${query}`)
+                .then(response => response.json())
+                .then(data => {
+                    let suggestions = document.getElementById('suggestions');
+                    suggestions.innerHTML = '';
+                    data.forEach(donor => {
+                        let option = document.createElement('option');
+                        option.value = donor.name;
+                        suggestions.appendChild(option);
+                    });
+                });
+        }
+    </script>
+</head>
+<body>
+<h1>Search for Donor</h1>
+<input type="text" id="searchInput" onkeyup="searchDonors()" list="suggestions" placeholder="Type donor name...">
+<datalist id="suggestions">
+    <option th:each="donor : ${donors}" th:value="${donor.name}"></option>
+</datalist>
+</body>
+</html>
+<!-- I am planning on creating a page for a website that has a search bar allowing users to search through my database by donor name for the donorID. I want to use thymeleaf jpa and spring boot when creating it. I also want the page to query the database after every letter the user types and suggest donors names begginning with those letters.-->
