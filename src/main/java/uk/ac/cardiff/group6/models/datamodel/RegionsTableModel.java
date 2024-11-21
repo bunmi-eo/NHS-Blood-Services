@@ -1,21 +1,23 @@
 package uk.ac.cardiff.group6.models.datamodel;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.time.LocalDate;
-
 @Entity
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@Table(name = "regions")
 public class RegionsTableModel {
-    @Id
-    private long regionID;
-    private long countryID;
-    private String regionName;
+    private @Id @GeneratedValue int regionId;
+
+    // Foreign key to the country table
+    @ManyToOne
+    @JoinColumn(name = "countryId", referencedColumnName = "countryId")
+    private CountryTableModel country;
+
+    private @Lob String regionName;
 }
