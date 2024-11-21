@@ -23,9 +23,9 @@
 <body>
 <h1>Search for Donor</h1>
 <input type="text" id="searchInput" onkeyup="searchDonors()" list="suggestions" placeholder="Type donor name...">
-<datalist id="suggestions">
-    <option th:each="donor : ${donors}" th:value="${donor.name}"></option>
+<datalist id="suggestions" name="suggestions">
 </datalist>
+
 </body>
 </html>
 <!-- I am planning on creating a page for a website that has a search bar allowing users to search through my database by donor name for the donorID. I want to use thymeleaf jpa and spring boot when creating it. I also want the page to query the database after every letter the user types and suggest donors names begginning with those letters.-->
