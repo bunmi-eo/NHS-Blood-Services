@@ -1,8 +1,9 @@
-package Controllers;
+package uk.ac.cardiff.group6.Controllers;
 
-import Repository.SearchRepository;
+import uk.ac.cardiff.group6.Repository.SearchRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -20,7 +21,9 @@ public class SearchController {
     }
 
     @GetMapping("/searchPage")
-    public String getSearchPage() {
+    public String getSearchPage(Model model) {
+        List<String> users = searchRepository.findAllUsers();
+        model.addAttribute("users", users);
         return "SearchTh";
     }
 }

@@ -1,4 +1,4 @@
-package Entities;
+package uk.ac.cardiff.group6.Entities;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;

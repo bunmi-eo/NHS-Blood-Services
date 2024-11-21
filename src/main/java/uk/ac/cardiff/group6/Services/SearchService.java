@@ -1,6 +1,6 @@
-package Services;
+package uk.ac.cardiff.group6.Services;
 
-import Repository.SearchRepository;
+import uk.ac.cardiff.group6.Repository.SearchRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
