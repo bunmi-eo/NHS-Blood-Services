@@ -1,28 +1,53 @@
 <!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/html">
+
 <head>
 
-    <!-- DO NOT REMOVE COMMENTS W/O ASKING X
-    <link th:fragment="bootstrap-css"
-          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-          rel="stylesheet"
-          integrity="sha384-
-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM"
-          crossorigin="anonymous">
-    <meta charset="UTF-8">
-    -->
+    <title>Alert Form</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/5.3.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="alerts.css">
 
-
-    <title>Title</title>
 </head>
-<body>
 
+<body>
+<header class="main-header">
+    <div class="header-top">
+
+        <div class="logo">
+            <img src="logo.png" alt="Logo" class="logo-img">
+            <div class="company-name">NHS WALES</div>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" placeholder="Search...">
+            <button type="submit">Search</button>
+        </div>
+
+        <div class="user-actions">
+            <a href="#" class="login-btn">Login</a>
+            <a href="#" class="register-btn">Register</a>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <a href="#">NHS WALES</a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+</header>
 
 <form action="/alertsform" method="post">
     <div class="mb-3">
         <label class="form-label" for="alert-name">Alert Name:</label>
         <input class="form-control" id="alert-name" name="alert-name" placeholder="alert-name" type="text"/>
     </div>
+
     <div class="mb-3">
         <label class="form-label" for="severity-level">Severity Level:</label>
         <select class="form-control" id="severity-level" name="severity-level" required>
@@ -33,9 +58,19 @@
             <option value="critical">Critical</option>
         </select>
     </div>
+
     <div class="mb-3">
-        <label class="form-label" for="countries">Countries/Regions:</label>
-        <select class="form-control" id="countries" name="countries"  required>
+        <label class="form-label" for="selectionType">Choose Selection Type:</label>
+        <select class="form-control" id="selectionType" name="selectionType" onchange="toggleSelection()">
+            <option value="none" selected>Select an Option</option>
+            <option value="country">Country</option>
+            <option value="region">Region</option>
+        </select>
+    </div>
+
+    <div class="mb-3" id="countrySelect" style="display: none;">
+        <label class="form-label" for="countries">Countries:</label>
+        <select class="form-control" id="countries" name="countries">
             <option value="afghanistan">Afghanistan</option>
             <option value="albania">Albania</option>
             <option value="algeria">Algeria</option>
@@ -208,7 +243,6 @@
             <option value="tajikistan">Tajikistan</option>
             <option value="tanzania">Tanzania</option>
             <option value="thailand">Thailand</option>
-            <option value="timor-leste">Timor-Leste</option>
             <option value="togo">Togo</option>
             <option value="tonga">Tonga</option>
             <option value="trinidad-and-tobago">Trinidad and Tobago</option>
@@ -231,26 +265,57 @@
             <option value="zambia">Zambia</option>
             <option value="zimbabwe">Zimbabwe</option>
         </select>
-
-
     </div>
+
+    <div class="mb-3" id="regionSelect" style="display: none;">
+        <label class="form-label" for="regions">Regions:</label>
+        <select class="form-control" id="regions" name="regions">
+            <option value="north-america">North America</option>
+            <option value="central-america">Central America</option>
+            <option value="south-america">South America</option>
+        </select>
+    </div>
+
     <div class="mb-3">
         <label class="form-label" for="staff-notification">Staff Notification Message:</label>
         <textarea class="form-control" id="staff-notification" name="staff-notification"
-                  placeholder="Provide a message for staff"> </textarea>
+                  placeholder="Provide a message for staff"></textarea>
     </div>
+
     <div class="mb-3">
-        <label class="form-check-label" for="start-date"> Effective Start Date: </label>
+        <label class="form-check-label" for="start-date">Effective Start Date:</label>
         <input type="date" id="start-date" name="start-date" required>
 
-        <label class="form-check-label" for="end-date"> Effective End Date: </label>
+        <label class="form-check-label" for="end-date">Effective End Date:</label>
         <input type="date" id="end-date" name="end-date">
+    </div>
 
-        <div class="mb-3">
-            <button type="submit">Assign Alert</button>
-            <button type="button" onclick="previewAlert()">Preview Alert</button>
-            <button type="reset">Clear Form</button>
-
-        </div>
+    <div class="mb-3">
+        <button type="submit">Assign Alert</button>
+        <button type="button" onclick="previewAlert()">Preview Alert</button>
+        <button type="reset">Clear Form</button>
     </div>
 </form>
+
+<script>
+    function toggleSelection() {
+        const selectionType = document.getElementById("selectionType").value;
+        const countrySelect = document.getElementById("countrySelect");
+        const regionSelect = document.getElementById("regionSelect");
+
+        if (selectionType === "country") {
+            countrySelect.style.display = "block";
+            regionSelect.style.display = "none";
+        } else if (selectionType === "region") {
+            regionSelect.style.display = "block";
+            countrySelect.style.display = "none";
+        } else {
+            countrySelect.style.display = "none";
+            regionSelect.style.display = "none";
+        }
+    }
+</script>
+
+</body>
+
+</html>
