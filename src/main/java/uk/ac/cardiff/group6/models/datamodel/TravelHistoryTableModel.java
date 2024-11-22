@@ -16,12 +16,17 @@ public class TravelHistoryTableModel {
 
     // Foreign key to the user table
     @ManyToOne
-    @JoinColumn(name = "userId", referencedColumnName = "userId")
+    @JoinColumn(name = "userId", referencedColumnName = "userId", nullable = false)
     private UsersTableModel user;
+
+    // Foreign key to the country table
+    @ManyToOne
+    @JoinColumn(name = "countryId", referencedColumnName = "countryId", nullable = true)
+    private CountryTableModel country;
 
     // Foreign key to the region table
     @ManyToOne
-    @JoinColumn(name = "regionId", referencedColumnName = "regionId")
+    @JoinColumn(name = "regionId", referencedColumnName = "regionId", nullable = true)
     private RegionsTableModel region;
 
     private java.sql.Date startDate;

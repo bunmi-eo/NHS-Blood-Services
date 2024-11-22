@@ -52,7 +52,9 @@ Please ensure you configure your application.properties file as follows:
     travel_history_ID bigint NOT NULL AUTO_INCREMENT PRIMARY KEY,
     user_ID bigint,
     FOREIGN KEY (user_ID) REFERENCES users(user_ID),
-    region_ID bigint,
+    country_ID bigint DEFAULT NULL,
+    FOREIGN KEY (country_ID) REFERENCES country(country_ID),
+    region_ID bigint DEFAULT NULL,
     FOREIGN KEY (region_ID) REFERENCES regions(region_ID),
     start_date TIMESTAMP,
     end_date TIMESTAMP
