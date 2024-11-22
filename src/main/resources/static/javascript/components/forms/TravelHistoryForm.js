@@ -9,7 +9,11 @@ class TravelHistoryForm {
             const data = await response.json();
 
             // Render the drop-down
-            document.getElementById(elementId+"-dropdown").innerHTML = TravelHistoryForm.renderDropDown(elementId, data)
+            document.getElementById(elementId+"-dropdown-container").innerHTML = TravelHistoryForm.renderDropDown(elementId, data)
+        }
+        else if (response.status >= 400 && response.status < 500) {
+            // Clear the drop-down
+            document.getElementById(elementId+"-dropdown-container").innerHTML = TravelHistoryForm.renderDropDown(elementId, null)
         }
         else {
             document.getElementById("errors").innerHTML = ErrorFactory.renderBanner(response.status, response.statusText);
@@ -19,20 +23,32 @@ class TravelHistoryForm {
     static renderDropDown(elementId, data = null) {
         // Check if there is no data
         if (data == null) {
+            return `<div id="${elementId}-dropdown-container"></div>`;
+        }
+        else if (data.length === 0) {
+            return `<div id="${elementId}-dropdown-container"></div>`;
+        }
+        else if (data.length === 1) {
             return `
-                <select id="${elementId}-dropdown" name="${elementId}-dropdown">
-                </select>
+                <div id="${elementId}-dropdown-container">
+                    <label for="${elementId}-dropdown-placeholder" class="form-label">Chosen country</label>
+                    <input value="${data[0]['countryName']}" id="${elementId}-dropdown-placeholder" type="text" class="form-control" disabled readonly>
+                    <input value="${data[0]['countryId']}" id="${elementId}-dropdown" type="hidden">
+                </div>
             `
         }
 
         return `
-            <select id="${elementId}-dropdown" name="${elementId}-dropdown">
-                ${data.map((country) => {
-                    return `
-                        <option value="${country['countryId']}">${country['countryName']}</option>
-                    `
-                })}
-            </select>
+            <div id="${elementId}-dropdown-container">
+                <label for="${elementId}-dropdown" class="form-label">Please choose a country</label>
+                <select class="form-select" multiple id="${elementId}-dropdown" name="${elementId}-dropdown">
+                    ${data.map((country) => {
+                        return `
+                            <option value="${country['countryId']}">${country['countryName']}</option>
+                        `
+                    })}
+                </select>
+            </div>
         `
     }
 
@@ -50,7 +66,8 @@ class TravelHistoryForm {
         // Render the form
         document.getElementById(componentElementId).innerHTML += `
             <div class="container-fluid" id="${elementId}">
-                <input id="${elementId}-search" type="text" placeholder="Search for a country" onchange="TravelHistoryForm.searchForCountry('${elementId}')"><br>
+                <label for="${elementId}-search" class="form-label">Search for a country</label>
+                <input id="${elementId}-search" type="text" class="form-control" placeholder="Start typing a country name..." onchange="TravelHistoryForm.searchForCountry('${elementId}')"><br>
                 ${TravelHistoryForm.renderDropDown(elementId)}
             </div>
         `
