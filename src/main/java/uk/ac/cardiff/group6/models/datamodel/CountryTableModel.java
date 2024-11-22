@@ -12,6 +12,6 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Table(name = "country")
 public class CountryTableModel {
-    private @Id @GeneratedValue int countryId;
+    private @Id @GeneratedValue(strategy = GenerationType.IDENTITY) int countryId;
     private @Lob String countryName;
 }

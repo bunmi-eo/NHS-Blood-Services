@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Table(name = "regions")
 public class RegionsTableModel {
-    private @Id @GeneratedValue int regionId;
+    private @Id @GeneratedValue(strategy = GenerationType.IDENTITY) int regionId;
 
     // Foreign key to the country table
     @ManyToOne

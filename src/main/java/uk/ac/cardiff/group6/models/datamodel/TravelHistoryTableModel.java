@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Table(name = "travel_histories")
 public class TravelHistoryTableModel {
-    private @Id @GeneratedValue int travelHistoryId;
+    private @Id @GeneratedValue(strategy = GenerationType.IDENTITY) int travelHistoryId;
 
     // Foreign key to the user table
     @ManyToOne

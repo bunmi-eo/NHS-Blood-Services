@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class UsersTableModel {
-    private @Id @GeneratedValue int userId;
+    private @Id @GeneratedValue(strategy = GenerationType.IDENTITY) int userId;
     private @Lob @Column(nullable=false) String email;
     private @Lob @Column(nullable=false) String password;
     private @Lob @Column(nullable=false) String salt;
