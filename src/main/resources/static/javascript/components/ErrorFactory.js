@@ -1,5 +1,5 @@
-export class ErrorFactory {
-    static renderBanner(code: number, title: string, message: string) {
+class ErrorFactory {
+    static renderBanner(code, title, message) {
         if (code >= 200 && code < 300) {
             return `
                 <div class="alert alert-success" role="alert">

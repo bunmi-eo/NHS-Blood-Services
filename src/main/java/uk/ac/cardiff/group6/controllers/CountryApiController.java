@@ -4,7 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import uk.ac.cardiff.group6.logic.CountryService;
-import uk.ac.cardiff.group6.models.datamodel.CountryTableModel;
+import uk.ac.cardiff.group6.models.web.SearchMasterCountryRegionWeb;
 
 import java.util.List;
 
@@ -19,7 +19,7 @@ public class CountryApiController {
     }
 
     @GetMapping("/search/{countryName}")
-    public List<CountryTableModel> searchCountry(@PathVariable String countryName) {
-        return countryService.searchCountry(countryName);
+    public List<SearchMasterCountryRegionWeb> searchCountry(@PathVariable String countryName) {
+        return countryService.searchMasterCountry(countryName);
     }
 }
