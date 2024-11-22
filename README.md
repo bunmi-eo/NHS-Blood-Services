@@ -22,6 +22,8 @@ Please ensure you configure your application.properties file as follows:
     spring.datasource.username={your username}
     spring.datasource.password={your password}
     spring.datasource.driver-class-name=org.mariadb.jdbc.Driver
+    spring.jpa.hibernate.ddl-auto=update
+    spring.jpa.show-sql=true
 
 ## Database Schema
     CREATE TABLE users (

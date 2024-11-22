@@ -9,8 +9,12 @@ import java.util.List;
 
 @Service
 public class CountryService {
+    private final CountryRepository countryRepository;
+
     @Autowired
-    private CountryRepository countryRepository;
+    public CountryService(CountryRepository countryRepository) {
+        this.countryRepository = countryRepository;
+    }
 
     public List<CountryTableModel> searchCountry(String countryName) {
         // Search for the country in the database

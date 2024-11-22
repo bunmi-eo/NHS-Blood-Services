@@ -14,8 +14,12 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/country")
 public class CountryController {
+    private final CountryService countryService;
+
     @Autowired
-    private CountryService countryService;
+    public CountryController(CountryService countryService) {
+        this.countryService = countryService;
+    }
 
     @GetMapping("/search")
     public List<CountryTableModel> searchCountry(@RequestParam(name="name") String countryName) {
