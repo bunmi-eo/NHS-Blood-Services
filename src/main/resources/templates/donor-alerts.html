@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="">
+<head>
+    <title>Donor Alerts</title>
+</head>
+<body>
+<h1>Donor Alerts</h1>
+<table>
+    <thead>
+    <tr>
+        <th>Region</th>
+        <th>Country</th>
+        <th>Region Alerts</th>
+        <th>Country Alerts</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="alert : ${alerts}">
+        <td th:text="${alert['region']}"></td>
+        <td th:text="${alert['country']}"></td>
+        <td>
+            <ul>
+                <li th:each="regionAlert : ${alert['regionAlerts']}"
+                    th:text="'Disease: ' + regionAlert.disease.name + ', Level: ' + regionAlert.alertLevel">
+                </li>
+            </ul>
+        </td>
+        <td>
+            <ul>
+                <li th:each="countryAlert : ${alert['countryAlerts']}"
+                    th:text="'Disease: ' + countryAlert.disease.name + ', Level: ' + countryAlert.alertLevel">
+                </li>
+            </ul>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

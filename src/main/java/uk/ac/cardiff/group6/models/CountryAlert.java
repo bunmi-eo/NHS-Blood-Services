@@ -1,41 +1,34 @@
 package uk.ac.cardiff.group6.models;
 
-import lombok.Getter;
+import jakarta.persistence.*;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.sql.Timestamp;
 
-@Getter
+
+@Entity
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Table(name = "country_alerts")
 public class CountryAlert {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long countryAlertId;
 
-    // Getters and setters
-    private Long countryAlertID;
-    private Long countryID;
-    private Long diseaseID;
+    @ManyToOne
+    @JoinColumn(name = "country_ID")
+    private Country country;
+
+    @ManyToOne
+    @JoinColumn(name = "disease_ID")
+    private Disease disease;
+
     private Integer alertLevel;
+
+    @Column(insertable = false, updatable = false)
     private Timestamp created;
-    private String countryName;
-
-    public void setCountryAlertID(Long countryAlertID) {
-        this.countryAlertID = countryAlertID;
-    }
-
-    public void setCountryID(Long countryID) {
-        this.countryID = countryID;
-    }
-
-    public void setDiseaseID(Long diseaseID) {
-        this.diseaseID = diseaseID;
-    }
-
-    public void setAlertLevel(Integer alertLevel) {
-        this.alertLevel = alertLevel;
-    }
-
-    public void setCreated(Timestamp created) {
-        this.created = created;
-    }
-
-    public void setCountryName(String countryName) {
-        this.countryName = countryName;
-    }
 }
