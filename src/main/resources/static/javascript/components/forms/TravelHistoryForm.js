@@ -138,7 +138,7 @@ class TravelHistoryForm {
 
             // Add the data to the data array
             data.push({
-                countryId: document.getElementById(elementId+"-dropdown").value,
+                countryId: Number(document.getElementById(elementId+"-dropdown").value),
                 regionId: null,
                 startDate: document.getElementById(elementId+"-startDate").value,
                 endDate: document.getElementById(elementId+"-endDate").value

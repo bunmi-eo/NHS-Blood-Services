@@ -23,8 +23,6 @@ class TravelQuestionnaire {
 
         // Compile the data from the form
         let data = travelHistoryForm.compileData();
-        
-        console.log(data)
 
         // Check if the data is null
         if (data === null) {
@@ -37,7 +35,7 @@ class TravelQuestionnaire {
                 headers: {
                     "Content-Type": "application/json",
                 },
-                body: JSON.stringify(data)
+                body: JSON.stringify({"data": data})
             });
 
             // Check if the response is OK
