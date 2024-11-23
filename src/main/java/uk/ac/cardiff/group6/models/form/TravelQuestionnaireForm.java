@@ -2,18 +2,20 @@ package uk.ac.cardiff.group6.models.form;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
-import org.springframework.lang.Nullable;
+import lombok.NoArgsConstructor;
 
 import java.util.List;
 
 @Data
 @AllArgsConstructor
+@NoArgsConstructor
 public class TravelQuestionnaireForm {
     private List<TravelArea> data;
 
     @Data
     @AllArgsConstructor
-    public class TravelArea {
+    @NoArgsConstructor
+    public static class TravelArea {
         private Integer countryId;
         private Integer regionId;
         private java.sql.Date startDate;

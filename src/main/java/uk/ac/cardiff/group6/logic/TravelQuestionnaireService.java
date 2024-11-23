@@ -37,7 +37,7 @@ public class TravelQuestionnaireService {
         // Loop through the questionnaire data and save it individually database
         body.getData().forEach(data -> {
             // Check if the object already exists in the database
-            if (travelHistoryRepository.checkIfExists(data) != 0) {
+            if (travelHistoryRepository.checkIfExists(data) == 0) {
                 // Get the object for the user
                 var userResponse = userRepository.findById(1); //TODO: Change this to the actual user id
                 UsersTableModel user = userResponse.orElseThrow(() -> new RuntimeException("User not found"));

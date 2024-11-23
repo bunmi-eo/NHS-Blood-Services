@@ -5,8 +5,6 @@ import org.springframework.web.bind.annotation.*;
 import uk.ac.cardiff.group6.logic.TravelQuestionnaireService;
 import uk.ac.cardiff.group6.models.form.TravelQuestionnaireForm;
 
-import java.util.List;
-
 @RestController
 @RequestMapping("/api/questionnaire")
 public class TravelQuestionnaireApiController {
