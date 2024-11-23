@@ -87,7 +87,8 @@ class TravelHistoryForm {
      */
     renderForm(componentElementId) {
         // Variable that holds the add button
-        const addButton = `<button id="${componentElementId}-button" class="btn btn-primary" onclick="travelHistoryForm.renderForm('${componentElementId}')">Add Another Country</button>`;
+        const addButton = `<div class="text-center" id="${componentElementId}-button">
+<button class="btn btn-primary" onclick="travelHistoryForm.renderForm('${componentElementId}')">Add Another Country</button></div>`;
 
         // Remove the add button the current form
         if (document.getElementById(componentElementId+"-button") !== null) {
@@ -129,6 +130,12 @@ class TravelHistoryForm {
 
         // Loop through each elementId
         for (const elementId of this.elementIds) {
+            // Check if the countryId drop down exists
+            if (document.getElementById(elementId+"-dropdown") === null) {
+                document.getElementById(elementId + "-error").innerHTML = ErrorFactory.renderBanner(400, "Please select a country.");
+                return null;
+            }
+
             // Add the data to the data array
             data.push({
                 countryId: document.getElementById(elementId+"-dropdown").value,

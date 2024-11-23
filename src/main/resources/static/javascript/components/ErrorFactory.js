@@ -1,4 +1,10 @@
 class ErrorFactory {
+    /**
+     * Renders a banner based on the code and message provided.
+     * @param code The status code
+     * @param message The message to display
+     * @returns {string} The HTML to render the banner
+     */
     static renderBanner(code, message) {
         if (code >= 200 && code < 300) {
             return `

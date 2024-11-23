@@ -17,10 +17,13 @@
         <div class="alert alert-info" role="alert">
             If you have no travel history, you can skip this form.
         </div>
-        <div id="errors"></div>
-        <h1>Travel Questionnaire</h1>
-        <div id="country-select"></div>
-        <div id="submit-button"></div>
+        <h1 class="h1 text-center">Travel Questionnaire</h1>
+        <div id="country-select"></div><br>
+        <div class="container-md rounded p-4 bg-light text-center">
+            <div id="errors"></div>
+            <h6 class="h6">By submitting this form, you confirm that the information provided is accurate and complete to the best of your knowledge.</h6>
+            <button id="questionnaire-submit" class="btn btn-primary" onclick="TravelQuestionnaire.submitForm()">Submit Questionnaire</button>
+        </div>
     </div>
 </body>
 </html>
