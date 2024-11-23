@@ -1,7 +1,15 @@
+/**
+ * Class that handles the rendering of the Travel History Form
+ */
 class TravelHistoryForm {
     // List of Element IDs
     elementIds = [];
 
+    /**
+     * Searches for a country based on the input value
+     * @param elementId The elementId of the form
+     * @returns {Promise<void>} The data to render in the drop-down
+     */
     static async searchForCountry(elementId) {
         const response = await fetch(`/api/country/search/${document.getElementById(elementId+"-search").value}`);
 
@@ -20,6 +28,12 @@ class TravelHistoryForm {
         }
     }
 
+    /**
+     * Renders a drop-down for the user to select a country
+     * @param elementId The elementId of the form
+     * @param data The data to render in the drop-down
+     * @returns {string} The HTML to render the drop-down
+     */
     static renderDropDown(elementId, data = null) {
         // Check if there is no data
         if (data == null) {
@@ -55,15 +69,22 @@ class TravelHistoryForm {
         `
     }
 
+    /**
+     * Deletes a form
+     * @param elementId The elementId of the form to delete
+     */
     deleteForm(elementId) {
         // Remove the elementId from the list of elementIds
         this.elementIds = this.elementIds.filter((id) => id !== elementId);
 
         // Remove the form
         document.getElementById(elementId).remove();
-
     }
 
+    /**
+     * Creates a new form
+     * @param componentElementId The elementId of the component to render the form in
+     */
     renderForm(componentElementId) {
         // Variable that holds the add button
         const addButton = `<button id="${componentElementId}-button" class="btn btn-primary" onclick="travelHistoryForm.renderForm('${componentElementId}')">Add Another Country</button>`;
@@ -79,9 +100,11 @@ class TravelHistoryForm {
         // Add the elementId to the list of elementIds
         this.elementIds.push(elementId);
 
-        // Render the form
+        // append the form to the componentElement
+        // - Learnt about insertAdjacentHTML from https://stackoverflow.com/questions/7327056/appending-html-string-to-the-dom
         document.getElementById(componentElementId).insertAdjacentHTML('beforeend', `
-            <div class="container-md rounded p-4 bg-light" id="${elementId}">
+            <div id="${elementId}"><div class="container-md rounded p-4 bg-light">
+                <div id="${elementId}-error"></div>
                 <label for="${elementId}-search" class="form-label">Search For A Country</label>
                 <input id="${elementId}-search" type="text" class="form-control" placeholder="Start typing a country name..." onchange="TravelHistoryForm.searchForCountry('${elementId}')"><br>
                 ${TravelHistoryForm.renderDropDown(elementId)}<br>
@@ -90,8 +113,65 @@ class TravelHistoryForm {
                 <label for="${elementId}-endDate" class="form-label">Departure Date</label>
                 <input id="${elementId}-endDate" class="form-control" type="date" /><br>
                 <button class="btn btn-danger" onclick="travelHistoryForm.deleteForm('${elementId}')">Remove Entry</button>
-            </div><br>
+            </div><br></div>
             ${addButton}
         `);
+    }
+
+    /**
+     * Compiles all the data from the forms into a single object, while also validating the data
+     */
+    compileData() {
+        let data = [];
+
+        // Clear global errors
+        document.getElementById("errors").innerHTML = "";
+
+        // Loop through each elementId
+        for (const elementId of this.elementIds) {
+            // Add the data to the data array
+            data.push({
+                countryId: document.getElementById(elementId+"-dropdown").value,
+                regionId: null,
+                startDate: document.getElementById(elementId+"-startDate").value,
+                endDate: document.getElementById(elementId+"-endDate").value
+            });
+
+            // Clear the form's error data
+            document.getElementById(elementId+"-error").innerHTML = "";
+
+            // Check if the countryId is empty
+            if (data[data.length-1].countryId === "") {
+                document.getElementById(elementId+"-error").innerHTML = ErrorFactory.renderBanner(400, "Please select a country.");
+                return null;
+            }
+            // Check if the startDate is empty
+            else if (data[data.length-1].startDate === "") {
+                document.getElementById(elementId+"-error").innerHTML = ErrorFactory.renderBanner(400, "Please enter an arrival date.");
+                return null;
+            }
+            // Check if the endDate is empty
+            else if (data[data.length-1].endDate === "") {
+                document.getElementById(elementId+"-error").innerHTML = ErrorFactory.renderBanner(400, "Please enter a departure date.");
+                return null;
+            }
+            // Check if the startDate is after the endDate
+            else if (data[data.length-1].startDate > data[data.length-1].endDate) {
+                document.getElementById(elementId + "-error").innerHTML = ErrorFactory.renderBanner(400, "The arrival date cannot be after the departure date.");
+                return null;
+            }
+            // Check if the startDate is in the future
+            else if (data[data.length-1].startDate > new Date().toISOString().split('T')[0]) {
+                document.getElementById(elementId + "-error").innerHTML = ErrorFactory.renderBanner(400, "The arrival date cannot be in the future.");
+                return null;
+            }
+            // Check if the endDate is in the future
+            else if (data[data.length-1].endDate > new Date().toISOString().split('T')[0]) {
+                document.getElementById(elementId + "-error").innerHTML = ErrorFactory.renderBanner(400, "The departure date cannot be in the future.");
+                return null;
+            }
+        }
+
+        return data;
     }
 }
