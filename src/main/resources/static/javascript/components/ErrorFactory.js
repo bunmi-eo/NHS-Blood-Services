@@ -24,6 +24,13 @@ class ErrorFactory {
                 </div>
             `
         }
+        else if (code === 1000) {
+            return `
+                <div class="alert alert-warning" role="alert">
+                    ${message}
+                </div>
+            `
+        }
         else {
             return `
                 <div class="alert alert-danger" role="alert">
