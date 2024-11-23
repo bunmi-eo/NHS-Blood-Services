@@ -20,6 +20,6 @@ public class CountryApiController {
 
     @GetMapping("/search/{countryName}")
     public List<CountryTableModel> searchCountry(@PathVariable String countryName) {
-        return countryService.searchMasterCountry(countryName);
+        return countryService.searchForCountry(countryName);
     }
 }

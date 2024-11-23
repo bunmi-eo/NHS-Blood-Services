@@ -16,7 +16,7 @@ public class CountryService {
         this.countryRepository = countryRepository;
     }
 
-    public List<CountryTableModel> searchMasterCountry(String countryName) {
+    public List<CountryTableModel> searchForCountry(String countryName) {
         // Search for the country in the database
         return countryRepository.searchCountryByName(countryName);
     }
