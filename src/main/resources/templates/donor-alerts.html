@@ -2,10 +2,10 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="">
 <head>
     <title>Donor Alerts</title>
-    <!-- Add Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Link to external CSS file -->
     <link href="DonorAlertStyle.css" rel="stylesheet">
+    <!-- Add Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
 <div class="container">
@@ -18,19 +18,15 @@
         <thead>
         <tr>
             <th>Country</th>
-            <th>Country Alert</th>
+            <th>Disease</th>
+            <th>Alert Level</th>
         </tr>
         </thead>
         <tbody>
         <tr th:each="alert : ${alerts}">
             <td th:text="${alert['country']}"></td>
-            <td>
-                <ul>
-                    <li th:if="${alert['countryAlerts'] != null && alert['countryAlerts'].size() > 0}"
-                        th:text="|Disease: ${alert['countryAlerts'][0].disease.name}, Level: ${alert['countryAlerts'][0].alertLevel}|">
-                    </li>
-                </ul>
-            </td>
+            <td th:text="${alert['countryAlerts'] != null && alert['countryAlerts'].size() > 0 ? alert['countryAlerts'][0].disease.name : ''}"></td>
+            <td th:text="${alert['countryAlerts'] != null && alert['countryAlerts'].size() > 0 ? alert['countryAlerts'][0].alertLevel : ''}"></td>
         </tr>
         </tbody>
     </table>
@@ -41,7 +37,8 @@
         <thead>
         <tr>
             <th>Region</th>
-            <th>Region Alert</th>
+            <th>Disease</th>
+            <th>Alert Level</th>
         </tr>
         </thead>
         <tbody>
@@ -50,7 +47,14 @@
             <td>
                 <ul>
                     <li th:each="regionAlert : ${alert['regionAlerts']}"
-                        th:text="|Disease: ${regionAlert.disease.name}, Level: ${regionAlert.alertLevel}|">
+                        th:text="${regionAlert.disease.name}">
+                    </li>
+                </ul>
+            </td>
+            <td>
+                <ul>
+                    <li th:each="regionAlert : ${alert['regionAlerts']}"
+                        th:text="${regionAlert.alertLevel}">
                     </li>
                 </ul>
             </td>

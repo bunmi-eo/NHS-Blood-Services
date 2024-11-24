@@ -1,11 +1,21 @@
 /* Global Styling */
 body {
-    background-color: #f8f9fa;
+    background-color: #E9ECEF;
     margin: 20px;
 }
 
 /* Headers */
-h1, h2 {
+/* Headers */
+h1 {
+    text-align: center;
+    margin: auto;
+    color: #343a40;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+h2 {
     text-align: center;
     margin-bottom: 20px;
     color: #343a40;
@@ -34,3 +44,4 @@ li {
     padding: 5px 10px;
     border-radius: 5px;
 }
+
