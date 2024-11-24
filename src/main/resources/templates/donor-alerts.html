@@ -21,14 +21,14 @@
         <td>
             <ul>
                 <li th:each="regionAlert : ${alert['regionAlerts']}"
-                    th:text="'Disease: ' + regionAlert.disease.name + ', Level: ' + regionAlert.alertLevel">
+                    th:text="|Disease: ${regionAlert.disease.name}, Level: ${regionAlert.alertLevel}|">
                 </li>
             </ul>
         </td>
         <td>
             <ul>
                 <li th:each="countryAlert : ${alert['countryAlerts']}"
-                    th:text="'Disease: ' + countryAlert.disease.name + ', Level: ' + countryAlert.alertLevel">
+                    th:text="|Disease: ${countryAlert.disease.name}, Level: ${countryAlert.alertLevel}|">
                 </li>
             </ul>
         </td>
