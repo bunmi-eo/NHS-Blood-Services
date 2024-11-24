@@ -2,38 +2,64 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="">
 <head>
     <title>Donor Alerts</title>
+    <!-- Add Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Link to external CSS file -->
+    <link href="DonorAlertStyle.css" rel="stylesheet">
 </head>
 <body>
-<h1>Donor Alerts</h1>
-<table>
-    <thead>
-    <tr>
-        <th>Region</th>
-        <th>Country</th>
-        <th>Region Alerts</th>
-        <th>Country Alerts</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="alert : ${alerts}">
-        <td th:text="${alert['region']}"></td>
-        <td th:text="${alert['country']}"></td>
-        <td>
-            <ul>
-                <li th:each="regionAlert : ${alert['regionAlerts']}"
-                    th:text="|Disease: ${regionAlert.disease.name}, Level: ${regionAlert.alertLevel}|">
-                </li>
-            </ul>
-        </td>
-        <td>
-            <ul>
-                <li th:each="countryAlert : ${alert['countryAlerts']}"
-                    th:text="|Disease: ${countryAlert.disease.name}, Level: ${countryAlert.alertLevel}|">
-                </li>
-            </ul>
-        </td>
-    </tr>
-    </tbody>
-</table>
+<div class="container">
+    <!-- Page Title -->
+    <h1>Donor Alerts</h1>
+
+    <!-- Country Alerts Section -->
+    <h2>Countries Visited</h2>
+    <table class="table table-striped table-hover">
+        <thead>
+        <tr>
+            <th>Country</th>
+            <th>Country Alert</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="alert : ${alerts}">
+            <td th:text="${alert['country']}"></td>
+            <td>
+                <ul>
+                    <li th:if="${alert['countryAlerts'] != null && alert['countryAlerts'].size() > 0}"
+                        th:text="|Disease: ${alert['countryAlerts'][0].disease.name}, Level: ${alert['countryAlerts'][0].alertLevel}|">
+                    </li>
+                </ul>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <!-- Region Alerts Section -->
+    <h2>Regions Visited</h2>
+    <table class="table table-striped table-hover">
+        <thead>
+        <tr>
+            <th>Region</th>
+            <th>Region Alert</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="alert : ${alerts}">
+            <td th:text="${alert['region']}"></td>
+            <td>
+                <ul>
+                    <li th:each="regionAlert : ${alert['regionAlerts']}"
+                        th:text="|Disease: ${regionAlert.disease.name}, Level: ${regionAlert.alertLevel}|">
+                    </li>
+                </ul>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Add Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
