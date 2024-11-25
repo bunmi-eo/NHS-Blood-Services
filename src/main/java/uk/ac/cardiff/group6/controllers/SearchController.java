@@ -1,4 +1,4 @@
-package uk.ac.cardiff.group6.Controllers;
+package uk.ac.cardiff.group6.controllers;
 
 import uk.ac.cardiff.group6.Repository.SearchRepository;
 import org.springframework.beans.factory.annotation.Autowired;
