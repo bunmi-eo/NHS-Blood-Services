@@ -1,10 +1,6 @@
-/* Delete test region alerts */
-DELETE FROM region_alerts
-WHERE region_alert_id IN (2);
-
-/* Delete test country alerts */
-DELETE FROM country_alerts
-WHERE country_alert_id IN (1);
+/* Delete disease alerts */
+DELETE FROM disease_alerts
+WHERE disease_alerts_id IN (1, 2);
 
 /* Delete test symptoms */
 DELETE FROM disease_symptoms

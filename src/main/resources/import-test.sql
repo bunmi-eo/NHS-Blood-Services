@@ -28,12 +28,7 @@ INSERT INTO disease_symptoms
 (disease_symptom_id, disease_id, symptom)
 VALUES (1, 1, 'Test'), (2, 1, 'Testing');
 
-/* Create test country alerts */
-INSERT INTO country_alerts
-(country_alert_id, country_id, disease_id, alert_level, created)
-VALUES (1, 1, 1, 1, CURRENT_DATE);
-
-/* Create test region alerts */
-INSERT INTO region_alerts
-(region_alert_id, region_id, disease_id, alert_level, created)
-VALUES (2, 2, 1, 1, CURRENT_DATE);
+/* Create test disease alerts */
+INSERT INTO disease_alerts
+(disease_alerts_id, alert_level, created, end_date, start_date, country_id, disease_id, region_id)
+VALUES (1, 1, CURRENT_DATE, null, '2020-03-15', 1, 1, null), (2, 1, CURRENT_DATE, null, '2020-01-02', null, 1, 2);
