@@ -38,3 +38,6 @@ out/
 
 ### Mac System Files ###
 .DS_Store
+
+### Spring Boot ###
+src/main/resources/application.properties
