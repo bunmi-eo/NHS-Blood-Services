@@ -76,3 +76,14 @@ CREATE TABLE region_alerts(
                               alert_level integer,
                               created TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE INNODB;
+
+CREATE TABLE alerts (
+                        id BIGINT AUTO_INCREMENT PRIMARY KEY,
+                        alert_name VARCHAR(255),
+                        severity_level VARCHAR(50),
+                        selection_type VARCHAR(50),
+                        selected_location VARCHAR(255),
+                        staff_notification_message TEXT,
+                        effective_start_date VARCHAR(50),
+                        effective_end_date VARCHAR(50)
+) ENGINE INNODB;
