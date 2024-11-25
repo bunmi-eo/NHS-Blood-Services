@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NHS Blood Service</title>
+</head>
+
+<div class="container">
+
+    <h1>NHS Wales Blood Service</h1>
+    <h2>Enter the new disease information</h2>
+
+    <form action="/Disease" method="post">
+<!--
+        <input th:name="${_csrf.parameterName}"
+               th:type="hidden"
+               th:value="${_csrf.token}"/>
+
+        <input th:field="*{id}" th:value="0" type="hidden"/>-->
+
+
+        <div class="addDisease">
+            <label class="form-label" for="name" >Name:</label>
+            <input class="form-control"  id="name" placeholder="Disease Name" type="text"/>
+
+
+        </div>
+
+        <div class="addDisease">
+            <label class="form-label" for="description">Description:</label>
+            <input class="form-control" id="description" placeholder="Description" type="text"/>
+        </div>
+
+        <div class="addDisease">
+
+            <button class="btn btn-primary">Submit</button>
+        </div>
+
+        <div>
+            <div class="addDisease">
+                <a class="btn btn-primary" href="/">Cancel</a>
+            </div>
+        </div>
+
+    </form>
+
+
+</div>
+
+</body>
+</html>
