@@ -1,9 +1,8 @@
 package uk.ac.cardiff.group6.logic;
 
 import org.springframework.stereotype.Service;
-import uk.ac.cardiff.group6.models.*;
-import uk.ac.cardiff.group6.repositories.CountryAlertRepository;
-import uk.ac.cardiff.group6.repositories.RegionAlertRepository;
+import uk.ac.cardiff.group6.models.datamodel.CountryAlertsTableModel;
+import uk.ac.cardiff.group6.models.datamodel.TravelHistoryTableModel;
 import uk.ac.cardiff.group6.repositories.TravelHistoryRepository;
 
 import java.util.ArrayList;
@@ -27,18 +26,18 @@ public class DonorAlertService {
     }
 
     public List<Map<String, Object>> getDonorAlerts(Long userId) {
-        List<TravelHistory> travelHistories = travelHistoryRepository.findByUserUserId(userId);
+        List<TravelHistoryTableModel> travelHistories = travelHistoryRepository.findByUserUserId(userId);
 
         List<Map<String, Object>> result = new ArrayList<>();
 
-        for (TravelHistory history : travelHistories) {
+        for (TravelHistoryTableModel history : travelHistories) {
             Map<String, Object> alertDetails = new HashMap<>();
 
-            Region region = history.getRegion();
-            Country country = region.getCountry();
+            var region = history.getRegion();
+            var country = region.getCountry();
 
-            List<RegionAlert> regionAlerts = regionAlertRepository.findByRegionRegionId(region.getRegionId());
-            List<CountryAlert> countryAlerts = countryAlertRepository.findByCountryCountryId(country.getCountryId());
+            List<RegionAlertsTableModel> regionAlerts = regionAlertRepository.findByRegionRegionId(region.getRegionId());
+            List<CountryAlertsTableModel> countryAlerts = countryAlertRepository.findByCountryCountryId(country.getCountryId());
 
             alertDetails.put("region", region.getRegionName());
             alertDetails.put("country", country.getCountryName());
