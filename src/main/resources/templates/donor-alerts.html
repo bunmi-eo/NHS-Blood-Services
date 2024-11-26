@@ -41,19 +41,19 @@
 
         <div th:each="diseaseAlert : ${alerts.diseaseAlerts}" class="card mb-4 shadow-sm">
             <div class="card-body">
-                <h3 class="card-title text-success" th:text="${diseaseAlert.disease.name}">Disease Name</h3>
+                </p>
+                <h3 class="card-title text-success" th:if="${diseaseAlert.region != null}">
+                    <strong>Region:</strong> <span th:text="${diseaseAlert.region.regionName}">Region Name</span>
+                </h3>
+                <h3 class="card-title text-success" th:if="${diseaseAlert.region == null}">
+                    <strong>Region:</strong> Whole region
+                </h3>
+                <h3 class="card-title text-danger" th:text="${diseaseAlert.disease.name}">Disease Name</h3>
                 <p class="card-text" th:text="${diseaseAlert.disease.description}">Disease Description</p>
                 <p><strong>Start Date:</strong> <span th:text="${diseaseAlert.startDate}">Start Date</span></p>
                 <p><strong>End Date:</strong> <span th:text="${diseaseAlert.endDate}">End Date</span></p>
                 <p><strong>Alert Level:</strong>
                     <span class="badge rounded-pill bg-warning text-dark" th:text="${diseaseAlert.alertLevel}">Alert Level</span>
-                </p>
-                <p th:if="${diseaseAlert.region != null}">
-                    <strong>Region:</strong> <span th:text="${diseaseAlert.region.regionName}">Region Name</span>
-                </p>
-                <p th:if="${diseaseAlert.region == null}">
-                    <strong>Region:</strong> Whole region
-                </p>
             </div>
         </div>
     </div>
