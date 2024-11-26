@@ -39,7 +39,8 @@
     <div th:each="alerts : ${alerts}" class="alert alert-info mb-4 shadow-sm">
         <h2 class="text-primary mb-3" th:text="${alerts.country}">Country Name</h2>
 
-        <div th:each="diseaseAlert : ${alerts.diseaseAlerts}" class="card mb-4 shadow-sm">
+        <!-- Show a card for disease alerts -->
+        <div th:if="${!alerts.diseaseAlerts.isEmpty()}" th:each="diseaseAlert : ${alerts.diseaseAlerts}" class="card mb-4 shadow-sm">
             <div class="card-body">
                 <h3 class="card-title text-success" th:if="${diseaseAlert.region != null}">
                     <strong>Region:</strong> <span th:text="${diseaseAlert.region.regionName}">Region Name</span>
@@ -53,6 +54,18 @@
                 <p><strong>End Date:</strong> <span th:text="${diseaseAlert.endDate}">End Date</span></p>
                 <p><strong>Alert Level:</strong>
                     <span class="badge rounded-pill bg-warning text-dark" th:text="${diseaseAlert.alertLevel}">Alert Level</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Show a card for travel history without disease alerts -->
+        <div th:if="${alerts.diseaseAlerts.isEmpty()}" class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h3 class="card-title text-success">
+                    <strong>Region:</strong>
+                    <span th:text="${alerts.region != null ? alerts.region : 'Whole region'}">Region Name</span>
+                </h3>
+                <p>No disease alerts related to this travel history.</p>
             </div>
         </div>
     </div>
