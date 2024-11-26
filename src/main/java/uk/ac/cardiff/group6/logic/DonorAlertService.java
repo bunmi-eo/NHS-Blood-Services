@@ -46,6 +46,7 @@ public class DonorAlertService {
             allAlerts.addAll(regionAlerts);
             allAlerts.addAll(countryAlerts);
 
+
             alertDetails.put("region", region != null ? region.getRegionName() : null);
             alertDetails.put("country", country.getCountryName());
             alertDetails.put("diseaseAlerts", allAlerts);

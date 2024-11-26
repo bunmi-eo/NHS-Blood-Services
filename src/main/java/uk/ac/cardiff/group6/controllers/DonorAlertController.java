@@ -26,6 +26,7 @@ public class DonorAlertController {
     public String getDonorAlerts(@PathVariable Integer userId, Model model) {
         List<Map<String, Object>> alerts = donorAlertService.getDonorAlerts(userId);
         model.addAttribute("alerts", alerts);
+        System.out.println("DonorAlerts: " + alerts);
         return "donor-alerts";
     }
 }
