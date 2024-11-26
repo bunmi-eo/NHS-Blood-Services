@@ -35,17 +35,20 @@ public class DonorAlertService {
             var region = history.getRegion();
             var country = region != null ? region.getCountry() : history.getCountry();
 
-            // Fetch disease alerts
-            List<DiseaseAlertsTableModel> regionAlerts = region != null
-                    ? diseaseAlertsRepository.findAlertsByRegionId(region.getRegionId())
-                    : new ArrayList<>();
-            List<DiseaseAlertsTableModel> countryAlerts = diseaseAlertsRepository.findAlertsByCountryId(country.getCountryId());
-
-            // Combine region and country alerts
+            // Fetch region alerts only if regions are present, else fetch country alerts
             List<DiseaseAlertsTableModel> allAlerts = new ArrayList<>();
-            allAlerts.addAll(regionAlerts);
-            allAlerts.addAll(countryAlerts);
 
+            if (region != null) {
+                // If a region is present, fetch disease alerts by region ID
+                List<DiseaseAlertsTableModel> regionAlerts = diseaseAlertsRepository.findAlertsByRegionId(region.getRegionId());
+                allAlerts.addAll(regionAlerts);
+            }
+
+            // If no region, fetch disease alerts by country ID
+            if (region == null || region.getRegionId() == null) {
+                List<DiseaseAlertsTableModel> countryAlerts = diseaseAlertsRepository.findAlertsByCountryId(country.getCountryId());
+                allAlerts.addAll(countryAlerts);
+            }
 
             alertDetails.put("region", region != null ? region.getRegionName() : null);
             alertDetails.put("country", country.getCountryName());
