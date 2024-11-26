@@ -9,6 +9,12 @@
 <div class="container mt-5">
     <h1 class="text-center mb-4">Donor Alerts</h1>
 
+    <!-- Check if the user has no travel history -->
+    <div th:if="${noTravelHistory}" class="alert alert-warning text-center mb-4">
+        <p>No travel history found for this user.</p>
+        <a href="/travel-history-questionnaire" class="btn btn-primary">Travel history questionnaire</a>
+    </div>
+
     <!-- Sorting Dropdown -->
     <div class="d-flex justify-content-end mb-4">
         <form th:action="@{/DonorAlerts/{userId}(userId=${userId})}" method="get">

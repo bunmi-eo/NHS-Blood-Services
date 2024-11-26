@@ -31,6 +31,10 @@ public class DonorAlertController {
 
         List<Map<String, Object>> alerts = donorAlertService.getDonorAlerts(userId);
 
+        // Check if there is no travel history and set the flag in the model
+        boolean noTravelHistory = alerts.isEmpty();  // This assumes no alerts means no travel history
+        model.addAttribute("noTravelHistory", noTravelHistory);
+
         // Sort alerts by country name
         alerts.sort((alert1, alert2) -> {
             String country1 = (String) alert1.get("country");
@@ -41,6 +45,7 @@ public class DonorAlertController {
         model.addAttribute("alerts", alerts);
         model.addAttribute("sortOrder", sortOrder);
         System.out.println("DonorAlerts: " + alerts);
+
         return "donor-alerts";
     }
 }
