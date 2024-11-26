@@ -27,11 +27,13 @@ public class DonorAlertService {
         // Fetch travel histories by user ID
         List<TravelHistoryTableModel> travelHistories = travelHistoryRepository.findByUserId(userId);
 
-        // Check if no travel history exists
-        boolean noTravelHistory = travelHistories.isEmpty();
-
+        // Initialize a list to store alert details
         List<Map<String, Object>> result = new ArrayList<>();
 
+        // Flag to track if any disease alerts are related to the travel history
+        boolean hasDiseaseAlerts = false;
+
+        // Iterate over each travel history to gather disease alerts
         for (TravelHistoryTableModel history : travelHistories) {
             Map<String, Object> alertDetails = new HashMap<>();
             var region = history.getRegion();
@@ -51,6 +53,11 @@ public class DonorAlertService {
                 allAlerts.addAll(countryAlerts);
             }
 
+            // If there are any disease alerts for the travel history, set the flag
+            if (!allAlerts.isEmpty()) {
+                hasDiseaseAlerts = true;
+            }
+
             alertDetails.put("region", region != null ? region.getRegionName() : null);
             alertDetails.put("country", country.getCountryName());
             alertDetails.put("diseaseAlerts", allAlerts);
@@ -58,8 +65,9 @@ public class DonorAlertService {
             result.add(alertDetails);
         }
 
-        // Return the result and the flag for no travel history
+        // Return the result and the flag for disease alerts
         return result;
     }
+
 
 }
