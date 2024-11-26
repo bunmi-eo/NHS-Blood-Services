@@ -33,10 +33,12 @@ public class DonorAlertService {
             Map<String, Object> alertDetails = new HashMap<>();
 
             var region = history.getRegion();
-            var country = region.getCountry();
+            var country = region != null ? region.getCountry() : history.getCountry();
 
-            // Fetch disease alerts using queries
-            List<DiseaseAlertsTableModel> regionAlerts = diseaseAlertsRepository.findAlertsByRegionId(region.getRegionId());
+            // Fetch disease alerts
+            List<DiseaseAlertsTableModel> regionAlerts = region != null
+                    ? diseaseAlertsRepository.findAlertsByRegionId(region.getRegionId())
+                    : new ArrayList<>();
             List<DiseaseAlertsTableModel> countryAlerts = diseaseAlertsRepository.findAlertsByCountryId(country.getCountryId());
 
             // Combine region and country alerts
@@ -44,7 +46,7 @@ public class DonorAlertService {
             allAlerts.addAll(regionAlerts);
             allAlerts.addAll(countryAlerts);
 
-            alertDetails.put("region", region.getRegionName());
+            alertDetails.put("region", region != null ? region.getRegionName() : null);
             alertDetails.put("country", country.getCountryName());
             alertDetails.put("diseaseAlerts", allAlerts);
 
