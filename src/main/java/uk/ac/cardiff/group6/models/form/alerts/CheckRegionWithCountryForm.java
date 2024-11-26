@@ -4,6 +4,9 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/**
+ * Form model for checking regions with countries.
+ */
 @Data
 @AllArgsConstructor
 @NoArgsConstructor

@@ -13,6 +13,9 @@ import uk.ac.cardiff.group6.repositories.RegionsRepository;
 import uk.ac.cardiff.group6.repositories.TravelHistoryRepository;
 import uk.ac.cardiff.group6.repositories.UserRepository;
 
+/**
+ * Service for the travel questionnaire.
+ */
 @Service
 public class TravelQuestionnaireService {
     private final TravelHistoryRepository travelHistoryRepository;
@@ -20,6 +23,13 @@ public class TravelQuestionnaireService {
     private final RegionsRepository regionsRepository;
     private final UserRepository userRepository;
 
+    /**
+     * Constructor for the travel questionnaire service.
+     * @param travelHistoryRepository The travel history repository.
+     * @param countryRepository The country repository.
+     * @param regionsRepository The regions repository.
+     * @param userRepository The user repository.
+     */
     @Autowired
     public TravelQuestionnaireService(
             TravelHistoryRepository travelHistoryRepository,
@@ -33,6 +43,10 @@ public class TravelQuestionnaireService {
         this.userRepository = userRepository;
     }
 
+    /**
+     * Save the travel history to the database.
+     * @param body The travel questionnaire form.
+     */
     public void saveTravelHistory(TravelQuestionnaireForm body) {
         // Loop through the questionnaire data and save it individually database
         body.getData().forEach(data -> {

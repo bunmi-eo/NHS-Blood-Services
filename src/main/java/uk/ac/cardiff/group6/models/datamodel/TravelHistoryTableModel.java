@@ -6,6 +6,9 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/**
+ * Travel history data model.
+ */
 @Entity
 @Data
 @NoArgsConstructor

@@ -12,16 +12,28 @@ import uk.ac.cardiff.group6.models.form.alerts.CheckRegionWithCountryForm;
 
 import java.util.List;
 
+/**
+ * API controller for disease alerts.
+ */
 @RestController
 @RequestMapping("/api/alerts")
 public class DiseaseAlertsApiController {
     private final DiseaseAlertsService diseaseAlertsService;
 
+    /**
+     * Constructor for the disease alerts API controller.
+     * @param diseaseAlertsService The disease alerts service.
+     */
     @Autowired
     public DiseaseAlertsApiController(DiseaseAlertsService diseaseAlertsService) {
         this.diseaseAlertsService = diseaseAlertsService;
     }
 
+    /**
+     * Method that facilitates the checking of disease alerts within a region using the country ID.
+     * @param body Check region with country form.
+     * @return The list of regions table model.
+     */
     @PostMapping("/region/searchWithCountry")
     public List<RegionsTableModel> checkWithCountry(@RequestBody CheckRegionWithCountryForm body) {
         return diseaseAlertsService.checkWithCountry(body);
