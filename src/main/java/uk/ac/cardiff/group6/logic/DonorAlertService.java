@@ -1,9 +1,10 @@
 package uk.ac.cardiff.group6.logic;
 
 import org.springframework.stereotype.Service;
-import uk.ac.cardiff.group6.models.datamodel.CountryAlertsTableModel;
+import uk.ac.cardiff.group6.models.datamodel.DiseaseAlertsTableModel;
 import uk.ac.cardiff.group6.models.datamodel.TravelHistoryTableModel;
 import uk.ac.cardiff.group6.repositories.TravelHistoryRepository;
+import uk.ac.cardiff.group6.repositories.DiseaseAlertsRepository;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -14,15 +15,12 @@ import java.util.Map;
 public class DonorAlertService {
 
     private final TravelHistoryRepository travelHistoryRepository;
-    private final RegionAlertRepository regionAlertRepository;
-    private final CountryAlertRepository countryAlertRepository;
+    private final DiseaseAlertsRepository diseaseAlertsRepository;
 
     public DonorAlertService(TravelHistoryRepository travelHistoryRepository,
-                             RegionAlertRepository regionAlertRepository,
-                             CountryAlertRepository countryAlertRepository) {
+                             DiseaseAlertsRepository diseaseAlertsRepository) {
         this.travelHistoryRepository = travelHistoryRepository;
-        this.regionAlertRepository = regionAlertRepository;
-        this.countryAlertRepository = countryAlertRepository;
+        this.diseaseAlertsRepository = diseaseAlertsRepository;
     }
 
     public List<Map<String, Object>> getDonorAlerts(Long userId) {
@@ -36,13 +34,13 @@ public class DonorAlertService {
             var region = history.getRegion();
             var country = region.getCountry();
 
-            List<RegionAlertsTableModel> regionAlerts = regionAlertRepository.findByRegionRegionId(region.getRegionId());
-            List<CountryAlertsTableModel> countryAlerts = countryAlertRepository.findByCountryCountryId(country.getCountryId());
+            // Fetch disease alerts by region and country IDs
+            List<DiseaseAlertsTableModel> diseaseAlerts = diseaseAlertsRepository
+                    .findByRegionIdOrCountryId(region.getRegionId(), country.getCountryId());
 
             alertDetails.put("region", region.getRegionName());
             alertDetails.put("country", country.getCountryName());
-            alertDetails.put("regionAlerts", regionAlerts);
-            alertDetails.put("countryAlerts", countryAlerts);
+            alertDetails.put("diseaseAlerts", diseaseAlerts);
 
             result.add(alertDetails);
         }
@@ -50,4 +48,3 @@ public class DonorAlertService {
         return result;
     }
 }
-
