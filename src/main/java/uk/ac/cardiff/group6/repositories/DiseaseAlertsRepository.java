@@ -2,16 +2,15 @@ package uk.ac.cardiff.group6.repositories;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import uk.ac.cardiff.group6.models.datamodel.DiseaseAlertsTableModel;
 import uk.ac.cardiff.group6.models.datamodel.RegionsTableModel;
+import uk.ac.cardiff.group6.models.form.TravelQuestionnaireForm;
+import uk.ac.cardiff.group6.models.form.alerts.CheckRegionWithCountryForm;
 
 import java.util.List;
 
 public interface DiseaseAlertsRepository extends JpaRepository<DiseaseAlertsTableModel, Integer> {
-    @Query("SELECT r.region FROM DiseaseAlertsTableModel r WHERE r.region.country.countryId = :countryId AND r.startDate <= :arrivalDate AND ((r.endDate >= :departureDate) OR (r.endDate IS NULL))")
-    List<RegionsTableModel> findDiseaseAlertWithCountry(
-            Integer countryId,
-            java.sql.Date arrivalDate,
-            java.sql.Date departureDate
-    );
+    @Query("SELECT r.region FROM DiseaseAlertsTableModel r WHERE r.region.country.countryId = :#{#travelInfo.countryId} AND r.startDate <= :#{#travelInfo.arrivalDate} AND ((r.endDate >= :#{#travelInfo.departureDate}) OR (r.endDate IS NULL))")
+    List<RegionsTableModel> findDiseaseAlertWithCountry(@Param("travelInfo") CheckRegionWithCountryForm travelInfo);
 }

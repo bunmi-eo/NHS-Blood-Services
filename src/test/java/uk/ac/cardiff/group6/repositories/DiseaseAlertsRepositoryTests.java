@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.jdbc.Sql;
+import uk.ac.cardiff.group6.models.form.alerts.CheckRegionWithCountryForm;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -18,9 +19,7 @@ public class DiseaseAlertsRepositoryTests {
     void testFindDiseaseAlertWithCountryQuery() {
         // Check if the disease alert exists
         assertEquals(1, diseaseAlertsRepository.findDiseaseAlertWithCountry(
-                2,
-                java.sql.Date.valueOf("2024-11-14"),
-                java.sql.Date.valueOf("2024-11-22")
+                new CheckRegionWithCountryForm(2, java.sql.Date.valueOf("2024-11-14"), java.sql.Date.valueOf("2024-11-22"))
         ).size());
     }
 }
