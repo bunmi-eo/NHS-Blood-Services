@@ -1,4 +1,4 @@
-package uk.ac.cardiff.group6;
+package uk.ac.cardiff.group6.logic;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

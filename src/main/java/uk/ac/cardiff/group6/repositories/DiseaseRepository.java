@@ -1,4 +1,4 @@
-package uk.ac.cardiff.group6;
+package uk.ac.cardiff.group6.repositories;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
@@ -6,11 +6,11 @@ import org.springframework.stereotype.Repository;
 
 
 @Repository
-public class addDiseaseRepository {
+public class DiseaseRepository {
     private JdbcTemplate jdbc;
     private RowMapper<Disease> DiseaseMapper;
 
-    public addDiseaseRepository(JdbcTemplate aJdbc) {
+    public DiseaseRepository(JdbcTemplate aJdbc) {
         this.jdbc = aJdbc;
 
         setDiseaseMapper();
@@ -21,8 +21,6 @@ public class addDiseaseRepository {
 
         if (aDisease.isNew()) {
             insert(aDisease);
-        } else {
-            update(aDisease);
         }
     }
 
