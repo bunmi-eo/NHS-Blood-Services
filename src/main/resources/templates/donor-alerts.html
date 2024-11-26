@@ -16,10 +16,10 @@
     </div>
 
     <!-- Check if disease alerts are related to the travel history -->
-    <div th:if="${hasDiseaseAlerts}" class="alert alert-success text-center mb-4">
+    <div th:if="${hasDiseaseAlerts}" class="alert alert-danger text-center mb-4">
         <p><strong>Diseases related to travel history found</strong></p>
     </div>
-    <div th:if="${!hasDiseaseAlerts}" class="alert alert-danger text-center mb-4">
+    <div th:if="${!hasDiseaseAlerts}" class="alert alert-success text-center mb-4">
         <p><strong>No diseases related to travel history found</strong></p>
     </div>
 
