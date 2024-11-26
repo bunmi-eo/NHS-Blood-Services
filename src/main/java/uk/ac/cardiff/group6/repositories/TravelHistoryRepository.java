@@ -10,6 +10,9 @@ import uk.ac.cardiff.group6.models.form.TravelQuestionnaireForm;
 
 import java.util.List;
 
+/**
+ * Travel history data repository.
+ */
 @Repository
 public interface TravelHistoryRepository extends JpaRepository<TravelHistoryTableModel, Integer> {
     @Query("SELECT COUNT(t.travelHistoryId) FROM TravelHistoryTableModel t WHERE (t.country.countryId = :#{#travelArea.countryId} AND t.region.regionId IS NULL) OR (t.region.regionId = :#{#travelArea.regionId} AND t.country.countryId IS NULL) AND t.startDate = :#{#travelArea.startDate} AND t.endDate = :#{#travelArea.endDate}")

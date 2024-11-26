@@ -8,6 +8,9 @@ import uk.ac.cardiff.group6.models.datamodel.CountryTableModel;
 
 import java.util.List;
 
+/**
+ * Country data repository.
+ */
 @Repository
 public interface CountryRepository extends JpaRepository<CountryTableModel, Integer> {
     @Query("SELECT c FROM CountryTableModel c WHERE c.countryName LIKE %:countryName%")

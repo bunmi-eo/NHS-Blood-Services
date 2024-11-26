@@ -10,7 +10,16 @@ import uk.ac.cardiff.group6.models.form.alerts.CheckRegionWithCountryForm;
 
 import java.util.List;
 
+/**
+ * Disease alerts data repository.
+ */
 public interface DiseaseAlertsRepository extends JpaRepository<DiseaseAlertsTableModel, Integer> {
+    /**
+     * Gets disease alerts for regions within a country.
+     *
+     * @param travelInfo The country and time period to check for alerts
+     * @return A list of regions with disease alerts
+     */
     @Query("SELECT r.region FROM DiseaseAlertsTableModel r WHERE r.region.country.countryId = :#{#travelInfo.countryId} AND r.startDate <= :#{#travelInfo.arrivalDate} AND ((r.endDate >= :#{#travelInfo.departureDate}) OR (r.endDate IS NULL))")
     List<RegionsTableModel> findDiseaseAlertWithCountry(@Param("travelInfo") CheckRegionWithCountryForm travelInfo);
 }
