@@ -23,7 +23,7 @@ public class DonorAlertController {
     }
 
     @GetMapping("/{userId}")
-    public String getDonorAlerts(@PathVariable Long userId, Model model) {
+    public String getDonorAlerts(@PathVariable Integer userId, Model model) {
         List<Map<String, Object>> alerts = donorAlertService.getDonorAlerts(userId);
         model.addAttribute("alerts", alerts);
         return "donor-alerts";

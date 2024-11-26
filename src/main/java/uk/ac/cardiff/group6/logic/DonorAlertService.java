@@ -23,8 +23,9 @@ public class DonorAlertService {
         this.diseaseAlertsRepository = diseaseAlertsRepository;
     }
 
-    public List<Map<String, Object>> getDonorAlerts(Long userId) {
-        List<TravelHistoryTableModel> travelHistories = travelHistoryRepository.findByUserUserId(userId);
+    public List<Map<String, Object>> getDonorAlerts(Integer userId) {
+        // Fetch travel histories by user ID
+        List<TravelHistoryTableModel> travelHistories = travelHistoryRepository.findByUserId(userId);
 
         List<Map<String, Object>> result = new ArrayList<>();
 
@@ -34,13 +35,18 @@ public class DonorAlertService {
             var region = history.getRegion();
             var country = region.getCountry();
 
-            // Fetch disease alerts by region and country IDs
-            List<DiseaseAlertsTableModel> diseaseAlerts = diseaseAlertsRepository
-                    .findByRegionIdOrCountryId(region.getRegionId(), country.getCountryId());
+            // Fetch disease alerts using queries
+            List<DiseaseAlertsTableModel> regionAlerts = diseaseAlertsRepository.findAlertsByRegionId(region.getRegionId());
+            List<DiseaseAlertsTableModel> countryAlerts = diseaseAlertsRepository.findAlertsByCountryId(country.getCountryId());
+
+            // Combine region and country alerts
+            List<DiseaseAlertsTableModel> allAlerts = new ArrayList<>();
+            allAlerts.addAll(regionAlerts);
+            allAlerts.addAll(countryAlerts);
 
             alertDetails.put("region", region.getRegionName());
             alertDetails.put("country", country.getCountryName());
-            alertDetails.put("diseaseAlerts", diseaseAlerts);
+            alertDetails.put("diseaseAlerts", allAlerts);
 
             result.add(alertDetails);
         }
