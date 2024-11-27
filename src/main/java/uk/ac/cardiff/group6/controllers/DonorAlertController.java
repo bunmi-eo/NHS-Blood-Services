@@ -1,3 +1,4 @@
+// src/main/java/uk/ac/cardiff/group6/controllers/DonorAlertController.java
 package uk.ac.cardiff.group6.controllers;
 
 import org.springframework.stereotype.Controller;
@@ -9,7 +10,6 @@ import org.springframework.ui.Model;
 
 import uk.ac.cardiff.group6.logic.DonorAlertService;
 
-import java.util.List;
 import java.util.Map;
 
 @Controller
@@ -27,31 +27,11 @@ public class DonorAlertController {
                                  @RequestParam(value = "sort", defaultValue = "asc") String sortOrder,
                                  Model model) {
 
-        List<Map<String, Object>> alerts = donorAlertService.getDonorAlerts(userId);
+        Map<String, Object> result = donorAlertService.getDonorAlertsWithFlags(userId, sortOrder);
 
-        // Check if there is no travel history
-        boolean noTravelHistory = alerts.isEmpty();
-
-        // Check if any disease alerts were found
-        boolean hasDiseaseAlerts = alerts.stream()
-                .anyMatch(alert -> !((List<?>) alert.get("diseaseAlerts")).isEmpty());
-
-        // Add flags to the model
-        model.addAttribute("noTravelHistory", noTravelHistory);
-        model.addAttribute("hasDiseaseAlerts", hasDiseaseAlerts);
-
-        // Sort alerts by country name
-        alerts.sort((alert1, alert2) -> {
-            String country1 = (String) alert1.get("country");
-            String country2 = (String) alert2.get("country");
-            return "asc".equals(sortOrder) ? country1.compareTo(country2) : country2.compareTo(country1);
-        });
-
-        model.addAttribute("alerts", alerts);
-        model.addAttribute("sortOrder", sortOrder);
-        System.out.println("DonorAlerts: " + alerts);
+        model.addAllAttributes(result);
+        System.out.println("DonorAlerts: " + result.get("alerts"));
 
         return "donor-alerts";
     }
-
 }

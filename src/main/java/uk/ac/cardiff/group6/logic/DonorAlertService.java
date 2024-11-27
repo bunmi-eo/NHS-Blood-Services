@@ -1,3 +1,4 @@
+// src/main/java/uk/ac/cardiff/group6/logic/DonorAlertService.java
 package uk.ac.cardiff.group6.logic;
 
 import org.springframework.stereotype.Service;
@@ -65,13 +66,37 @@ public class DonorAlertService {
         return result;
     }
 
+    public Map<String, Object> getDonorAlertsWithFlags(Integer userId, String sortOrder) {
+        List<Map<String, Object>> alerts = getDonorAlerts(userId);
+
+        // Check if there is no travel history
+        boolean noTravelHistory = alerts.isEmpty();
+
+        // Check if any disease alerts were found
+        boolean hasDiseaseAlerts = alerts.stream()
+                .anyMatch(alert -> !((List<?>) alert.get("diseaseAlerts")).isEmpty());
+
+        // Sort alerts by country name
+        alerts.sort((alert1, alert2) -> {
+            String country1 = (String) alert1.get("country");
+            String country2 = (String) alert2.get("country");
+            return "asc".equals(sortOrder) ? country1.compareTo(country2) : country2.compareTo(country1);
+        });
+
+        return Map.of(
+                "alerts", alerts,
+                "noTravelHistory", noTravelHistory,
+                "hasDiseaseAlerts", hasDiseaseAlerts,
+                "sortOrder", sortOrder
+        );
+    }
+
     private List<DiseaseAlertsTableModel> filterAlertsByDate(List<DiseaseAlertsTableModel> alerts, LocalDate travelStartDate, LocalDate travelEndDate) {
         List<DiseaseAlertsTableModel> filteredAlerts = new ArrayList<>();
 
         for (DiseaseAlertsTableModel alert : alerts) {
             LocalDate alertStartDate = alert.getStartDate().toLocalDate();
             LocalDate alertEndDate = alert.getEndDate() != null ? alert.getEndDate().toLocalDate() : LocalDate.of(9999, 12, 31);
-
 
             // Check if the alert's date range overlaps with the travel history date range
             if ((alertStartDate.isBefore(travelEndDate) || alertStartDate.isEqual(travelEndDate)) &&
