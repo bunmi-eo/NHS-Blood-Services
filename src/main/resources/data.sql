@@ -43,6 +43,5 @@ INSERT INTO country_alerts (country_ID, disease_ID, alert_level) VALUES
 INSERT INTO region_alerts (region_ID, disease_ID, alert_level) VALUES
                                                                    (1, 1, 1),
                                                                    (3, 2, 2);
-INSERT INTO search_table (name) VALUES ('John Doe');
-INSERT INTO search_table (name) VALUES ('Jane Smith');
+
 

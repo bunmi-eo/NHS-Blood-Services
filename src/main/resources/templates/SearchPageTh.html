@@ -30,7 +30,7 @@
                         $('#search-results').empty(); // Clear previous results
                         if (data.length > 0) {
                             data.forEach(function(item) {
-                                $('#search-results').append('<li class="list-group-item">' + item.name + '</li>');
+                                $('#search-results').append('<li class="list-group-item">NHS Number: ' + item.nhsNumber + ', Name: ' + item.name + '</li>');
                             });
                         } else {
                             $('#search-results').append('<li class="list-group-item">No results found</li>');
