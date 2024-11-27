@@ -11,8 +11,6 @@ import uk.ac.cardiff.group6.logic.DonorAlertService;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Comparator;
-import java.util.Collections;
 
 @Controller
 @RequestMapping("/DonorAlerts")

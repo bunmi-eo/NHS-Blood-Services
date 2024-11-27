@@ -70,7 +70,8 @@ public class DonorAlertService {
 
         for (DiseaseAlertsTableModel alert : alerts) {
             LocalDate alertStartDate = alert.getStartDate().toLocalDate();
-            LocalDate alertEndDate = alert.getEndDate().toLocalDate();
+            LocalDate alertEndDate = alert.getEndDate() != null ? alert.getEndDate().toLocalDate() : LocalDate.of(9999, 12, 31);
+
 
             // Check if the alert's date range overlaps with the travel history date range
             if ((alertStartDate.isBefore(travelEndDate) || alertStartDate.isEqual(travelEndDate)) &&
