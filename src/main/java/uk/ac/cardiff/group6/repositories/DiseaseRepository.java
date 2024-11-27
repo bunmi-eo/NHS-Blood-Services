@@ -4,6 +4,8 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
+import uk.ac.cardiff.group6.logic.Disease;
+
 
 @Repository
 public class DiseaseRepository {
@@ -12,8 +14,6 @@ public class DiseaseRepository {
 
     public DiseaseRepository(JdbcTemplate aJdbc) {
         this.jdbc = aJdbc;
-
-        setDiseaseMapper();
 
     }
 
@@ -25,11 +25,11 @@ public class DiseaseRepository {
     }
 
     private void insert(Disease aDisease) {
-        String menuInsertSql =
+        String diseaseInsertSql =
                 "insert into diseases " +
                         "(name, description)" +
                         " values (?,?)";
-        jdbc.update(menuInsertSql,
+        jdbc.update(diseaseInsertSql,
                 aDisease.getName(),
                 aDisease.getDescription()
                 );
