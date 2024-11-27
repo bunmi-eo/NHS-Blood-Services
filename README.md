@@ -14,6 +14,17 @@
 - `src/main/java/models` - Contains all the model classes (for database tables / other objects)
 - `src/main/java/controllers` - Contains all the controller classes (for handling requests)
 
+## application.properties
+Please ensure you configure your application.properties file as follows:
+
+    spring.application.name=Group6
+    spring.datasource.url=jdbc:mariadb://localhost:3306/group6
+    spring.datasource.username={your username}
+    spring.datasource.password={your password}
+    spring.datasource.driver-class-name=org.mariadb.jdbc.Driver
+    spring.jpa.hibernate.ddl-auto=update
+    spring.jpa.show-sql=true
+
 ## Database Schema
     CREATE TABLE users (
     user_ID bigint NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -42,7 +53,9 @@
     travel_history_ID bigint NOT NULL AUTO_INCREMENT PRIMARY KEY,
     user_ID bigint,
     FOREIGN KEY (user_ID) REFERENCES users(user_ID),
-    region_ID bigint,
+    country_ID bigint DEFAULT NULL,
+    FOREIGN KEY (country_ID) REFERENCES country(country_ID),
+    region_ID bigint DEFAULT NULL,
     FOREIGN KEY (region_ID) REFERENCES regions(region_ID),
     start_date TIMESTAMP,
     end_date TIMESTAMP
