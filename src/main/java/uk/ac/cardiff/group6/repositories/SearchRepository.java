@@ -11,6 +11,6 @@ import java.util.List;
 @Repository
 public interface SearchRepository extends JpaRepository<SearchTableModel, Integer> {
 
-    @Query("SELECT s FROM SearchTableModel s WHERE s.name LIKE %:query%")
+    @Query("SELECT DISTINCT s FROM SearchTableModel s WHERE s.name LIKE %:query%")
     List<SearchTableModel> searchByName(@Param("query") String query);
 }
