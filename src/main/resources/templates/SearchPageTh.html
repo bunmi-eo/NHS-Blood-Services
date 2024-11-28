@@ -23,14 +23,14 @@
             console.log('Search query:', query);
             if (query.length > 0) {
                 $.ajax({
-                    url: '/api/searchTableModel/search/' + encodeURIComponent(query), // Encode the query to handle special characters
+                    url: '/api/UsersTableModel/search/' + encodeURIComponent(query), // Encode the query to handle special characters
                     method: 'GET',
                     success: function(data) {
                         console.log('Data received:', data);
                         $('#search-results').empty(); // Clear previous results
                         if (data.length > 0) {
                             data.forEach(function(item) {
-                                $('#search-results').append('<li class="list-group-item">NHS Number: ' + item.nhsNumber + ', Name: ' + item.name + '</li>');
+                                $('#search-results').append('<li class="list-group-item">Name: ' + item.name + ', NHS Number: ' + item.nhsNumber + '</li>');
                             });
                         } else {
                             $('#search-results').append('<li class="list-group-item">No results found</li>');

@@ -8,7 +8,13 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class SearchUserWeb {
-    private Integer id;
+    private Integer userId;
     private String name;
     private Long nhsNumber;
+
+    public SearchUserWeb(Integer userId, String name, long nhsNumber) {
+        this.userId = userId;
+        this.name = name;
+        this.nhsNumber = nhsNumber;
+    }
 }

@@ -2,7 +2,8 @@ package uk.ac.cardiff.group6.logic;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import uk.ac.cardiff.group6.repositories.SearchRepository;
+import uk.ac.cardiff.group6.models.datamodel.UsersTableModel;
+import uk.ac.cardiff.group6.repositories.UserRepository;
 
 import java.util.List;
 
@@ -10,10 +11,9 @@ import java.util.List;
 public class SearchService {
 
     @Autowired
-    private SearchRepository searchRepository;
+    private UserRepository userRepository;
 
-    public List<SearchTableModel> searchByName(String query) {
-        System.out.println("Search query: " + query);
-        return searchRepository.searchByName(query);
+    public List<UsersTableModel> searchByName(String query) {
+        return userRepository.searchByName(query);
     }
 }
