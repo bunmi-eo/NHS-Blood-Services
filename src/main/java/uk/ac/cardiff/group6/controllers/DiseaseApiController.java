@@ -17,7 +17,7 @@ public class DiseaseApiController {
         this.diseaseService = diseaseService;
     }
 
-    @PostMapping("/disease")
+    @PostMapping("/disease/form")
     public void saveDisease(@RequestBody DiseaseForm body) {
         diseaseService.save(body);
     }

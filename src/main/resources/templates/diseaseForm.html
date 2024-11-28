@@ -2,7 +2,7 @@
  <head>
     <meta charset="UTF-8">
     <title>NHS Blood Service</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 
 <body>
@@ -11,7 +11,7 @@
     <h1>NHS Wales Blood Service</h1>
     <h2>Enter the new disease information</h2>
 
-    <form action="/Disease" method="post">
+    <form action="/disease/form" method="post">
 <!--
         <input th:name="${_csrf.parameterName}"
                th:type="hidden"

@@ -13,8 +13,11 @@ import uk.ac.cardiff.group6.models.datamodel.DiseasesTableModel;
 @Controller
 public class DiseaseController {
 
-    @Autowired
-    private DiseaseRepository diseaseRepository;
+    private final DiseaseRepository diseaseRepository;
+
+    public DiseaseController(DiseaseRepository diseaseRepository) {
+        this.diseaseRepository = diseaseRepository;
+    }
 
     @GetMapping("/disease/form")
     public ModelAndView getDiseaseForm(){
