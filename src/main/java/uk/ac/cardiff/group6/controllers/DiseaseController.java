@@ -30,9 +30,18 @@ public class DiseaseController {
 
     @PostMapping("/disease/form")
     public String submitForm(@Valid @ModelAttribute DiseaseForm diseaseForm, BindingResult bindingResult){
-        if(bindingResult.hasErrors()){
+        // Check for duplicate disease name or SNOMED CT ID
+        if (diseaseRepository.existsByName(diseaseForm.getName())) {
+            bindingResult.rejectValue("name", "error.name", "A disease with this name already exists.");
+        }
+        if (diseaseRepository.existsByCode(diseaseForm.getCode())) {
+            bindingResult.rejectValue("code", "error.code", "A disease with this SNOMED CT ID already exists.");
+        }
+
+        if (bindingResult.hasErrors()) {
             return "diseaseForm";
         }
+
         DiseasesTableModel diseaseEntity = new DiseasesTableModel();
         diseaseEntity.setDiseaseId(diseaseForm.getDiseaseId());
         diseaseEntity.setName(diseaseForm.getName());

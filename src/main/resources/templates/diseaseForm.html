@@ -1,55 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
  <head>
-    <meta charset="UTF-8">
-    <title>NHS Blood Service</title>
-    <link rel="stylesheet" th:href="@{/style.css}">
-</head>
+     <meta charset="UTF-8">
+     <title>NHS Blood Service</title>
+
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+     <link rel="stylesheet" th:href="@{/style.css}">
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+ </head>
 
 <body>
-<div class="container">
+    <div class="container">
 
-    <h1>NHS Wales Blood Service</h1>
-    <h2>Enter the new disease information</h2>
+        <h1>NHS Wales Blood Service</h1>
+        <h2>Enter the new disease information</h2>
 
-    <form th:action="@{/disease/form}" th:method="post" th:object="${diseaseForm}">
+        <form id="diseaseForm" th:action="@{/disease/form}" th:method="post" th:object="${diseaseForm}">
 
-        <input th:field="*{diseaseId}" th:value="0" type="hidden"/>
+            <input th:field="*{diseaseId}" th:value="0" type="hidden"/>
 
-        <div class="addDisease">
-            <label class="form-label" th:for="*{name}" >Disease Name:</label>
-            <input class="form-control" th:field="*{name}" placeholder="Disease Name" type="text"/>
-            <div class="error-warning" th:errors="*{name}" th:if="${#fields.hasErrors('name')}"></div>
-
-
-        </div>
-
-        <div class="addDisease">
-            <label class="form-label" th:for="*{description}">Description:</label>
-            <input class="form-control" th:field="*{description}" placeholder="Description" type="text"/>
-            <div class="error-warning" th:errors="*{description}" th:if="${#fields.hasErrors('description')}"></div>
-        </div>
-
-        <div class="addDisease">
-            <label class="form-label" th:for="*{code}">SNOMED CT ID</label>
-            <input class="form-control" th:field="*{code}" placeholder="SNOMED CT ID: (Optional)" type="text"/>
-        </div>
-
-        <div class="addDisease">
-
-            <button class="btn btn-primary">Submit</button>
-        </div>
-
-        <div>
             <div class="addDisease">
-                <a class="btn btn-primary" href="/">Cancel</a>
+                <label class="form-label" th:for="*{name}" >Disease Name:</label>
+                <input class="form-control" th:field="*{name}" placeholder="Disease Name" type="text"/>
+                <div class="error-warning" th:errors="*{name}" th:if="${#fields.hasErrors('name')}"></div>
+
+
+            </div>
+
+            <div class="addDisease">
+                <label class="form-label" th:for="*{description}">Description:</label>
+                <input class="form-control" th:field="*{description}" placeholder="Description" type="text"/>
+                <div class="error-warning" th:errors="*{description}" th:if="${#fields.hasErrors('description')}"></div>
+            </div>
+
+            <div class="addDisease">
+                <label class="form-label" th:for="*{code}">SNOMED CT ID</label>
+                <input class="form-control" th:field="*{code}" placeholder="SNOMED CT ID: (Optional)" type="text"/>
+            </div>
+
+            <div class="addDisease">
+
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </div>
+
+        </form>
+
+
+    </div>
+
+    <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="confirmModalLabel">Confirm Submission</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    Are you sure you want to submit the form?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" id="confirmSubmit" class="btn btn-primary">Submit</button>
+                </div>
             </div>
         </div>
+    </div>
 
-    </form>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Get the modal element and create a new modal instance
+            const modalElement = document.getElementById('confirmModal');
+            const modal = new bootstrap.Modal(modalElement);
 
+            const form = document.getElementById('diseaseForm');
 
-</div>
+            // Show the modal when the form is submitted
+            form.addEventListener('submit', function (event) {
+                event.preventDefault(); // Prevent form submission
+                modal.show(); // Show the confirmation modal
+            });
+
+            // Handle the submit confirmation
+            document.getElementById('confirmSubmit').addEventListener('click', function () {
+                form.submit(); // Submit the form if confirmed
+            });
+        });
+    </script>
+
 
 </body>
 </html>
