@@ -12,13 +12,14 @@
     <h1>NHS Wales Blood Service</h1>
     <h2>Enter the new disease information</h2>
 
-    <form th:action="@{/disease/form}" th:method="post" th:object="${disease}">
+    <form th:action="@{/disease/form}" th:method="post" th:object="${diseaseForm}">
 
         <input th:field="*{diseaseId}" th:value="0" type="hidden"/>
 
         <div class="addDisease">
             <label class="form-label" th:for="*{name}" >Disease Name:</label>
-            <input class="form-control" th:field="*{name}" placeholder="Enter your Name" type="text"/>
+            <input class="form-control" th:field="*{name}" placeholder="Disease Name" type="text"/>
+            <div class="error-warning" th:errors="*{name}" th:if="${#fields.hasErrors('name')}"></div>
 
 
         </div>
@@ -26,6 +27,7 @@
         <div class="addDisease">
             <label class="form-label" th:for="*{description}">Description:</label>
             <input class="form-control" th:field="*{description}" placeholder="Description" type="text"/>
+            <div class="error-warning" th:errors="*{description}" th:if="${#fields.hasErrors('description')}"></div>
         </div>
 
         <div class="addDisease">

@@ -4,8 +4,11 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
-
 import org.springframework.web.servlet.ModelAndView;
+import jakarta.validation.Valid;
+import org.springframework.validation.BindingResult;
+
+import uk.ac.cardiff.group6.models.form.DiseaseForm;
 import uk.ac.cardiff.group6.repositories.DiseaseRepository;
 import uk.ac.cardiff.group6.models.datamodel.DiseasesTableModel;
 
@@ -21,13 +24,21 @@ public class DiseaseController {
     @GetMapping("/disease/form")
     public ModelAndView getDiseaseForm(){
         ModelAndView modelAndView = new ModelAndView("diseaseForm");
-        modelAndView.addObject("disease", new DiseasesTableModel());
+        modelAndView.addObject("diseaseForm", new DiseaseForm());
         return modelAndView;
     }
 
     @PostMapping("/disease/form")
-    public String submitForm(@ModelAttribute DiseasesTableModel disease){
-        diseaseRepository.save(disease);
+    public String submitForm(@Valid @ModelAttribute DiseaseForm diseaseForm, BindingResult bindingResult){
+        if(bindingResult.hasErrors()){
+            return "diseaseForm";
+        }
+        DiseasesTableModel diseaseEntity = new DiseasesTableModel();
+        diseaseEntity.setDiseaseId(diseaseForm.getDiseaseId());
+        diseaseEntity.setName(diseaseForm.getName());
+        diseaseEntity.setDescription(diseaseForm.getDescription());
+        diseaseEntity.setCode(diseaseForm.getCode());
+        diseaseRepository.save(diseaseEntity);
         return "redirect:/disease/form";
     }
 }
