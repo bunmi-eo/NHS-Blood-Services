@@ -11,4 +11,5 @@ public interface DiseaseRepository extends JpaRepository<DiseasesTableModel, Int
     boolean existsByName(String name); // Check if a disease with the given name exists
 
     boolean existsByCode(String code); // Check if a disease with the given SNOMED CT ID exists
+
 }

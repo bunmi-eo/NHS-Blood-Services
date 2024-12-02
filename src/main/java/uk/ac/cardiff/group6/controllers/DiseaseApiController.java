@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.*;
 import uk.ac.cardiff.group6.logic.DiseaseService;
+import uk.ac.cardiff.group6.models.datamodel.DiseasesTableModel;
 import uk.ac.cardiff.group6.models.form.DiseaseForm;
 
 @RestController
@@ -18,7 +19,8 @@ public class DiseaseApiController {
     }
 
     @PostMapping("/disease/form")
-    public void saveDisease(@RequestBody DiseaseForm body) {
+    public void saveDisease(@RequestBody DiseasesTableModel body) {
+
         diseaseService.save(body);
     }
 }

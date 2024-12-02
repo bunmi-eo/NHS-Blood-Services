@@ -36,6 +36,8 @@
             <div class="addDisease">
                 <label class="form-label" th:for="*{code}">SNOMED CT ID</label>
                 <input class="form-control" th:field="*{code}" placeholder="SNOMED CT ID: (Optional)" type="text"/>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('code')}">
+                    <span th:errors="*{code}"></span>
             </div>
 
             <div class="addDisease">

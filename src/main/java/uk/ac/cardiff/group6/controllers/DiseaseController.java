@@ -8,6 +8,7 @@ import org.springframework.web.servlet.ModelAndView;
 import jakarta.validation.Valid;
 import org.springframework.validation.BindingResult;
 
+import uk.ac.cardiff.group6.logic.DiseaseService;
 import uk.ac.cardiff.group6.models.form.DiseaseForm;
 import uk.ac.cardiff.group6.repositories.DiseaseRepository;
 import uk.ac.cardiff.group6.models.datamodel.DiseasesTableModel;
@@ -16,9 +17,12 @@ import uk.ac.cardiff.group6.models.datamodel.DiseasesTableModel;
 public class DiseaseController {
 
     private final DiseaseRepository diseaseRepository;
+    private final DiseaseService diseaseService;
 
-    public DiseaseController(DiseaseRepository diseaseRepository) {
+    public DiseaseController(DiseaseRepository diseaseRepository, DiseaseService diseaseService) {
+        
         this.diseaseRepository = diseaseRepository;
+        this.diseaseService = diseaseService;
     }
 
     @GetMapping("/disease/form")
@@ -31,23 +35,36 @@ public class DiseaseController {
     @PostMapping("/disease/form")
     public String submitForm(@Valid @ModelAttribute DiseaseForm diseaseForm, BindingResult bindingResult){
         // Check for duplicate disease name or SNOMED CT ID
-        if (diseaseRepository.existsByName(diseaseForm.getName())) {
+        if (diseaseService.existsByName(diseaseForm.getName())) {
             bindingResult.rejectValue("name", "error.name", "A disease with this name already exists.");
         }
-        if (diseaseRepository.existsByCode(diseaseForm.getCode())) {
+        if (diseaseForm.getCode() != null && !diseaseForm.getCode().isEmpty() &&
+                diseaseService.existsByCode(diseaseForm.getCode())) {
             bindingResult.rejectValue("code", "error.code", "A disease with this SNOMED CT ID already exists.");
         }
 
         if (bindingResult.hasErrors()) {
+            bindingResult.getAllErrors().forEach(System.out::println);
+            System.out.println("Validation errors detected. Returning to form.");
             return "diseaseForm";
         }
 
+        // Log before saving
+        System.out.println("Saving disease: " + diseaseForm);
+
+        DiseasesTableModel diseaseEntity = this.getDiseasesTableModel(diseaseForm);
+        diseaseService.save(diseaseEntity);
+        System.out.println("Disease saved successfully.");
+        return "redirect:/disease/form";
+    }
+
+    private  DiseasesTableModel getDiseasesTableModel(DiseaseForm diseaseForm) {
         DiseasesTableModel diseaseEntity = new DiseasesTableModel();
         diseaseEntity.setDiseaseId(diseaseForm.getDiseaseId());
         diseaseEntity.setName(diseaseForm.getName());
         diseaseEntity.setDescription(diseaseForm.getDescription());
         diseaseEntity.setCode(diseaseForm.getCode());
-        diseaseRepository.save(diseaseEntity);
-        return "redirect:/disease/form";
+        diseaseEntity.setCreated(new java.sql.Date(System.currentTimeMillis()));
+        return diseaseEntity;
     }
 }

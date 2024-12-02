@@ -18,11 +18,17 @@ public class DiseaseService {
         this.diseaseRepository = diseaseRepository;
     }
 
-    public void save(DiseaseForm body) {
+    public void save(DiseasesTableModel body) {
+        diseaseRepository.save(body);
+    }
 
-        diseaseRepository.save(new DiseasesTableModel(
 
-        ));
+    public boolean existsByName(String name) {
+        return diseaseRepository.existsByName(name);
+    }
+
+    public boolean existsByCode(String code) {
+        return diseaseRepository.existsByCode(code);
     }
 
 
