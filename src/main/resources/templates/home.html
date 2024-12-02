@@ -15,32 +15,6 @@
 </head>
 <body>
 
-<!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="#">WELSH BLOOD SERVICE STAFF PORTAL</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav">
-                <li class="nav-item">
-                    <a class="nav-link" href="home.html">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="about.html">About</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="services.html">Services</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="contact.html">Contact</a>
-                </li>
-            </ul>
-        </div>
-    </div>
-</nav>
-
 <!-- Large Banner -->
 <header class="bg-primary text-white text-center py-5">
     <h1>Welcome WBS Staff!</h1>
@@ -50,13 +24,37 @@
 </header>
 
 
+<!-- Slideshow -->
+<div class="container-fluid px-0 mb-4">
+    <div id="autoCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#autoCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#autoCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#autoCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="bloodDonationA.jpg" class="d-block w-100" alt="bloodDonationA">
+            </div>
+            <div class="carousel-item">
+                <img src="heart.jpg" class="d-block w-100" alt="heart">
+            </div>
+            <div class="carousel-item">
+                <img src="ribbon.jpg" class="d-block w-100" alt="ribbon">
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
 <!-- Main Content Section -->
 <div class="container mt-5">
     <div class="row">
         <!-- Service 1 Card -->
         <div class="col-md-4">
             <div class="card">
-                <img src="https://via.placeholder.com/150" class="card-img-top" alt="Service 1">
+                <img src="travel.jpg" class="card-img-top" alt=" travel">
                 <div class="card-body">
                     <h5 class="card-title">Travel Questionairre Form</h5>
                     <p class="card-text">The travel questionnaire allows staff to efficiently record a donor's
@@ -75,7 +73,7 @@
         <!-- Service 2 Card -->
         <div class="col-md-4">
          <div class="card">
-             <img src="https://via.placeholder.com/150" class="card-img-top" alt="Service 2">
+             <img src="alertForm.jpg" class="card-img-top" alt="alert form">
              <div class="card-body">
                  <h5 class="card-title">Add an Alert Form</h5>
                  <p class="card-text">Use the add an alert form to add information
@@ -88,10 +86,7 @@
 
 
 
-<!-- Footer -->
-<footer class="bg-dark text-white text-center py-4 mt-5">
-    <p>&copy; 2024 Welsh Blood Service. All rights reserved.</p>
-</footer>
+
 
 <!-- Bootstrap JS and dependencies -->
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
