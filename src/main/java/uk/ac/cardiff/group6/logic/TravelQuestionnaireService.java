@@ -33,15 +33,20 @@ public class TravelQuestionnaireService {
         this.userRepository = userRepository;
     }
 
-    public void saveTravelHistory(TravelQuestionnaireForm body) {
+    public void saveTravelHistory(TravelQuestionnaireForm body, Integer userId) {
+        // If the user ID is null, set it to a default value
+        if (userId == null) {
+            userId = 1;
+        }
+
+        // Get the object for the user
+        var userResponse = userRepository.findById(userId);
+        UsersTableModel user = userResponse.orElseThrow(() -> new RuntimeException("User not found"));
+
         // Loop through the questionnaire data and save it individually database
         body.getData().forEach(data -> {
             // Check if the object already exists in the database
             if (travelHistoryRepository.checkIfExists(data) == 0) {
-                // Get the object for the user
-                var userResponse = userRepository.findById(1); //TODO: Change this to the actual user id
-                UsersTableModel user = userResponse.orElseThrow(() -> new RuntimeException("User not found"));
-
                 // Check if the country entered is null
                 CountryTableModel country = null;
                 if (data.getCountryId() != null) {
