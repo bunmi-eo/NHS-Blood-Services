@@ -8,6 +8,6 @@ public class StaffUserSearchPageController {
 
     @GetMapping("/screening/users/search")
     public String getUserSearchPage() {
-        return "StaffUserSearch";  // Name of the HTML file without the extension
+        return "StaffUserSearch";  // Name of the HTML file
     }
 }
