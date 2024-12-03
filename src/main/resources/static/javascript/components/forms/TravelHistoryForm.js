@@ -107,7 +107,7 @@ class TravelHistoryForm {
             <div id="${elementId}"><div class="container-md rounded p-4 bg-light">
                 <div id="${elementId}-error"></div>
                 <label for="${elementId}-search" class="form-label">Search For A Country</label>
-                <input id="${elementId}-search" type="text" class="form-control" placeholder="Start typing a country name..." onchange="TravelHistoryForm.searchForCountry('${elementId}')"><br>
+                <input id="${elementId}-search" type="text" class="form-control" placeholder="Start typing a country name..." oninput="TravelHistoryForm.searchForCountry('${elementId}')"><br>
                 ${TravelHistoryForm.renderDropDown(elementId)}<br>
                 <label for="${elementId}-startDate" class="form-label">Arrival Date</label>
                 <input id="${elementId}-startDate" class="form-control" type="date" /><br>
