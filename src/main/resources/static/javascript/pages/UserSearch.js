@@ -5,7 +5,7 @@ class UserSearch {
     static async searchForUser() {
         const searchQuery = document.getElementById('user-search').value;
 
-        if (searchQuery.length >= 3) {
+        if (searchQuery.length >= 2) {
             const response = await fetch(`/api/users/search/${searchQuery}`);
 
             if (response.ok) {
