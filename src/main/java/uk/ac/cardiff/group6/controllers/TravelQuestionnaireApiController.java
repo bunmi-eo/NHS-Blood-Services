@@ -28,6 +28,6 @@ public class TravelQuestionnaireApiController {
      */
     @PostMapping("/travel")
     public void saveTravelHistory(@RequestBody TravelQuestionnaireForm body) {
-        travelQuestionnaireService.saveTravelHistory(body);
+        travelQuestionnaireService.saveTravelHistory(body, null);
     }
 }
