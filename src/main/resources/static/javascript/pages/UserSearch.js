@@ -33,24 +33,24 @@ class UserSearch {
             ${data.map(user => `
                 <li class="list-group-item d-flex justify-content-between align-items-center">
                     ${user.name} (${user.email})
-                    <button class="btn btn-info btn-sm" onclick="UserSearch.selectUser(${user.userId})">Select</button>
+                    <button class="btn btn-info btn-sm" onclick="UserSearch.selectUser(${user.userId}, '${user.name}', '${user.email}')">Select</button>
                 </li>`).join('')}
         </ul>`;
     }
 
     /**
-     * Selects a user and redirects to the user details page or performs any action needed
+     * Selects a user and displays the selected user's details below the search box
      * @param {number} userId - ID of the selected user
+     * @param {string} name - Name of the selected user
+     * @param {string} email - Email of the selected user
      */
-    static async selectUser(userId) {
-        const response = await fetch(`/api/users/${userId}`);
-
-        if (response.ok) {
-            const user = await response.json();
-            // Do something with the selected user (e.g., pre-fill a form)
-            alert(`Selected User: ${user.name}`);
-        } else {
-            alert('Error selecting user.');
-        }
+    static async selectUser(userId, name, email) {
+        // Display selected user below the search box
+        const selectedUserContainer = document.getElementById('selected-user-container');
+        selectedUserContainer.innerHTML = `
+            <div class="alert alert-success">
+                <strong>Selected User:</strong> ${name} (${email})
+            </div>
+        `;
     }
 }
