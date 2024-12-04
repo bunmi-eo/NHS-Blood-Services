@@ -9,9 +9,12 @@ import java.util.List;
 
 @Service
 public class SearchService {
+    private final UserRepository userRepository;
 
     @Autowired
-    private UserRepository userRepository;
+    public SearchService(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
 
     public List<UsersTableModel> searchByName(String query) {
         return userRepository.searchByName(query);

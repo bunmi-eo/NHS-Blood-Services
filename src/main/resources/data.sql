@@ -5,6 +5,7 @@ INSERT INTO users (email, password, salt, name, nhs_number, is_staff) VALUES
                                                                           ('charlie.davis@example.com', 'password202', 'salt202', 'Charlie Davis', 3344556677, false),
                                                                           ('diana.evans@example.com', 'password303', 'salt303', 'Diana Evans', 4455667788, true),
                                                                           ('edward.frank@example.com', 'password404', 'salt404', 'Edward Frank', 5566778899, false);
+
 -- Insert dummy data into country table
 INSERT INTO country (country_name) VALUES
                                        ('United Kingdom'),
@@ -16,11 +17,6 @@ INSERT INTO regions (country_ID, region_name) VALUES
                                                   (1, 'Scotland'),
                                                   (2, 'California'),
                                                   (2, 'Texas');
-
--- Insert dummy data into travel_histories table
-INSERT INTO travel_histories (user_ID, region_ID, start_date, end_date) VALUES
-                                                                            (1, 1, '2023-01-01 00:00:00', '2023-01-10 00:00:00'),
-                                                                            (2, 3, '2023-02-01 00:00:00', '2023-02-15 00:00:00');
 
 -- Insert dummy data into diseases table
 INSERT INTO diseases (code, name, description) VALUES
@@ -34,6 +30,11 @@ INSERT INTO disease_symptoms (disease_ID, symptom) VALUES
                                                        (2, 'Shortness of breath'),
                                                        (2, 'Loss of taste or smell');
 
+-- Insert dummy data into travel_histories table
+INSERT INTO travel_histories (user_ID, region_ID, start_date, end_date) VALUES
+                                                                            (1, 1, '2023-01-01 00:00:00', '2023-01-10 00:00:00'),
+                                                                            (2, 3, '2023-02-01 00:00:00', '2023-02-15 00:00:00');
+
 -- Insert dummy data into country_alerts table
 INSERT INTO country_alerts (country_ID, disease_ID, alert_level) VALUES
                                                                      (1, 1, 2),
@@ -43,5 +44,3 @@ INSERT INTO country_alerts (country_ID, disease_ID, alert_level) VALUES
 INSERT INTO region_alerts (region_ID, disease_ID, alert_level) VALUES
                                                                    (1, 1, 1),
                                                                    (3, 2, 2);
-
-
