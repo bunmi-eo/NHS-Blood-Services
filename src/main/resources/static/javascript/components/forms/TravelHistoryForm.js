@@ -34,7 +34,7 @@ class TravelHistoryForm {
      * @param data The data to render in the drop-down
      * @returns {string} The HTML to render the drop-down
      */
-    static async renderDropDown(elementId, data = null) {
+    static renderDropDown(elementId, data = null) {
         // Check if there is no data
         if (data == null) {
             return `<div id="${elementId}-dropdown-container"></div>`;
@@ -45,15 +45,12 @@ class TravelHistoryForm {
         }
         // If there is only one country, then render a text input
         else if (data.length === 1) {
-            // Run the itemChange function to update the region drop-down
-            await TravelHistoryRegionForm.itemChange(elementId);
-
             // Render the text input
             return `
                 <div id="${elementId}-dropdown-container">
                     <label for="${elementId}-dropdown-placeholder" class="form-label">Chosen Country</label>
                     <input value="${data[0]['countryName']}" id="${elementId}-dropdown-placeholder" type="text" class="form-control" disabled readonly>
-                    <input value="${data[0]['countryId']}" id="${elementId}-dropdown" type="hidden">
+                    <input value="${data[0]['countryId']}" id="${elementId}-dropdown" onload="TravelHistoryRegionForm.itemChange('${elementId}')" type="hidden">
                 </div>
             `
         }
