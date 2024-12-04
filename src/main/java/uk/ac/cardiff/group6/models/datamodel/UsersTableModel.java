@@ -16,6 +16,7 @@ public class UsersTableModel {
     private @Lob @Column(nullable=false) String email;
     private @Lob @Column(nullable=false) String password;
     private @Lob @Column(nullable=false) String salt;
+    private @Lob @Column(nullable=false) String name;
     private long nhsNumber;
     private boolean isStaff;
     private java.sql.Date created;
