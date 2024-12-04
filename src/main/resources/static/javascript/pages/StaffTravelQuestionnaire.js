@@ -1,7 +1,6 @@
 // Global Variables (local memory)
 let travelHistoryForm;
-
-//TODO: Here you might want to add another variable to hold the user search results
+let selectedUserId = null; // To store the selected user's ID
 
 class StaffTravelQuestionnaire {
     /**
@@ -9,13 +8,18 @@ class StaffTravelQuestionnaire {
      */
     static load() {
         // Construct travelHistoryForm
-        travelHistoryForm = new TravelHistoryForm()
-        //TODO: You'll want to use your new global variable here to store the user search results
+        travelHistoryForm = new TravelHistoryForm();
 
         // Load the drop-down form
-        travelHistoryForm.renderForm("country-select")
+        travelHistoryForm.renderForm("country-select");
 
-        //TODO: You'll want to call a function to load the user search form here
+        // User search form is already in the HTML; we just link the selected user to our variable
+        document.getElementById('selected-user-container').addEventListener('click', function () {
+            const selectedUser = document.querySelector('#selected-user-container .alert');
+            if (selectedUser) {
+                selectedUserId = selectedUser.getAttribute('data-user-id'); // Assuming you include the user ID in the alert container
+            }
+        });
     }
 
     /**
@@ -23,28 +27,50 @@ class StaffTravelQuestionnaire {
      */
     static async submitForm() {
         // Set the button to a loading state
-        document.getElementById("questionnaire-submit").innerHTML = "<span class='spinner-border spinner-border-sm' role='status' aria-hidden='true'></span> Submitting...";
-        document.getElementById("questionnaire-submit").disabled = true;
+        const submitButton = document.getElementById("questionnaire-submit");
+        submitButton.innerHTML = "<span class='spinner-border spinner-border-sm' role='status' aria-hidden='true'></span> Submitting...";
+        submitButton.disabled = true;
 
-        // Compile the data from the form
-        let data = travelHistoryForm.compileData(); //TODO: This is basically getting all the data from the travel history part of the form
+        // Compile the data from the travel history form
+        const travelData = travelHistoryForm.compileData();
 
-        //TODO: You'll want to get the data from the user search part of the form here
-
-        // Check if the data is null
-        if (data === null) {
+        // Check if the travel form or selected user is null
+        if (travelData === null) {
             document.getElementById("errors").innerHTML = ErrorFactory.renderBanner(400, "Please fill out all fields correctly.");
-        }
-        //TODO: You'll want to check if the user search data is null here
-        else {
-            /* TODO: Send the data to the server, refer to the TravelQuestionnaire.js file for how to do this
-            * When it comes to errors you will want to use the ErrorFactory.renderBanner method to display the error message
-            * And use the response.status and response.statusText to get the status code and status message respectively
-             */
+            submitButton.innerHTML = "Submit Questionnaire";
+            submitButton.disabled = false;
+            return;
         }
 
-        // Reset the button
-        document.getElementById("questionnaire-submit").innerHTML = "Submit Questionnaire";
-        document.getElementById("questionnaire-submit").disabled = false;
+        if (!selectedUserId) {
+            document.getElementById("errors").innerHTML = ErrorFactory.renderBanner(400, "Please select a user.");
+            submitButton.innerHTML = "Submit Questionnaire";
+            submitButton.disabled = false;
+            return;
+        }
+
+        try {
+            // Send the data to the server
+            const response = await fetch(`/api/travelQuestionnaire/${selectedUserId}`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ data: travelData })
+            });
+
+            if (response.ok) {
+                document.getElementById("errors").innerHTML = "<div class='alert alert-success'>Questionnaire submitted successfully!</div>";
+            } else {
+                const errorText = await response.text();
+                document.getElementById("errors").innerHTML = ErrorFactory.renderBanner(response.status, errorText);
+            }
+        } catch (error) {
+            document.getElementById("errors").innerHTML = ErrorFactory.renderBanner(500, "An unexpected error occurred.");
+        } finally {
+            // Reset the button
+            submitButton.innerHTML = "Submit Questionnaire";
+            submitButton.disabled = false;
+        }
     }
 }

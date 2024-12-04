@@ -45,12 +45,12 @@ class UserSearch {
      * @param {string} email - Email of the selected user
      */
     static async selectUser(userId, name, email) {
-        // Display selected user below the search box
         const selectedUserContainer = document.getElementById('selected-user-container');
         selectedUserContainer.innerHTML = `
-            <div class="alert alert-success">
-                <strong>Selected User:</strong> ${name} (${email})
-            </div>
-        `;
+        <div class="alert alert-success" data-user-id="${userId}">
+            <strong>Selected User:</strong> ${name} (${email})
+        </div>
+    `;
+        selectedUserId = userId; // Update the global variable
     }
 }
