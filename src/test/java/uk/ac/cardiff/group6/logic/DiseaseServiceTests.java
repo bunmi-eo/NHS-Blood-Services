@@ -22,11 +22,12 @@ public class DiseaseServiceTests {
     @Test
     public void insertNewDiseaseTest() {
         // Insert a new disease
-        DiseasesTableModel newDisease = new DiseasesTableModel();
-        newDisease.setName("Test Disease");
-        newDisease.setDescription("Test Description");
-        newDisease.setCode("TEST123");
-        newDisease.setCreated(new java.sql.Date(System.currentTimeMillis()));
+        DiseasesTableModel newDisease = new DiseasesTableModel(
+                0,
+                "TEST123",
+                "Test Disease",
+                "Test Description",
+                new java.sql.Date(System.currentTimeMillis()));
 
         // Save the disease using the service
         diseaseService.save(newDisease);

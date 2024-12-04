@@ -12,8 +12,8 @@ import lombok.NoArgsConstructor;
 @Table(name = "diseases")
 public class DiseasesTableModel {
     private @Id @GeneratedValue(strategy = GenerationType.IDENTITY) Integer diseaseId;
-    private String code;
-    private String name;
+    private @Lob String code;
+    private @Lob String name;
     private @Lob String description;
     private java.sql.Date created;
 }

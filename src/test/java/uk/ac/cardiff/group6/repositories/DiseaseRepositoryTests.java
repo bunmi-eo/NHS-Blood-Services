@@ -18,11 +18,13 @@ public class DiseaseRepositoryTests {
     @Test
     public void testExistsByName() {
         // Arrange: Insert a test disease
-        DiseasesTableModel disease = new DiseasesTableModel();
-        disease.setName("Test Disease");
-        disease.setCode("TEST123");
-        disease.setDescription("A test disease");
-        disease.setCreated(new java.sql.Date(System.currentTimeMillis()));
+        DiseasesTableModel disease = new DiseasesTableModel(
+                0,
+                "TEST123",
+                "Test Disease",
+                "A test disease",
+                new java.sql.Date(System.currentTimeMillis())
+        );
         diseaseRepository.save(disease);
 
         // Act & Assert: Verify existsByName works
@@ -33,11 +35,13 @@ public class DiseaseRepositoryTests {
     @Test
     public void testExistsByCode() {
         // Arrange: Insert a test disease
-        DiseasesTableModel disease = new DiseasesTableModel();
-        disease.setName("Another Disease");
-        disease.setCode("UNIQUE123");
-        disease.setDescription("Another test disease");
-        disease.setCreated(new java.sql.Date(System.currentTimeMillis()));
+        DiseasesTableModel disease = new DiseasesTableModel(
+                0,
+                "UNIQUE123",
+                "Another Disease",
+                "Another test disease",
+                new java.sql.Date(System.currentTimeMillis())
+        );
         diseaseRepository.save(disease);
 
         // Act & Assert: Verify existsByCode works

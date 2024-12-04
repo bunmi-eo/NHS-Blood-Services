@@ -49,9 +49,6 @@ public class DiseaseController {
             return "diseaseForm";
         }
 
-        // Log before saving
-        System.out.println("Saving disease: " + diseaseForm);
-
         DiseasesTableModel diseaseEntity = this.getDiseasesTableModel(diseaseForm);
         diseaseService.save(diseaseEntity);
         System.out.println("Disease saved successfully.");
