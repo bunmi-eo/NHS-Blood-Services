@@ -38,23 +38,19 @@ public class DiseaseController {
         if (diseaseService.existsByName(diseaseForm.getName())) {
             bindingResult.rejectValue("name", "error.name", "A disease with this name already exists.");
         }
+
         if (diseaseForm.getCode() != null && !diseaseForm.getCode().isEmpty() &&
                 diseaseService.existsByCode(diseaseForm.getCode())) {
             bindingResult.rejectValue("code", "error.code", "A disease with this SNOMED CT ID already exists.");
-        }
-
-        if (bindingResult.hasErrors()) {
-            bindingResult.getAllErrors().forEach(System.out::println);
-            System.out.println("Validation errors detected. Returning to form.");
             return "diseaseForm";
         }
 
         DiseasesTableModel diseaseEntity = this.getDiseasesTableModel(diseaseForm);
         diseaseService.save(diseaseEntity);
-        System.out.println("Disease saved successfully.");
         return "redirect:/disease/form";
     }
 
+    // Convert the DiseaseForm to DiseasesTableModel
     private  DiseasesTableModel getDiseasesTableModel(DiseaseForm diseaseForm) {
         DiseasesTableModel diseaseEntity = new DiseasesTableModel();
         diseaseEntity.setDiseaseId(diseaseForm.getDiseaseId());

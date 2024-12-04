@@ -22,11 +22,11 @@ public class DiseaseService {
         diseaseRepository.save(body);
     }
 
-
+    // Check if a disease with the given name exists
     public boolean existsByName(String name) {
         return diseaseRepository.existsByName(name);
     }
-
+    // Check if a disease with the given SNOMED CT ID exists
     public boolean existsByCode(String code) {
         return diseaseRepository.existsByCode(code);
     }
