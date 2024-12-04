@@ -34,7 +34,7 @@ class TravelHistoryForm {
      * @param data The data to render in the drop-down
      * @returns {string} The HTML to render the drop-down
      */
-    static renderDropDown(elementId, data = null) {
+    static async renderDropDown(elementId, data = null) {
         // Check if there is no data
         if (data == null) {
             return `<div id="${elementId}-dropdown-container"></div>`;
@@ -45,6 +45,10 @@ class TravelHistoryForm {
         }
         // If there is only one country, then render a text input
         else if (data.length === 1) {
+            // Run the itemChange function to update the region drop-down
+            await TravelHistoryRegionForm.itemChange(elementId);
+
+            // Render the text input
             return `
                 <div id="${elementId}-dropdown-container">
                     <label for="${elementId}-dropdown-placeholder" class="form-label">Chosen Country</label>
@@ -58,7 +62,7 @@ class TravelHistoryForm {
         return `
             <div id="${elementId}-dropdown-container">
                 <label for="${elementId}-dropdown" class="form-label">Please Choose A Country</label>
-                <select class="form-select" multiple id="${elementId}-dropdown" name="${elementId}-dropdown">
+                <select class="form-select" multiple id="${elementId}-dropdown" name="${elementId}-dropdown" onchange="TravelHistoryRegionForm.itemChange('${elementId}')">
                     ${data.map((country) => {
                         return `
                             <option value="${country['countryId']}">${country['countryName']}</option>
@@ -110,9 +114,9 @@ class TravelHistoryForm {
                 <input id="${elementId}-search" type="text" class="form-control" placeholder="Start typing a country name..." oninput="TravelHistoryForm.searchForCountry('${elementId}')"><br>
                 ${TravelHistoryForm.renderDropDown(elementId)}<br>
                 <label for="${elementId}-startDate" class="form-label">Arrival Date</label>
-                <input id="${elementId}-startDate" class="form-control" type="date" /><br>
+                <input id="${elementId}-startDate" class="form-control" onchange="TravelHistoryRegionForm.itemChange('${elementId}')" type="date" /><br>
                 <label for="${elementId}-endDate" class="form-label">Departure Date</label>
-                <input id="${elementId}-endDate" class="form-control" type="date" /><br>
+                <input id="${elementId}-endDate" class="form-control" onchange="TravelHistoryRegionForm.itemChange('${elementId}')" type="date" /><br>
                 <button class="btn btn-danger" onclick="travelHistoryForm.deleteForm('${elementId}')">Remove Entry</button>
             </div><br></div>
             ${addButton}
