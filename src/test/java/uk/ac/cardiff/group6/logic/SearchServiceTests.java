@@ -15,6 +15,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
 
 @SpringBootTest
+@Sql(scripts = "/import-test.sql", executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD) // Load test data
+@Sql(scripts = "/cleanup-test.sql", executionPhase = Sql.ExecutionPhase.AFTER_TEST_METHOD) // Clean up after tests
+
 public class SearchServiceTests {
 
     @MockBean
@@ -26,12 +29,12 @@ public class SearchServiceTests {
     @Test
     public void testSearchByName_ValidQuery() {
         UsersTableModel user = new UsersTableModel();
-        user.setName("John Doe");
-        when(userRepository.searchByName("John Doe")).thenReturn(Collections.singletonList(user));
+        user.setName("John");
+        when(userRepository.searchByName("John")).thenReturn(Collections.singletonList(user));
 
-        List<UsersTableModel> result = searchService.searchByName("John Doe");
+        List<UsersTableModel> result = searchService.searchByName("John");
         assertThat(result).isNotEmpty();
-        assertThat(result.get(0).getName()).isEqualTo("John Doe");
+        assertThat(result.get(0).getName()).isEqualTo("John");
     }
 
     @Test

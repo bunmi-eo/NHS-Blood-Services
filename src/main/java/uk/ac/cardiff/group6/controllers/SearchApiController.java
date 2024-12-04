@@ -30,7 +30,6 @@ public class SearchApiController {
     @ResponseBody
     public List<SearchUserWeb> searchUsers(@PathVariable String query) {
         List<UsersTableModel> users = userRepository.searchByName(query);
-        System.out.println("getting users");
         return users.stream()
                 .map(user -> new SearchUserWeb(user.getUserId(), user.getName(), user.getNhsNumber())) // Adjust the mapping as needed
                 .collect(Collectors.toList());

@@ -16,7 +16,7 @@ public class SearchService {
         this.userRepository = userRepository;
     }
 
-    public List<UsersTableModel> searchByName(String query) {
-        return userRepository.searchByName(query);
+    public List<UsersTableModel> searchByName(String name) {
+        return userRepository.searchByName(name);
     }
 }
