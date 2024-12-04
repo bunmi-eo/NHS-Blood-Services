@@ -30,7 +30,7 @@
                         $('#search-results').empty(); // Clear previous results
                         if (data.length > 0) {
                             data.forEach(function(item) {
-                                $('#search-results').append('<li class="list-group-item">Name: ' + item.name + ', NHS Number: ' + item.nhsNumber + '</li>');
+                                $('#search-results').append('<li class="list-group-item">Name: ' + item.name + ', NHS Number: ' + item.nhsNumber + ' <a href="/DonorAlerts/' + item.userId + '">View Alerts</a></li>');
                             });
                         } else {
                             $('#search-results').append('<li class="list-group-item">No results found</li>');
