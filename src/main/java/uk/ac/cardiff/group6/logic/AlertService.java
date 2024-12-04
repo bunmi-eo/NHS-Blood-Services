@@ -4,26 +4,30 @@
  import org.springframework.beans.factory.annotation.Autowired;
  import org.springframework.stereotype.Service;
 
- import uk.ac.cardiff.group6.models.datamodel.*;
  import uk.ac.cardiff.group6.models.form.AlertForm;
  import uk.ac.cardiff.group6.repositories.*;
 
  @Service
  public class AlertService {
-  private final AlertRepository alertRepository;
-
 
   @Autowired
-  public AlertService(
-          AlertRepository alertRepository,
-          CountryRepository countryRepository,
-          RegionsRepository regionsRepository,
-          UserRepository userRepository
-  ) {
+  public AlertService(AlertRepository alertRepository) {
    this.alertRepository = alertRepository;
-   this.countryRepository = countryRepository;
-   this.regionsRepository = regionsRepository;
-   this.userRepository = userRepository;
+  }
+  public void save(AlertForm body) {
+   alertRepository.save(body);
   }
 
+  public boolean existsByName(String name) {
+   return alertRepository.existsByName(name);
+  }
+
+
+
+
  }
+
+
+
+
+

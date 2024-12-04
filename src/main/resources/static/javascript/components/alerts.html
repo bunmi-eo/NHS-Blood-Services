@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns="http://www.w3.org/1999/html">
+<html lang="en" >
 
 <head>
 
@@ -18,13 +18,14 @@
 
 </head>
 
-<body onload="Alert.load()">
+<body>
 
 </header>
 
 
-<form id="alertForm" class="needs-validation" novalidate>
-    <div id="alert-name" class="mb-3">
+<!--/*@thymesVar id="alerts"-->
+<form th:action="@{/alert/form}" th:method="post" th:object="${alertForm}" id="alertForm" class="needs-validation" novalidate>
+    <div id="alert-name" class="addAlert">
         <label for="alertName" class="form-label">Alert Name</label>
         <input type="text" class="form-control" id="alertName" name="alertName" required
                maxlength="100" placeholder="Enter alert name">
@@ -33,30 +34,45 @@
         </div>
     </div>
 
-    <div class="mb-3">
+    <!-- Start Date Section -->
+    <div class="addAlert">
+        <label for="startDate" class="form-label">Start Date</label>
+        <input type="date" class="form-control" id="startDate" name="startDate" required>
+        <div class="invalid-feedback">
+            Please provide a valid start date.
+        </div>
+    </div>
+
+    <!-- End Date Section -->
+    <div class="addAlert">
+        <label for="endDate" class="form-label">End Date (Optional)</label>
+        <input type="date" class="form-control" id="endDate" name="endDate">
+    </div>
+
+    <div class="addAlert">
         <label for="selectionType" class="form-label">Selection Type</label>
-        <select class="form-select" id="selectionType" name="selectionType" required>
+        <select class="form-select" id="selectionType" th:field="*{#messages}" required>
             <option value="">Select an Option</option>
             <option value="COUNTRY">Country</option>
             <option value="REGION">Region</option>
         </select>
     </div>
 
-    <div id="country" class="mb-3" style="display: none;">
+    <div id="country" class="addAlert" style="display: none;">
         <label for="countrySelect" class="form-label">Countries</label>
         <select class="form-select" id="countrySelect" name="countryId" multiple>
             <!-- Populate countries dynamically -->
         </select>
     </div>
 
-    <div id="region" class="mb-3" style="display: none;">
+    <div id="region" class="addAlert" style="display: none;">
         <label for="regionSelect" class="form-label">Regions</label>
         <select class="form-select" id="regionSelect" name="regionId" multiple>
             <!-- Populate regions dynamically -->
         </select>
     </div>
 
-    <div id="message" class="mb-3">
+    <div id="message" class="addAlert">
         <label for="staffNotification" class="form-label">Staff Notification Message</label>
         <textarea class="form-control" id="staffNotification" name="message"
                   rows="3" maxlength="500" required></textarea>
@@ -65,37 +81,7 @@
         </div>
     </div>
 
-    <div class="row">
-        <div id="start-date" class="col-md-6 mb-3">
-            <label for="startDate" class="form-label">Effective Start Date</label>
-            <input type="date" class="form-control" id="startDate" name="startDate" required>
-            <div class="invalid-feedback">
-                Please select a start date.
-            </div>
-        </div>
-        <div id="end-date" class="col-md-6 mb-3">
-            <label for="endDate" class="form-label">Effective End Date</label>
-            <input type="date" class="form-control" id="endDate" name="endDate" required>
-            <div class="invalid-feedback">
-                Please select an end date.
-            </div>
-        </div>
-    </div>
-
-    <div  class="mb-3 form-check">
-        <input type="checkbox" class="form-check-input" id="quarantineToggle" name="quarantine">
-        <label class="form-check-label" for="quarantineToggle">Quarantine Required</label>
-    </div>
-
-    <div id="quaratine-days">
-        <div id="quarantineDaysContainer" class="mb-3" style="display: none;">
-            <label for="quarantineDays" class="form-label">Quarantine Duration (Days)</label>
-            <input type="number" class="form-control" id="quarantineDays" name="quarantineDays"
-               min="1" max="30">
-        </div>
-    </div>
-
-    <div class="mb-3 form-check">
+    <div class="addAlert form-check">
         <input type="checkbox" class="form-check-input" id="ongoingAlert" name="ongoingAlert">
         <label class="form-check-label" for="ongoingAlert">Ongoing Alert</label>
     </div>

@@ -1,30 +1,27 @@
+
 package uk.ac.cardiff.group6.models.form;
 
+//import jakarta.validation.constraints.NotEmpty;
+import lombok.*;
 import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
-import java.util.List;
-
+//@Entity
+@Getter
 @Data
 @AllArgsConstructor
-@NoArgsConstructor
 public class AlertForm {
-    private List<Alert> data;
 
-    @Data
-    @AllArgsConstructor
-    @NoArgsConstructor
-    public static class Alert {
+    private String alertName;
+    private String selectionType;
+    private String countryId;
+    private String regionId;
+    private String message;
+    //@NotEmpty(message = "The name cannot be empty")
+    private Boolean ongoingAlert;
 
-        private int alertId, userId, countryId;  //regions are treated as countries
-        private String  message;
-        private String  alertName;
-        private int quarantineDays;
-        private boolean quarantine;
-        private boolean ongoingAlert;
-        private java.sql.Date startDate;
-        private java.sql.Date endDate;
-
+    public AlertForm() {
     }
+
 }
+
+
