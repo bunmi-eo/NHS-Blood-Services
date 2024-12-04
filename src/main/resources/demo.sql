@@ -53,5 +53,6 @@ VALUES (2, 41, null, 4, '2023-01-01', null);
 
 /* Create Users */
 INSERT INTO users
-(user_id, email, is_staff, nhs_number, password, salt, created)
-VALUES (1, 'testing@cardiff.ac.uk', 0, 123456789, 'password', 'salt', CURRENT_DATE);
+(user_id, email, is_staff, nhs_number, name, password, salt, created)
+VALUES (1, 'testing@cardiff.ac.uk', 0, 123456789, 'John Doe', 'password', 'salt', CURRENT_DATE),
+       (2, 'testing2@cardiff.ac.uk', 0, 987654321, 'Jane Doe', 'password', 'salt', CURRENT_DATE);
