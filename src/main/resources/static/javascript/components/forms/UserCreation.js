@@ -62,7 +62,7 @@ const UserCreation = {
 
         // Send data to backend
         try {
-            const response = await fetch('/api/users', {
+            const response = await fetch('/api/create/user', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -74,11 +74,11 @@ const UserCreation = {
                 alert("User added successfully!");
                 document.getElementById('new-user-form').remove();
             } else {
-                alert("Error adding user.");
+                alert("Error adding user. 1");
             }
         } catch (error) {
             console.error("Error:", error);
-            alert("Error adding user.");
+            alert("Error adding user. 2");
         }
     }
 };
