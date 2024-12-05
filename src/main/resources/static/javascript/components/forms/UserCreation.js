@@ -1,15 +1,16 @@
-// UserCreation.js
-
 const UserCreation = {
     init: function () {
-        const container = document.getElementById('user-dropdown-container');
+        const buttonContainer = document.getElementById('user-creation-container'); // Fixed container
 
         // Add "Can't find user" button
         const button = document.createElement('button');
         button.textContent = "Can't find user?";
         button.className = 'btn btn-secondary mt-3';
         button.onclick = UserCreation.showForm;
-        container.appendChild(button);
+        buttonContainer.appendChild(button);
+
+        // Center the button using Bootstrap classes
+        buttonContainer.classList.add('d-flex', 'justify-content-center');
     },
 
     showForm: function () {
@@ -43,6 +44,10 @@ const UserCreation = {
         `;
 
         container.appendChild(form);
+
+        // Hide the "Can't find user?" button once the form is shown
+        const buttonContainer = document.getElementById('user-creation-container');
+        buttonContainer.style.display = 'none';
     },
 
     submitForm: async function () {
