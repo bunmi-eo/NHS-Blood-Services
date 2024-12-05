@@ -1,0 +1,25 @@
+package uk.ac.cardiff.group6.controllers;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import uk.ac.cardiff.group6.services.FormService;
+
+@Controller
+public class DashboardApiController {
+
+    @Autowired
+    private FormService formService;
+
+    @GetMapping("/dashboard")
+    public String getDashboard(Model model) {
+        model.addAttribute("lastFilledTravelHistory", formService.getLastFilledTravelHistory());
+        return "dashboard";
+    }
+
+    @GetMapping("/api/forms/last-filled/travel-history")
+    public String getLastFilledTravelHistory() {
+        return formService.getLastFilledTravelHistory();
+    }
+}
