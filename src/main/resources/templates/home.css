@@ -3,28 +3,3 @@
     height: 400px;
     object-fit: cover;
 }
-
-
-
-/*  Custom Styles for the Slideshow
-.carousel-inner img {
-    height: 400px; /* Adjust the height of the images */
-/* object-fit: cover; /* Ensure the images cover the space properly */
-/* } */
-
-/*.carousel-caption h5 {
-    font-size: 2rem;
-    background-color: rgba(0, 0, 0, 0.5);
-    padding: 10px;
-}
-
-.carousel-caption p {
-    font-size: 1.2rem;
-    background-color: rgba(0, 0, 0, 0.5);
-    padding: 5px;
-}
-.rel {
-    position: absolute;
-    left: 50vw;
-    bottom: 0;
-}  */

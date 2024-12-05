@@ -16,7 +16,7 @@ public class HomeTest {
         private MockMvc mockMvc;
 
         @Test
-        public void testHomePage() throws Exception {
+        public void testHome() throws Exception {
                 mockMvc.perform(get("/home"))
                         .andExpect(status().isOk()) // This that the response status is 200 OK
                         .andExpect(view().name("home")) // Then that the view name is "home"
@@ -25,7 +25,7 @@ public class HomeTest {
         }
 
         @Test
-        public void testTravelQuestionnairePage() throws Exception {
+        public void testTravelQuestionnaire() throws Exception {
                 mockMvc.perform(get("/screening/questionnaire/travel"))
                         .andExpect(status().isOk()) // This will check that the response status is 200 OK
                         .andExpect(view().name("home")) // Then this will check that the view name is "home"
