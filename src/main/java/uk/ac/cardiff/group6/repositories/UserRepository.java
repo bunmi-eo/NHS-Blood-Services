@@ -16,4 +16,7 @@ public interface UserRepository  extends JpaRepository<UsersTableModel, Integer>
 
     // Custom query to check if email exists
     boolean existsByEmail(String email);
+
+    // Custom query to check if NHS number exists
+    boolean existsByNhsNumber(long nhsNumber);
 }

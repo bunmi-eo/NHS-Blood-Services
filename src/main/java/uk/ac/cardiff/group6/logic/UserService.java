@@ -23,6 +23,11 @@ public class UserService {
             throw new IllegalArgumentException("Email already exists.");
         }
 
+        // Check if the NHS number already exists
+        if (userRepository.existsByNhsNumber(userForm.getNhsNumber())) {
+            throw new IllegalArgumentException("NHS Number already exists.");
+        }
+
         UsersTableModel newUser = new UsersTableModel();
         newUser.setName(userForm.getName());
         newUser.setEmail(userForm.getEmail());
