@@ -50,6 +50,21 @@ const UserCreation = {
         buttonContainer.style.display = 'none';
     },
 
+    showAlert: function (message, type = 'danger') {
+        const alertContainer = document.getElementById('alert-container');
+        const alertDiv = document.createElement('div');
+        alertDiv.className = `alert alert-${type} mt-3`;
+        alertDiv.textContent = message;
+
+        // Append the alert to the container
+        alertContainer.appendChild(alertDiv);
+
+        // Automatically remove the alert after a few seconds
+        setTimeout(() => {
+            alertDiv.remove();
+        }, 5000);
+    },
+
     submitForm: async function () {
         // Collect form data
         const name = document.getElementById('new-user-name').value;
@@ -58,7 +73,7 @@ const UserCreation = {
 
         // Validate inputs (basic example)
         if (!name || !email || !nhsNumber) {
-            alert("Please fill in all fields.");
+            UserCreation.showAlert("Please fill in all fields.");
             return;
         }
 
@@ -76,16 +91,16 @@ const UserCreation = {
             });
 
             if (response.ok) {
-                alert("User added successfully!");
+                UserCreation.showAlert("User added successfully!", 'success');
                 document.getElementById('new-user-form').remove();
             } else {
                 // Handle the case when email already exists
                 const errorMessage = await response.text();
-                alert(errorMessage);  // Display the error message from the backend
+                UserCreation.showAlert(errorMessage);
             }
         } catch (error) {
             console.error("Error:", error);
-            alert("Error adding user.");
+            UserCreation.showAlert("Error adding user.");
         }
     }
 };
