@@ -74,11 +74,13 @@ const UserCreation = {
                 alert("User added successfully!");
                 document.getElementById('new-user-form').remove();
             } else {
-                alert("Error adding user. 1");
+                // Handle the case when email already exists
+                const errorMessage = await response.text();
+                alert(errorMessage);  // Display the error message from the backend
             }
         } catch (error) {
             console.error("Error:", error);
-            alert("Error adding user. 2");
+            alert("Error adding user.");
         }
     }
 };
