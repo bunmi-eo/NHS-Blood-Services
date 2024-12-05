@@ -1,0 +1,87 @@
+// UserCreation.js
+
+const UserCreation = {
+    init: function () {
+        const container = document.getElementById('user-dropdown-container');
+
+        // Add "Can't find user" button
+        const button = document.createElement('button');
+        button.textContent = "Can't find user?";
+        button.className = 'btn btn-secondary mt-3';
+        button.onclick = UserCreation.showForm;
+        container.appendChild(button);
+    },
+
+    showForm: function () {
+        // Check if form already exists to prevent duplicates
+        if (document.getElementById('new-user-form')) return;
+
+        const container = document.getElementById('user-dropdown-container');
+
+        // Create the form dynamically
+        const form = document.createElement('div');
+        form.id = 'new-user-form';
+        form.className = 'mt-3 p-3 bg-light rounded';
+
+        form.innerHTML = `
+            <h5>Add New User</h5>
+            <form id="user-form">
+                <div class="mb-3">
+                    <label for="new-user-name" class="form-label">Name</label>
+                    <input id="new-user-name" type="text" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label for="new-user-email" class="form-label">Email</label>
+                    <input id="new-user-email" type="email" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label for="new-user-nhs" class="form-label">NHS Number</label>
+                    <input id="new-user-nhs" type="number" class="form-control" required>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="UserCreation.submitForm()">Submit</button>
+            </form>
+        `;
+
+        container.appendChild(form);
+    },
+
+    submitForm: async function () {
+        // Collect form data
+        const name = document.getElementById('new-user-name').value;
+        const email = document.getElementById('new-user-email').value;
+        const nhsNumber = document.getElementById('new-user-nhs').value;
+
+        // Validate inputs (basic example)
+        if (!name || !email || !nhsNumber) {
+            alert("Please fill in all fields.");
+            return;
+        }
+
+        // Create payload
+        const userPayload = { name, email, nhsNumber };
+
+        // Send data to backend
+        try {
+            const response = await fetch('/api/users', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(userPayload)
+            });
+
+            if (response.ok) {
+                alert("User added successfully!");
+                document.getElementById('new-user-form').remove();
+            } else {
+                alert("Error adding user.");
+            }
+        } catch (error) {
+            console.error("Error:", error);
+            alert("Error adding user.");
+        }
+    }
+};
+
+// Initialize when the page loads
+document.addEventListener('DOMContentLoaded', UserCreation.init);
