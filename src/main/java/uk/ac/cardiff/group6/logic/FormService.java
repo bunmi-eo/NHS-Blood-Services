@@ -1,3 +1,4 @@
+// src/main/java/uk/ac/cardiff/group6/logic/FormService.java
 package uk.ac.cardiff.group6.logic;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,8 +14,8 @@ public class FormService {
     @Autowired
     private FormRepository formRepository;
 
-    public String getLastFilledTravelHistory() {
-        LocalDate lastFilledDate = formRepository.findLastFilledDateByUserId(1); // Example user ID
+    public String getLastTravelDateByUserId() {
+        LocalDate lastFilledDate = formRepository.findLastTravelDateByUserId(1); // Example user ID
         if (lastFilledDate == null) {
             return "Never filled out";
         }

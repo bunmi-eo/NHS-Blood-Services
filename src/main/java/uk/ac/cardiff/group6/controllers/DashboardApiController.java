@@ -4,7 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import uk.ac.cardiff.group6.services.FormService;
+import uk.ac.cardiff.group6.logic.FormService;
 
 @Controller
 public class DashboardApiController {
@@ -14,12 +14,17 @@ public class DashboardApiController {
 
     @GetMapping("/dashboard")
     public String getDashboard(Model model) {
-        model.addAttribute("lastFilledTravelHistory", formService.getLastFilledTravelHistory());
+        model.addAttribute("lastFilledTravelHistory", formService.getLastTravelDateByUserId());
         return "dashboard";
     }
 
-    @GetMapping("/api/forms/last-filled/travel-history")
+    @GetMapping("/api/forms/findLastFilledTravelHistory")
     public String getLastFilledTravelHistory() {
-        return formService.getLastFilledTravelHistory();
+        return formService.getLastTravelDateByUserId();
+    }
+
+    @GetMapping("/travelHistory")
+    public String getTravelHistory(Model model) {
+        return "travelHistory";
     }
 }
