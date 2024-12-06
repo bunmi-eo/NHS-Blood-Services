@@ -12,8 +12,5 @@ public class HomeService {
     @Autowired
     private HomeRepository homeRepository;
 
-    public long countDistinctCountriesWithDiseases() {
-        return homeRepository.countDistinctCountriesWithDiseases();
-    }
 
 }
