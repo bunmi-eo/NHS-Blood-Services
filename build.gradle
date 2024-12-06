@@ -37,9 +37,7 @@ dependencies {
     annotationProcessor 'org.projectlombok:lombok'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-    // Selenium Test Dependencies
-    //implementation 'org.selenium.selenium:selenium-java:4.14.0'
-    testImplementation'org.junit.jupiter:junit-jupiter:5.10.0'
+
 
 }
 
