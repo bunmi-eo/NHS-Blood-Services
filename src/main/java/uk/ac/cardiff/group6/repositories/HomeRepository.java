@@ -9,7 +9,4 @@ public class HomeRepository {
     @Autowired
     private DiseaseEntryRepository diseaseEntryRepository;
 
-    public long countDistinctCountriesWithDiseases() {
-        return diseaseEntryRepository.countDistinctByCountry();
-    }
 }

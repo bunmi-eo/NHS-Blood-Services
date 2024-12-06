@@ -16,6 +16,7 @@
 <body>
 <!--<div th:method= "${home}">-->
 
+
 <!-- Large Banner -->
 <header class="bg-primary text-white text-center py-5">
     <h1>Welcome, WBS Staff!</h1>
@@ -23,12 +24,15 @@
         add alerts for at-risk locations,  enhance safety, efficiency and much
         more for the Welsh Blood Service.</p>
 
-    <!-- Displays the count of countries with diseases -->
+  <!--
+    Displays the count of countries with diseases
     <h2>Countries with Diseases:</h2>
     <p th:text="${countryCount}!= null ? countryCount : 'No data available'"></p>
-
+-->
 
 </header>
+
+
 
 
 <!-- Slideshow -->
@@ -41,13 +45,13 @@
         </div>
         <div class="carousel-inner">
             <div class="carousel-item active">
-                <img src="bloodDonationA.jpg" class="d-block w-100" alt="bloodDonationA">
+                <img src="/templates/bloodDonationA.jpg" class="d-block w-100" alt="bloodDonationA">
             </div>
             <div class="carousel-item">
-                <img src="heart.jpg" class="d-block w-100" alt="heart">
+                <img src="/templates/heart.jpg" class="d-block w-100" alt="heart">
             </div>
             <div class="carousel-item">
-                <img src="ribbon.jpg" class="d-block w-100" alt="ribbon">
+                <img src="/templates/ribbon.jpg" class="d-block w-100" alt="ribbon">
             </div>
         </div>
     </div>
@@ -56,40 +60,66 @@
 
 
 <!-- Main Content Section -->
+<!-- About Content -->
 <div class="container mt-5">
     <div class="row">
-        <!--Card -->
-        <div class="col-md-4">
+        <!-- Who are we? -->
+        <div class="col-md-6">
             <div class="card">
-                <img src="travel.jpg" class="card-img-top" alt=" travel">
                 <div class="card-body">
-                    <h5 class="card-title">Travel Questionairre Form</h5>
-                    <p class="card-text">The travel questionnaire allows staff to efficiently record a donor's
-                                         travel history and instantly determine if they have visited an at-risk
-                                         country, ensuring accurate eligibility assessments and maintaining the
-                                         safety of the blood supply chain.</p>
-                    <a href="TravelQuestionnaire.html" class="btn btn-primary">Enter Travel History</a>
+                    <h5 class="card-title">What is This Platform?</h5>
+                    <p class="card-text">This platform is designed to streamline and enhance operations
+                        within the Welsh Blood Service. By integrating cutting-edge technology,
+                        it enables staff to efficiently manage donor travel histories, add critical
+                        alerts for at-risk locations, and ensure the safety and quality of the blood
+                        supply chain. Developed with JPAC guidelines in mind, this platform reflects a
+                        commitment to innovation and excellence in healthcare support.</p>
                 </div>
             </div>
         </div>
 
+        <!-- Our Mission -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Our Mission</h5>
+                    <p class="card-text">Our mission is to safeguard public health by ensuring the safety,
+                        efficiency, and reliability of blood donation processes. With tools
+                        that simplify complex tasks, we aim to empower the Welsh Blood Service
+                        team to make informed decisions and deliver exceptional service. Rooted
+                        in the values of professionalism and innovation, we remain dedicated to
+                        supporting life-saving efforts. </p>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <!-- Our Values -->
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Our Values</h5>
+                    <ul class="list-unstyled">
+                        <li><strong>Integrity:</strong>  Upholding the highest standards of honesty and ethical conduct in all our processes,
+                            in line with JPAC’s stringent guidelines.</li>
+                        <li><strong>Safety:</strong> Prioritizing the well-being of donors and recipients by maintaining rigorous standards
+                            throughout every operation.</li>
+                        <li><strong>Collaboration:</strong> Working closely with JPAC, staff, and stakeholders to foster a cohesive and
+                            efficient blood service network.</li>
+                        <li><strong>Excellence:</strong> Striving to exceed expectations in service delivery, ensuring the reliability and
+                            quality of the blood supply chain.</li>
+                        <li><strong>Innovation:</strong> Continuously evolving to implement the latest advancements in technology and
+                            healthcare practices.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
 
-
-
-        <!--  Card -->
-        <div class="col-md-4">
-         <div class="card">
-             <img src="alertForm.jpg" class="card-img-top" alt="alert form">
-             <div class="card-body">
-                 <h5 class="card-title">Add an Alert Form</h5>
-                 <p class="card-text">Use the add an alert form to add information
-                                      about diseases in specific locations, keeping the database up-to-date with
-                                      JPAC information and ensuring the safety of the blood supply chain.</p>
-                 <a href="alert.html" class="btn btn-primary">Add an Alert</a>
-             </div>
-         </div>
-     </div>
 
 
 
@@ -98,8 +128,8 @@
 <!-- Bootstrap JS and dependencies -->
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
-    </div>
 
-</div>
-</body>>
+
+
+</body>
 </html>
