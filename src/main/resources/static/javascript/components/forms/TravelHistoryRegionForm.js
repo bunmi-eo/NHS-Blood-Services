@@ -1,4 +1,12 @@
+/**
+ * class that handles the region form check boxes
+ */
 class TravelHistoryRegionForm {
+    /**
+     * Handles the item change event
+     * @param elementId The elementId of the form
+     * @returns {Promise<void>} The region check boxes
+     */
     static async itemChange(elementId) {
         // Check if the country dropdown exists
         if (document.getElementById(`${elementId}-dropdown`) === null) {
@@ -38,6 +46,11 @@ class TravelHistoryRegionForm {
         });
     }
 
+    /**
+     * Renders the region check boxes
+     * @param formBody The form body data
+     * @returns {Promise<void>} The region check boxes
+     */
     static async renderForm(formBody) {
         // Get the travel alert data
         const response = await fetch(`/api/alerts/region/searchWithCountry`, {
@@ -98,6 +111,11 @@ class TravelHistoryRegionForm {
         }
     }
 
+    /**
+     * Gets the form check box data
+     * @param element The element to get the data from
+     * @returns {(*|boolean|boolean)[]|null} The form check box data
+     */
     static getFormCheck(element) {
         // Check the element is not null
         if (element.children !== null) {
@@ -111,6 +129,11 @@ class TravelHistoryRegionForm {
         return null
     }
 
+    /**
+     * Compiles the data from the region form check boxes
+     * @param elementId The elementId of the form
+     * @returns {*[]} The data compiled
+     */
     static compileData(elementId) {
         let data = [];
 
