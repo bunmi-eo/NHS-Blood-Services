@@ -149,7 +149,15 @@ class TravelHistoryForm {
             // Get the ticked regions
             const regions = TravelHistoryRegionForm.compileData(elementId);
 
-            console.log(regions);
+            // Add the regions to the data array
+            for (const region of regions) {
+                data.push({
+                    countryId: null,
+                    regionId: Number(region),
+                    startDate: document.getElementById(elementId+"-startDate").value,
+                    endDate: document.getElementById(elementId+"-endDate").value
+                });
+            }
 
             // Clear the form's error data
             document.getElementById(elementId+"-error").innerHTML = "";
