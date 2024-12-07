@@ -19,6 +19,6 @@ public interface CountryRepository extends JpaRepository<CountryTableModel, Inte
      * @param countryName The name of the country to search for
      * @return A list of countries with the given name
      */
-    @Query("SELECT c FROM CountryTableModel c WHERE c.countryName LIKE %:countryName%")
+    @Query("SELECT c FROM CountryTableModel c WHERE c.countryName LIKE %:countryName% ORDER BY c.countryName")
     List<CountryTableModel> searchCountryByName(String countryName);
 }

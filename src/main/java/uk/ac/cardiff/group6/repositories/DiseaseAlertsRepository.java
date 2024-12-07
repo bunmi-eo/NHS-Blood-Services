@@ -19,6 +19,6 @@ public interface DiseaseAlertsRepository extends JpaRepository<DiseaseAlertsTabl
      * @param travelInfo The country and time period to check for alerts
      * @return A list of regions with disease alerts
      */
-    @Query("SELECT r.region FROM DiseaseAlertsTableModel r WHERE r.region.country.countryId = :#{#travelInfo.countryId} AND r.startDate <= :#{#travelInfo.arrivalDate} AND ((r.endDate >= :#{#travelInfo.departureDate}) OR (r.endDate IS NULL))")
+    @Query("SELECT r.region FROM DiseaseAlertsTableModel r WHERE r.region.country.countryId = :#{#travelInfo.countryId} AND r.startDate <= :#{#travelInfo.arrivalDate} AND ((r.endDate >= :#{#travelInfo.departureDate}) OR (r.endDate IS NULL)) ORDER BY r.region.regionName")
     List<RegionsTableModel> findDiseaseAlertWithCountry(@Param("travelInfo") CheckRegionWithCountryForm travelInfo);
 }
