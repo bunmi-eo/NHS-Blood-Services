@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 
 import uk.ac.cardiff.group6.models.datamodel.RegionsTableModel;
 import uk.ac.cardiff.group6.models.form.alerts.CheckRegionWithCountryForm;
+import uk.ac.cardiff.group6.models.web.RegionAlertsWeb;
 import uk.ac.cardiff.group6.repositories.DiseaseAlertsRepository;
 
 import java.util.List;
@@ -30,7 +31,13 @@ public class DiseaseAlertsService {
      * @param body Check region with country form.
      * @return The list of regions table model.
      */
-    public List<RegionsTableModel> checkWithCountry(CheckRegionWithCountryForm body) {
-        return diseaseAlertsRepository.findDiseaseAlertWithCountry(body);
+    public List<RegionAlertsWeb> checkWithCountry(CheckRegionWithCountryForm body) {
+        // Get the regions with disease alerts
+        var regions = diseaseAlertsRepository.findDiseaseAlertWithCountry(body);
+
+        // Map the regions to the web model
+        return regions.stream().map(
+                region -> new RegionAlertsWeb(region.getRegionId(), region.getRegionName())
+        ).toList();
     }
 }

@@ -5,7 +5,6 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import uk.ac.cardiff.group6.models.datamodel.DiseaseAlertsTableModel;
 import uk.ac.cardiff.group6.models.datamodel.RegionsTableModel;
-import uk.ac.cardiff.group6.models.form.TravelQuestionnaireForm;
 import uk.ac.cardiff.group6.models.form.alerts.CheckRegionWithCountryForm;
 
 import java.util.List;

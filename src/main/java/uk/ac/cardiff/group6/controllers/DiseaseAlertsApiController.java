@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 import uk.ac.cardiff.group6.logic.DiseaseAlertsService;
 import uk.ac.cardiff.group6.models.datamodel.RegionsTableModel;
 import uk.ac.cardiff.group6.models.form.alerts.CheckRegionWithCountryForm;
+import uk.ac.cardiff.group6.models.web.RegionAlertsWeb;
 
 import java.util.List;
 
@@ -35,7 +36,7 @@ public class DiseaseAlertsApiController {
      * @return The list of regions table model.
      */
     @PostMapping("/region/searchWithCountry")
-    public List<RegionsTableModel> checkWithCountry(@RequestBody CheckRegionWithCountryForm body) {
+    public List<RegionAlertsWeb> checkWithCountry(@RequestBody CheckRegionWithCountryForm body) {
         return diseaseAlertsService.checkWithCountry(body);
     }
 }

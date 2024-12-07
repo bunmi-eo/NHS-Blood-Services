@@ -46,9 +46,9 @@ class TravelHistoryRegionForm {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                countryId: formBody.countryId,
-                startDate: formBody.startDate,
-                endDate: formBody.endDate
+                countryId: Number(formBody.countryId),
+                arrivalDate: formBody.startDate,
+                departureDate: formBody.endDate
             })
         });
 
