@@ -73,16 +73,16 @@ class TravelHistoryRegionForm {
                 document.getElementById(formBody.elementId+"-regions").innerHTML = `
                 <div class="alert alert-danger" role="alert">
                     <h4 class="alert-heading">${plural}</h4>
-                    <div id='${formBody.elementId}-regions-items'>
-                        ${(data.map((region) => {
-                            return `<div class="form-check" id="${formBody.elementId}-regions-parent-${region['regionId']}">
-                                <input class="form-check-input" type="checkbox" value="" id="${formBody.elementId}-regions-${region['regionId']}">
+                    <div id="${formBody.elementId}-regions-data">
+                        ${data.map((region) => {
+                            return `<div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="${formBody.elementId}-regions-Ids-${region['regionId']}">
                                 <label class="form-check-label" for="flexCheckDefault">
                                     ${region['regionName']}
                                 </label>
                             </div>`
-                        })).replaceAll(',', '')}<hr>
-                        <div class="form-check" id="${formBody.elementId}-regions-parent-default">
+                        }).join('')}<hr>
+                        <div class="form-check">
                             <input class="form-check-input" type="checkbox" value="" id="${formBody.elementId}-regions-default">
                             <label class="form-check-label" for="flexCheckDefault">
                                 <b>Not sure</b> <br> (Please select if you aren't 100% sure of the region(s) you visited)
@@ -96,5 +96,67 @@ class TravelHistoryRegionForm {
         else {
             document.getElementById("errors").innerHTML = ErrorFactory.renderBanner(response.status, response.statusText);
         }
+    }
+
+    static getFormCheck(element) {
+        // Check the element is not null
+        if (element.children !== null) {
+            // Get the child element
+            const child = element.children[0];
+
+            // Return the id and checked status
+            return [child.id, child.checked];
+        }
+
+        return null
+    }
+
+    static compileData(elementId) {
+        let data = [];
+
+        // Get all the region form check boxes
+        const regions = document.getElementById(`${elementId}-regions-data`).children;
+
+        // Check if the "Not sure" checkbox is checked
+        if (document.getElementById(`${elementId}-regions-default`).checked) {
+            // Compile the data
+            for (let i = 0; i < regions.length - 1; i++) {
+                // Check if the element is <hr>
+                if (regions[i].tagName === "HR") {
+                    break;
+                }
+
+                let item = TravelHistoryRegionForm.getFormCheck(regions[i]);
+
+                // Check if the item is not null
+                if (item !== null) {
+                    data.push(item[0].split("Ids-")[1]);
+                }
+            }
+
+            // Return the data
+            return data;
+        }
+
+        // Otherwise, compile the data
+        for (let i = 0; i < regions.length; i++) {
+            // Check if the element is <hr>
+            if (regions[i].tagName === "HR") {
+                break;
+            }
+
+            let item = TravelHistoryRegionForm.getFormCheck(regions[i]);
+
+            // Check if the item is not null
+            if (item !== null) {
+                // Add the regionId to the data array, if the checkbox is ticked
+                if (item[1]) {
+                    data.push(item[0].split("Ids-")[1]);
+                }
+            }
+        }
+
+        // Return the data
+        return data;
     }
 }

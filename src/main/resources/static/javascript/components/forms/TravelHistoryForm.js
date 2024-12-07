@@ -146,6 +146,11 @@ class TravelHistoryForm {
                 endDate: document.getElementById(elementId+"-endDate").value
             });
 
+            // Get the ticked regions
+            const regions = TravelHistoryRegionForm.compileData(elementId);
+
+            console.log(regions);
+
             // Clear the form's error data
             document.getElementById(elementId+"-error").innerHTML = "";
 
