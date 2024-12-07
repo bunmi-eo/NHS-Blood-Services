@@ -131,3 +131,17 @@ input:focus {
         gap: 1rem;
     }
 }
+
+/* the header.html nav bar */
+.navbar {
+    background-color: red !important;
+}
+
+.nav-link {
+    color: white !important;
+}
+
+.error-message {
+    color: red;
+    font-weight: bold;
+}

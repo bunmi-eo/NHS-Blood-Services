@@ -11,6 +11,11 @@
     <script src="/javascript/pages/TravelQuestionnaire.js"></script>
     <meta charset="UTF-8">
     <title>Travel Questionnaire</title>
+
+    <!-- header -->
+    <link th:href="@{/stylesheet.css}" rel="stylesheet"/>
+    <div th:replace="~{fragments/header :: header}"/>
+
 </head>
 <body onload="TravelQuestionnaire.load()">
     <div class="container-fluid p-3">
