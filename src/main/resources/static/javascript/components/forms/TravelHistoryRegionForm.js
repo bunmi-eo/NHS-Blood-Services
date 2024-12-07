@@ -73,6 +73,22 @@ class TravelHistoryRegionForm {
                 document.getElementById(formBody.elementId+"-regions").innerHTML = `
                 <div class="alert alert-danger" role="alert">
                     <h4 class="alert-heading">${plural}</h4>
+                    <div id='${formBody.elementId}-regions-items'>
+                        ${data.map((region) => {
+                            return `<div class="form-check" id="${formBody.elementId}-regions-parent-${region['regionId']}">
+                                <input class="form-check-input" type="checkbox" value="" id="${formBody.elementId}-regions-${region['regionId']}">
+                                <label class="form-check-label" for="flexCheckDefault">
+                                    ${region['regionName']}
+                                </label>
+                            </div>`
+                        })}<hr>
+                        <div class="form-check" id="${formBody.elementId}-regions-parent-default">
+                            <input class="form-check-input" type="checkbox" value="" id="${formBody.elementId}-regions-default">
+                            <label class="form-check-label" for="flexCheckDefault">
+                                <b>Not sure</b> <br> (Please select if you aren't 100% sure of the region(s) you visited)
+                            </label>
+                        </div>
+                    </div>
                 </div>
                 `;
             }

@@ -27,7 +27,7 @@ public class DiseaseAlertsService {
     }
 
     /**
-     * CHeck for disease alerts within a region using the country ID.
+     * Check for disease alerts within a region using the country ID.
      * @param body Check region with country form.
      * @return The list of regions table model.
      */
