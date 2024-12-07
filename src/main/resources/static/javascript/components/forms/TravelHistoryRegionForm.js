@@ -1,5 +1,10 @@
 class TravelHistoryRegionForm {
     static async itemChange(elementId) {
+        // Check if the country dropdown exists
+        if (document.getElementById(`${elementId}-dropdown`) === null) {
+            return;
+        }
+
         // Get the selected countryId
         const countryId = document.getElementById(`${elementId}-dropdown`).value;
 
@@ -34,6 +39,46 @@ class TravelHistoryRegionForm {
     }
 
     static async renderForm(formBody) {
+        // Get the travel alert data
+        const response = await fetch(`/api/alerts/region/searchWithCountry`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                countryId: formBody.countryId,
+                startDate: formBody.startDate,
+                endDate: formBody.endDate
+            })
+        });
 
+        if (response.ok) {
+            const data = await response.json();
+
+            // Render the region check boxes
+            // First check if there are no regions
+            if (data.length === 0) {
+                // If there are no regions, then empty the region container
+                document.getElementById(formBody.elementId+"-regions").innerHTML = "";
+            }
+            // Otherwise, render the region check boxes
+            else {
+                // Check for plural regions
+                let plural = "Have you traveled to this region?";
+                if (data.length > 1) {
+                    plural = "Have you traveled to any of these regions?";
+                }
+
+                // Render the region check boxes
+                document.getElementById(formBody.elementId+"-regions").innerHTML = `
+                <div class="alert alert-danger" role="alert">
+                    <h4 class="alert-heading">${plural}</h4>
+                </div>
+                `;
+            }
+        }
+        else {
+            document.getElementById("errors").innerHTML = ErrorFactory.renderBanner(response.status, response.statusText);
+        }
     }
 }

@@ -114,6 +114,7 @@ class TravelHistoryForm {
                 <input id="${elementId}-startDate" class="form-control" onchange="TravelHistoryRegionForm.itemChange('${elementId}')" type="date" /><br>
                 <label for="${elementId}-endDate" class="form-label">Departure Date</label>
                 <input id="${elementId}-endDate" class="form-control" onchange="TravelHistoryRegionForm.itemChange('${elementId}')" type="date" /><br>
+                <div id="${elementId}-regions"></div>
                 <button class="btn btn-danger" onclick="travelHistoryForm.deleteForm('${elementId}')">Remove Entry</button>
             </div><br></div>
             ${addButton}
