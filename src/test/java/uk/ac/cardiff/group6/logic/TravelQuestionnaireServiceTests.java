@@ -27,8 +27,10 @@ public class TravelQuestionnaireServiceTests {
     @Autowired
     private TravelHistoryRepository travelHistoryRepository;
 
+    // TODO: Write test for insert region travel data
+
     @Test
-    void insertTravelDataTest() {
+    void insertCountryTravelDataTest() {
         // Get the country IDs for the countries "Testing" and "Test"
         var countryTesting = countryRepository.searchCountryByName("test");
 

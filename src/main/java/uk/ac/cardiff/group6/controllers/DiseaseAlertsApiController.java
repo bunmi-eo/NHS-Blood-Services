@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import uk.ac.cardiff.group6.logic.DiseaseAlertsService;
-import uk.ac.cardiff.group6.models.datamodel.RegionsTableModel;
 import uk.ac.cardiff.group6.models.form.alerts.CheckRegionWithCountryForm;
 import uk.ac.cardiff.group6.models.web.RegionAlertsWeb;
 
