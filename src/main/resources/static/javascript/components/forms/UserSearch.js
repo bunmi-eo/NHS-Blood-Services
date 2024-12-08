@@ -6,13 +6,20 @@ class UserSearch {
         const searchQuery = document.getElementById('user-search').value;
 
         if (searchQuery.length >= 2) {
-            const response = await fetch(`/api/users/search/${searchQuery}`);
+            try {
+                const response = await fetch(`/api/users/search/${searchQuery}`);
 
-            if (response.ok) {
-                const data = await response.json();
-                document.getElementById('user-dropdown-container').innerHTML = UserSearch.renderDropDown(data);
-            } else {
-                document.getElementById('user-dropdown-container').innerHTML = "Error fetching users.";
+                if (response.ok) {
+                    const data = await response.json();
+                    document.getElementById('user-dropdown-container').innerHTML = UserSearch.renderDropDown(data);
+                } else {
+                    const errorText = await response.text();
+                    document.getElementById('user-dropdown-container').innerHTML =
+                        ErrorFactory.renderBanner(response.status, errorText || "Error fetching users.");
+                }
+            } catch (error) {
+                document.getElementById('user-dropdown-container').innerHTML =
+                    ErrorFactory.renderBanner(500, "Unable to fetch users. Please try again later.");
             }
         } else {
             document.getElementById('user-dropdown-container').innerHTML = "";
@@ -45,12 +52,17 @@ class UserSearch {
      * @param {string} email - Email of the selected user
      */
     static async selectUser(userId, name, email) {
-        const selectedUserContainer = document.getElementById('selected-user-container');
-        selectedUserContainer.innerHTML = `
-        <div class="alert alert-success" data-user-id="${userId}">
-            <strong>Selected User:</strong> ${name} (${email})
-        </div>
-    `;
-        selectedUserId = userId; // Update the global variable
+        try {
+            const selectedUserContainer = document.getElementById('selected-user-container');
+            selectedUserContainer.innerHTML = `
+            <div class="alert alert-success" data-user-id="${userId}">
+                <strong>Selected User:</strong> ${name} (${email})
+            </div>
+        `;
+            selectedUserId = userId; // Update the global variable
+        } catch (error) {
+            document.getElementById('selected-user-container').innerHTML =
+                ErrorFactory.renderBanner(500, "An error occurred while selecting the user.");
+        }
     }
 }

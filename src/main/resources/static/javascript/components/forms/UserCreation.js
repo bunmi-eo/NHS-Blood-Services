@@ -99,7 +99,6 @@ const UserCreation = {
                 UserCreation.showAlert(errorMessage);
             }
         } catch (error) {
-            console.error("Error:", error);
             UserCreation.showAlert("Error adding user.");
         }
     }
