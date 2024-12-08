@@ -25,11 +25,11 @@ public class UserRepositoryTests {
 
 
         // When
-        List<UsersTableModel> result = userRepository.searchByName("John");
+        List<UsersTableModel> result = userRepository.searchByName("John Smith");
 
         // Then
         assertThat(result).isNotEmpty();
-        assertThat(result.get(0).getName()).isEqualTo("John");
+        assertThat(result.get(0).getName()).isEqualTo("John Smith");
     }
 
     @Test

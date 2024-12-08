@@ -49,7 +49,7 @@ public class TravelQuestionnaireServiceTests {
                                     java.sql.Date.valueOf("2023-11-18")
                             )
                     })
-            ));
+            ), null);
         });
 
         // Check that the travel data was inserted correctly by checking the country IDs
@@ -77,7 +77,7 @@ public class TravelQuestionnaireServiceTests {
                                     java.sql.Date.valueOf("2024-11-22")
                             )
                     })
-            ));
+            ), null);
         });
 
         // Check that the duplicate travel data was not inserted
