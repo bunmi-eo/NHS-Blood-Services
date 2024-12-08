@@ -51,7 +51,7 @@ class StaffTravelQuestionnaire {
 
         try {
             // Send the data to the server
-            const response = await fetch(`/api/travelQuestionnaire/${selectedUserId}`, {
+            const response = await fetch(`/api/questionnaire/${selectedUserId}`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
