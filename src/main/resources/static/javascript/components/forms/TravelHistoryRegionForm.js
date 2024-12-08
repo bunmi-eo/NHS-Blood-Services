@@ -5,9 +5,10 @@ class TravelHistoryRegionForm {
     /**
      * Handles the item change event
      * @param elementId The elementId of the form
+     * @param isCountryChange If the country data has changed
      * @returns {Promise<void>} The region check boxes
      */
-    static async itemChange(elementId) {
+    static async itemChange(elementId, isCountryChange = false) {
         // Check if the country dropdown exists
         if (document.getElementById(`${elementId}-dropdown`) === null) {
             return;
@@ -19,6 +20,11 @@ class TravelHistoryRegionForm {
         // Check if the countryId is null
         if (countryId === "" || countryId === null) {
             return;
+        }
+
+        // If the country has changed, clear the region container
+        if (isCountryChange) {
+            document.getElementById(`${elementId}-regions`).innerHTML = "";
         }
 
         // Get the arrival date

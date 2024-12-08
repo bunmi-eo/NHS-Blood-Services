@@ -26,6 +26,9 @@ class TravelHistoryForm {
         else {
             document.getElementById("errors").innerHTML = ErrorFactory.renderBanner(response.status, response.statusText);
         }
+
+        // Load regions check boxes
+        TravelHistoryRegionForm.itemChange(elementId, true).then();
     }
 
     /**
@@ -50,7 +53,7 @@ class TravelHistoryForm {
                 <div id="${elementId}-dropdown-container">
                     <label for="${elementId}-dropdown-placeholder" class="form-label">Chosen Country</label>
                     <input value="${data[0]['countryName']}" id="${elementId}-dropdown-placeholder" type="text" class="form-control" disabled readonly>
-                    <input value="${data[0]['countryId']}" id="${elementId}-dropdown" onload="TravelHistoryRegionForm.itemChange('${elementId}')" type="hidden">
+                    <input value="${data[0]['countryId']}" id="${elementId}-dropdown" type="hidden">
                 </div>
             `
         }
@@ -59,7 +62,7 @@ class TravelHistoryForm {
         return `
             <div id="${elementId}-dropdown-container">
                 <label for="${elementId}-dropdown" class="form-label">Please Choose A Country</label>
-                <select class="form-select" multiple id="${elementId}-dropdown" name="${elementId}-dropdown" onchange="TravelHistoryRegionForm.itemChange('${elementId}')">
+                <select class="form-select" multiple id="${elementId}-dropdown" name="${elementId}-dropdown" onchange="TravelHistoryRegionForm.itemChange('${elementId}', true)">
                     ${data.map((country) => {
                         return `
                             <option value="${country['countryId']}">${country['countryName']}</option>
