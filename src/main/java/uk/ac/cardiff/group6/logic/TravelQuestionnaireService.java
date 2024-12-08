@@ -46,6 +46,7 @@ public class TravelQuestionnaireService {
     /**
      * Save the travel history to the database.
      * @param body The travel questionnaire form.
+     * @param userId The user ID.
      */
     public void saveTravelHistory(TravelQuestionnaireForm body, Integer userId) {
         // If the user ID is null, set it to a default value
