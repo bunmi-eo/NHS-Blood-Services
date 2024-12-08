@@ -8,11 +8,8 @@ import org.springframework.web.servlet.ModelAndView;
 @Controller
 public class HomeController {
     @GetMapping("/home")
-    public ModelAndView home() {
-        ModelAndView mv = new ModelAndView("home");
-        mv.addObject("home", "This is the  home page");
-        return mv;
+    public String home() {
+        return "home";
     }
-
 
 }
