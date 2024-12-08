@@ -8,6 +8,9 @@ import uk.ac.cardiff.group6.models.datamodel.UsersTableModel;
 
 import java.util.List;
 
+/**
+ * User data repository.
+ */
 @Repository
 public interface UserRepository  extends JpaRepository<UsersTableModel, Integer> {
     @Query("SELECT u FROM UsersTableModel u WHERE u.name LIKE %?1%")
