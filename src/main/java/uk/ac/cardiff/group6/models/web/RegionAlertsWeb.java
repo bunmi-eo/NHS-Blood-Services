@@ -4,12 +4,12 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
 /**
  * Web model for the region alerts list.
  */
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class RegionAlertsWeb {
     private Integer regionId;
     private String regionName;
