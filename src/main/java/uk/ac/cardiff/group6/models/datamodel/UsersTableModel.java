@@ -17,8 +17,9 @@ import lombok.NoArgsConstructor;
 public class UsersTableModel {
     private @Id @GeneratedValue(strategy = GenerationType.IDENTITY) Integer userId;
     private @Lob @Column(nullable=false) String email;
-    private @Lob @Column(nullable=false) String password;
-    private @Lob @Column(nullable=false) String salt;
+    private @Lob @Column(nullable=false) String name;
+    private @Lob @Column(nullable=true) String password;
+    private @Lob @Column(nullable=true) String salt;
     private long nhsNumber;
     private boolean isStaff;
     private java.sql.Date created;

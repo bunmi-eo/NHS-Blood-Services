@@ -1,7 +1,7 @@
 /* Create a test user */
 INSERT INTO users
-(user_id, email, is_staff, nhs_number, password, salt, created)
-VALUES (1, 'testing@cardiff.ac.uk', 0, 123456789, 'password', 'salt', CURRENT_DATE);
+(user_id, email, is_staff, name, nhs_number, password, salt, created)
+VALUES (1, 'testing@cardiff.ac.uk', 0, 'John Smith', 123456789, 'password', 'salt', CURRENT_DATE);
 
 /* Create test countries */
 INSERT INTO country

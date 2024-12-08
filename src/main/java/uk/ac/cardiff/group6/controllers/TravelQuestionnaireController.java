@@ -16,4 +16,9 @@ public class TravelQuestionnaireController {
     public String getQuestionnaire() {
         return "TravelQuestionnaire";
     }
+
+    @GetMapping("/screening/users/search")
+    public String getUserSearchPage() {
+        return "StaffUserSearch";  // Name of the HTML file
+    }
 }
