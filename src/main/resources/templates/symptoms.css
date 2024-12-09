@@ -1,0 +1,155 @@
+/* Root Variables */
+:root {
+    --primary-blue: #e6f3ff;
+    --secondary-blue: #b3d9ff;
+    --hover-blue: #80bfff;
+    --dark-blue: #0066cc;
+    --text-color: #333;
+    --border-color: #cce6ff;
+    --white: #ffffff;
+    --error-color: #dc3545; /* Error messages */
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--primary-blue);
+    line-height: 1.6;
+    color: var(--text-color);
+    padding: 1rem 0;
+}
+
+/* Container Styles */
+.container {
+    max-width: 800px;
+    margin: 2rem auto;
+    background-color: var(--white);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Heading Styles */
+h1 {
+    font-size: 2rem;
+    color: var(--dark-blue);
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+    color: var(--dark-blue);
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+/* Form Styles */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.addSymptoms {
+    display: flex;
+    flex-direction: column;
+}
+
+label.form-label {
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+
+input.form-control {
+    padding: 0.75rem;
+    font-size: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input.form-control:focus {
+    border-color: var(--dark-blue);
+    box-shadow: 0 0 0 0.2rem rgba(0, 102, 204, 0.25);
+    outline: none;
+}
+
+/* Error Warning Styles */
+.error-warning {
+    color: var(--error-color);
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+    display: none; /* Displayed dynamically based on validation */
+}
+
+.needs-validation input:invalid + .error-warning {
+    display: block;
+}
+
+/* Button Styles */
+button.btn {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+button.btn-primary {
+    background-color: var(--dark-blue);
+    color: var(--white);
+    border: none;
+}
+
+button.btn-primary:hover {
+    background-color: var(--hover-blue);
+}
+
+button.btn-secondary {
+    background-color: var(--secondary-blue);
+    color: var(--dark-blue);
+    border: none;
+}
+
+button.btn-secondary:hover {
+    opacity: 0.9;
+}
+
+/* Modal Styles */
+.modal-content {
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+    background-color: var(--secondary-blue);
+    color: var(--dark-blue);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.modal-footer {
+    background-color: var(--primary-blue);
+}
+
+/* Responsive Adjustments */
+@media screen and (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+
+    h1, h2 {
+        font-size: 1.5rem;
+    }
+
+    form {
+        gap: 1rem;
+    }
+}
