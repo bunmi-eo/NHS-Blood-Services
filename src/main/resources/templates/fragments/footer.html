@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" href="stylesheet.css">
+</head>
+<body>
+<div class="container">
+    <footer class="text-center" th:fragment="footer-links">
+        <a th:href="@{/contactUs}">
+            <span><img height="25px" alt="Contact Us" src="/images/mobile.png"/></span>
+            <span class="nav-link">Contact Us</span>
+        </a>
+        <a th:href="@{/review}">
+            <span><img height="25px" alt="Leave Us Feedback" src="/images/feedback.png"/></span>
+            <span class="nav-link">Review</span>
+        </a>
+        <a th:href="@{https://www.instagram.com/welshbloodservice/}">
+            <span><img height="25px" alt="Instagram" src="/images/insta.png"/></span>
+            <span class="nav-link">@WelshBloodService</span>
+        </a>
+        <a th:href="@{https://twitter.com/WelshBlood}">
+            <span><img height="25px" alt="Twitter" src="/images/X.png"/></span>
+            <span class="nav-link">@WelshBlood</span>
+        </a>
+        <a th:href="@{https://www.facebook.com/WelshBloodService}">
+            <span><img height="25px" alt="Facebook" src="/images/facebook.png"/></span>
+            <span class="nav-link">@WelshBloodService</span>
+        </a>
+    </footer>
+    <script th:fragment="bootstrap-js" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.
+js"
+            integrity="sha384-
+geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
+            crossorigin="anonymous"></script>
+</div>
+
+</body>
+</html>
