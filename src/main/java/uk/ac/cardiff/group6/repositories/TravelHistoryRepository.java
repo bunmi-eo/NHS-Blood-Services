@@ -15,7 +15,13 @@ import java.util.List;
  */
 @Repository
 public interface TravelHistoryRepository extends JpaRepository<TravelHistoryTableModel, Integer> {
-
+    
+    /**
+     * Searches for travel history entries by user ID.
+     *
+     * @param userId The ID of the user to search for
+     * @return A list of travel history entries with the given user ID
+     */
     @Query("SELECT t FROM TravelHistoryTableModel t WHERE t.user.userId = :userId")
     List<TravelHistoryTableModel> findByUserId(@Param("userId") int userId);
 
