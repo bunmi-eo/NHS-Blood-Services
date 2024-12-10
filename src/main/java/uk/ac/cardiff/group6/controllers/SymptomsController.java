@@ -21,7 +21,7 @@ public class SymptomsController {
     private final SymptomsRepository symptomsRepository;
     private final SymptomsService symptomsService;
 
-    public SymptomsController(SymptomsRepository symptomsRepository, SymptomsService SymptomsService, SymptomsRepository symptomsRepository1, uk.ac.cardiff.group6.logic.SymptomsService symptomsService) {
+    public SymptomsController(SymptomsRepository symptomsRepository, SymptomsService SymptomsService, SymptomsRepository symptomsRepository1, SymptomsService symptomsService) {
         this.symptomsRepository = symptomsRepository1;
         this.symptomsService = symptomsService;
 
@@ -37,16 +37,14 @@ public class SymptomsController {
     @PostMapping("/symptoms/form")
     public String submitForm(@Valid @ModelAttribute SymptomsForm symptomsForm, BindingResult bindingResult){
 
-        if (symptomsForm.getCode() != null && !symptomsForm.getCode().isEmpty() &&
-                symptomsService.existsByCode(symptomsForm.getCode())) {
-            bindingResult.rejectValue("code", "error.code", "A symptom with this SNOMED CT ID already exists.");
-            return "symptoms";
-        }
-
-        DiseaseSymptomsTableModel symptomsEntity = this.getDiseaseSymptomsTableModel(symptomsForm,new DiseasesTableModel());
-        symptomsService.save(symptomsEntity);
+        DiseasesTableModel diseasesEntity = this.getDiseasesTableModel(symptomsForm,new DiseasesTableModel());
+        //DiseaseSymptomsTableModel diseasesEntity = new DiseaseSymptomsTableModel();
+        //symptomsService.save(diseasesEntity);
         return "redirect:/symptoms/form";
     }
+
+    private DiseasesTableModel getDiseasesTableModel(SymptomsForm symptomsForm, DiseasesTableModel diseasesTableModel) {
+    return new DiseasesTableModel();}
 
     private DiseaseSymptomsTableModel getDiseaseSymptomsTableModel(
             SymptomsForm symptomsForm,

@@ -25,10 +25,6 @@ public class SymptomsService {
     public boolean existsByName(String name) {
         return symptomsRepository.existsBySymptom(name);
     }
-    // Check if a disease with the given SNOMED CT ID exists
-    public boolean existsByCode(String code) {
-        return symptomsRepository.existsByCode(code);
-    }
 
 
 }
