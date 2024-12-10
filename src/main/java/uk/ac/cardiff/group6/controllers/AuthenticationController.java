@@ -7,6 +7,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import uk.ac.cardiff.group6.logic.AuthenticationService;
@@ -28,7 +29,7 @@ public class AuthenticationController {
 
     @PostMapping("/login")
     public String postDiseaseForm(
-            @Valid LoginForm body,
+            @Valid @ModelAttribute LoginForm body,
             BindingResult bindingResult,
             HttpSession session,
             Model model
