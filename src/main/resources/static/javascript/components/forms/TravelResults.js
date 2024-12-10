@@ -24,10 +24,10 @@ document.addEventListener("DOMContentLoaded", () => {
           <label for="donorStatus" class="form-label">Select Donor Status:</label>
           <select id="donorStatus" class="form-select">
             <option value="" disabled selected>Select an option</option>
-            <option value = 1>Donor can donate</option>
-            <option value = 2>Donor needs additional testing</option>
-            <option value = 3>Donor should donate in 6 months</option>
-            <option value = 4>Donor can never donate</option>
+            <option value="1">Donor can donate</option>
+            <option value="2">Donor needs additional testing</option>
+            <option value="3">Donor should donate in 6 months</option>
+            <option value="4">Donor can never donate</option>
           </select>
         </div>
 
@@ -85,6 +85,19 @@ document.addEventListener("DOMContentLoaded", () => {
                 const offcanvasElement = document.querySelector("#donorPanel");
                 const offcanvas = new bootstrap.Offcanvas(offcanvasElement);
                 offcanvas.hide();
+
+                // Create success message and append it below the form
+                const successMessage = document.createElement('div');
+                successMessage.className = 'alert alert-success mt-3';
+                successMessage.textContent = 'Form Submitted';
+
+                // Append the success message right under the form
+                donorStatusForm.appendChild(successMessage);
+
+                // Auto-hide the message after 3 seconds
+                setTimeout(() => {
+                    successMessage.remove();
+                }, 3000);
             })
             .catch((error) => {
                 console.error('Error:', error);
