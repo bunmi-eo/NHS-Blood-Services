@@ -1,12 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // Create the button that opens the panel
     const openPanelButton = document.createElement("button");
     openPanelButton.className = "btn btn-primary position-fixed";
     openPanelButton.style.bottom = "20px";
     openPanelButton.style.right = "20px";
     openPanelButton.textContent = "Set Donor Status";
 
-    // Create the panel container
     const panelContainer = document.createElement("div");
     panelContainer.className = "offcanvas offcanvas-end";
     panelContainer.id = "donorPanel";
@@ -18,8 +16,10 @@ document.addEventListener("DOMContentLoaded", () => {
       <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
     <div class="offcanvas-body">
+      <div id="currentTravelResult">
+        <!-- Current travel result will be inserted here -->
+      </div>
       <form id="donorStatusForm">
-        <!-- Select Dropdown -->
         <div class="mb-3">
           <label for="donorStatus" class="form-label">Select Donor Status:</label>
           <select id="donorStatus" class="form-select">
@@ -30,62 +30,70 @@ document.addEventListener("DOMContentLoaded", () => {
             <option value="4">Donor can never donate</option>
           </select>
         </div>
-
-        <!-- Notes Textbox -->
         <div class="mb-3">
           <label for="donorNotes" class="form-label">Notes:</label>
           <textarea id="donorNotes" class="form-control" rows="4" placeholder="Enter any additional information here"></textarea>
         </div>
-
-        <!-- Submit Button -->
         <button type="submit" class="btn btn-success">Submit</button>
       </form>
     </div>
   `;
 
-    // Append the button and panel to the body
     document.body.appendChild(openPanelButton);
     document.body.appendChild(panelContainer);
 
-    // Add event listener to open the panel
     openPanelButton.addEventListener("click", () => {
         const offcanvasElement = document.querySelector("#donorPanel");
         const offcanvas = new bootstrap.Offcanvas(offcanvasElement);
         offcanvas.show();
+
+        // Fetch current travel result when panel opens
+        const userId = window.location.pathname.split('/')[2];
+        fetch(`/DonorAlerts/${userId}/currentTravelResult`)
+            .then(response => response.json())
+            .then(data => {
+                if (data) {
+                    // Display the current travel result if available
+                    const currentResultDiv = document.getElementById("currentTravelResult");
+                    const decision = data.decision;
+                    const notes = data.notes ? data.notes : "No additional notes";
+
+                    // Create and insert current result display
+                    currentResultDiv.innerHTML = `
+                        <h3>Current Travel Result:</h3>
+                        <p><strong>Donor Status:</strong> ${getDecisionText(decision)}</p>
+                        <p><strong>Notes:</strong> ${notes}</p>
+                    `;
+                }
+            })
+            .catch(error => console.error("Error fetching current travel result:", error));
     });
 
     // Handle form submission
     const donorStatusForm = document.getElementById('donorStatusForm');
     donorStatusForm.addEventListener('submit', (e) => {
-        e.preventDefault(); // Prevent page reload on form submit
+        e.preventDefault();
 
         const donorStatus = document.getElementById('donorStatus').value;
         const donorNotes = document.getElementById('donorNotes').value;
         const userId = window.location.pathname.split('/')[2];
 
-        // Check if the user selected a valid option from the dropdown
         if (donorStatus === "") {
-            // Display a warning message if no valid option is selected
             const warningMessage = document.createElement('div');
             warningMessage.className = 'alert alert-warning mt-3';
             warningMessage.textContent = 'Please select a valid donor status before submitting.';
-
-            // Append the warning message under the form
             donorStatusForm.appendChild(warningMessage);
 
-            // Auto-hide the warning message after 3 seconds
             setTimeout(() => {
                 warningMessage.remove();
             }, 3000);
         } else {
-            // Prepare data for submission if valid selection is made
             const formData = {
                 userId: userId,
                 decision: donorStatus,
                 notes: donorNotes
             };
 
-            // Send the data to the backend
             fetch(`/DonorAlerts/${userId}/saveTravelResult`, {
                 method: 'POST',
                 headers: {
@@ -96,20 +104,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 .then(response => response.json())
                 .then(data => {
                     console.log('Success:', data);
-                    // Optionally close the panel or give feedback to the user
                     const offcanvasElement = document.querySelector("#donorPanel");
                     const offcanvas = new bootstrap.Offcanvas(offcanvasElement);
                     offcanvas.hide();
 
-                    // Create success message and append it below the form
                     const successMessage = document.createElement('div');
                     successMessage.className = 'alert alert-success mt-3';
                     successMessage.textContent = 'Form Submitted';
-
-                    // Append the success message right under the form
                     donorStatusForm.appendChild(successMessage);
 
-                    // Auto-hide the message after 3 seconds
                     setTimeout(() => {
                         successMessage.remove();
                     }, 3000);
@@ -119,4 +122,20 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
         }
     });
+
+    // Helper function to translate decision value into a human-readable text
+    function getDecisionText(decision) {
+        switch (decision) {
+            case 1:
+                return "Donor can donate";
+            case 2:
+                return "Donor needs additional testing";
+            case 3:
+                return "Donor should donate in 6 months";
+            case 4:
+                return "Donor can never donate";
+            default:
+                return "No decision";
+        }
+    }
 });

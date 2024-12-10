@@ -32,4 +32,9 @@ public class TravelResultsService {
             return travelResultsRepository.save(travelResult);
         }
     }
+
+    public Optional<TravelResultsTableModel> getCurrentTravelResult(Integer userId) {
+        return travelResultsRepository.findByUserId(userId);
+    }
+
 }

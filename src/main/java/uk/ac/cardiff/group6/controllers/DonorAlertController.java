@@ -11,6 +11,7 @@ import uk.ac.cardiff.group6.models.datamodel.TravelResultsTableModel;
 import uk.ac.cardiff.group6.models.datamodel.UsersTableModel;
 
 import java.util.Map;
+import java.util.Optional;
 
 @Controller
 @RequestMapping("/DonorAlerts")
@@ -49,4 +50,12 @@ public class DonorAlertController {
         // Return the saved result as a response
         return ResponseEntity.ok(savedResult);
     }
+    @GetMapping("/{userId}/currentTravelResult")
+    public ResponseEntity<TravelResultsTableModel> getCurrentTravelResult(@PathVariable Integer userId) {
+        Optional<TravelResultsTableModel> travelResult = travelResultsService.getCurrentTravelResult(userId);
+        return travelResult
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
 }
