@@ -25,7 +25,6 @@ Please ensure you configure your application.properties file as follows:
     spring.jpa.hibernate.ddl-auto=update
     spring.jpa.show-sql=true
     server.servlet.session.timeout=30m
-    debug=true
 
 ## Database Schema
     CREATE TABLE users (

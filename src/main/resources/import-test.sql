@@ -2,7 +2,7 @@
 INSERT INTO users
 (user_id, email, is_staff, name, nhs_number, password, salt, created)
 VALUES (1, 'testing@cardiff.ac.uk', 0, 'John Smith', 123456789, null, null, CURRENT_DATE),
-       (2, 'janeD@cardiff.wales', 0, 'Jane Doe', 987654321, '$2a$10$P1vDBmTJB8xqa9it7eufMON3J7HfAJMq0Cgw0k3oU4w4hnrRi7acm', 'PQTzEu1m91M7/+a3kiFYnw==', CURRENT_DATE);
+       (2, 'janeD@cardiff.wales', 0, 'Jane Doe', 987654321, '$2a$10$n.xD6Lq.K9cLg3XDyoYv6u8FVIOi1R61QZvZxWzdv9d2UrVw3lSdu', 'PGAalri6yPgWRPv18UxDgQ==', CURRENT_DATE);
 
 /* Create test countries */
 INSERT INTO country

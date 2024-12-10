@@ -33,7 +33,7 @@ public class AuthenticationController {
         }
 
         // Return the login page
-        ModelAndView modelAndView = new ModelAndView("loginForm");
+        ModelAndView modelAndView = new ModelAndView("Login");
         modelAndView.addObject("loginForm", new LoginForm());
         return modelAndView;
     }
