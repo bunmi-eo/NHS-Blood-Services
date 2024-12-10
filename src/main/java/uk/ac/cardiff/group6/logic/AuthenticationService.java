@@ -8,6 +8,7 @@ import uk.ac.cardiff.group6.repositories.UserRepository;
 
 import java.security.SecureRandom;
 import java.util.Base64;
+import java.util.List;
 
 /**
  * Service for the authentication.
@@ -24,6 +25,24 @@ public class AuthenticationService {
     public AuthenticationService(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
+
+    /**
+     * Register a user. (This is a stub method)
+     * @param password The password.
+     * @return The hashed password and salt.
+     */
+    public List<String> Register(String password) {
+        // TODO: Change this method to actually register a user rather than to generate a salt and hash the password
+
+        // Generate a salt
+        String salt = generateSalt();
+
+        // Hash the password
+        String hashedPassword = hashPassword(password, salt);
+
+        return List.of(hashedPassword, salt);
+    }
+
     /**
      * Authenticate the user.
      * @param body The login form.

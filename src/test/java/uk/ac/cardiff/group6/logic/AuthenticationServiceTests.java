@@ -32,4 +32,11 @@ public class AuthenticationServiceTests {
                 "janeD@cardiff.wales", "testPassword"
         )));
     }
+
+    @Test
+    void testRegister() {
+        // Test registration
+        var result = authenticationService.Register("testPassword");
+        assertEquals(2, result.size());
+    }
 }
