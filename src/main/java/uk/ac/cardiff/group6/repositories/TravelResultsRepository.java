@@ -1,10 +1,15 @@
 package uk.ac.cardiff.group6.repositories;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import uk.ac.cardiff.group6.models.datamodel.TravelResultsTableModel;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
+import uk.ac.cardiff.group6.models.datamodel.TravelResultsTableModel;
+
+import java.util.Optional;
 
 @Repository
 public interface TravelResultsRepository extends JpaRepository<TravelResultsTableModel, Integer> {
-}
 
+    @Query("SELECT t FROM TravelResultsTableModel t WHERE t.user.userId = :userId")
+    Optional<TravelResultsTableModel> findByUserId(Integer userId);
+}
