@@ -21,6 +21,11 @@ public interface UserRepository  extends JpaRepository<UsersTableModel, Integer>
 
     UsersTableModel findByUserId(Integer userId);
 
+    /*
+     * Custom query to find user with their email
+    */
+    UsersTableModel findByEmail(String email);
+
     // Custom query to check if email exists
     boolean existsByEmail(String email);
 
