@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
     openPanelButton.className = "btn btn-primary position-fixed";
     openPanelButton.style.bottom = "20px";
     openPanelButton.style.right = "20px";
-    openPanelButton.textContent = "Open Panel";
+    openPanelButton.textContent = "Set Donor Status";
 
     // Create the panel container
     const panelContainer = document.createElement("div");
@@ -19,6 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
     <div class="offcanvas-body">
       <form>
+        <!-- Select Dropdown -->
         <div class="mb-3">
           <label for="donorStatus" class="form-label">Select Donor Status:</label>
           <select id="donorStatus" class="form-select">
@@ -29,6 +30,14 @@ document.addEventListener("DOMContentLoaded", () => {
             <option>Donor can never donate</option>
           </select>
         </div>
+
+        <!-- Notes Textbox -->
+        <div class="mb-3">
+          <label for="donorNotes" class="form-label">Notes:</label>
+          <textarea id="donorNotes" class="form-control" rows="4" placeholder="Enter any additional information here"></textarea>
+        </div>
+
+        <!-- Submit Button -->
         <button type="submit" class="btn btn-success">Submit</button>
       </form>
     </div>
