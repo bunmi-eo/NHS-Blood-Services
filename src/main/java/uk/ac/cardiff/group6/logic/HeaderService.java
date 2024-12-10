@@ -17,9 +17,12 @@ public class HeaderService {
     );
 
     public List<String> search(String query) {
-        List<String> results = new ArrayList<>();
+        if (query == null || query.trim().isEmpty()) {
+            return new ArrayList<>();
+        }
 
         // Checking if the query matches any page
+        List<String> results = new ArrayList<>();
         for (String page : pages) {
             if (page.toLowerCase().contains(query.toLowerCase())) {
                 results.add(page);

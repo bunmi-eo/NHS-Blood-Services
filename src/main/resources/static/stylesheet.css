@@ -132,20 +132,19 @@ input:focus {
     }
 }
 
-/* the header.html nav bar */
 /* The header.html nav bar */
 .navbar {
     background-color: red !important;
 }
 
 .navbar-brand {
-    display: flex; /* Makes logo and text sit side-by-side */
-    align-items: center; /* Ensures logo and text are vertically aligned */
+    display: flex;
+    align-items: center;
 }
 
 .navbar-brand img {
     height: 50px;
-    margin-right: 15px; /* Space between the logo and the "NHS Wales" text */
+    margin-right: 15px;
 }
 
 .nav-text {
@@ -155,6 +154,10 @@ input:focus {
 
 .nav-link {
     color: white !important;
+}
+
+.nav-link:hover {
+    text-decoration: underline;
 }
 
 .error-message {
