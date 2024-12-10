@@ -32,7 +32,7 @@ public class TravelResultsServiceTests {
 
         // Initialize test data
         travelResultsModel = new TravelResultsTableModel();
-        travelResultsModel.setUser(new UsersTableModel());  // Assuming User is a model class
+        travelResultsModel.setUser(new UsersTableModel());
         travelResultsModel.setDecision(2);
         travelResultsModel.setNotes("Must have testing due to visiting Egypt");
     }
