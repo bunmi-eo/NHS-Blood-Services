@@ -3,46 +3,52 @@
 <head>
     <title>Dashboard</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css">
+    <style>
+        .custom-img {
+            width: 100px; /* Set the desired width */
+            height: auto; /* Maintain aspect ratio */
+        }
+        .container {
+            max-width: 80%; /* Set the container width to 80% */
+            margin: 2rem auto; /* Center the container */
+        }
+        .card {
+            margin-bottom: 2rem; /* Add space between cards */
+        }
+        h1 {
+            margin-bottom: 2rem; /* Add space below the heading */
+        }
+    </style>
 </head>
 <body>
 <div class="container">
     <h1>User Dashboard</h1>
-    <div class="row">
-        <div class="col-md-6">
-            <div class="card">
-                <img src="/images/travelHistory.png" class="card-img-top" alt="Latest Travel History">
-                <div class="card-body">
-                    <h5 class="card-title">Latest Travel History</h5>
-                    <p class="card-text" id="last-filled-travel-history">
-                        <span th:text="${lastFilledTravelHistory}"></span>
-                    </p>
-                    <a href="/travelHistory" class="btn btn-primary">Go to Travel History</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="card">
-                <img src="/images/travelQuestionnaire.png" class="card-img-top" alt="New Travel Questionnaire">
-                <div class="card-body">
-                    <h5 class="card-title">New Travel Questionnaire</h5>
-                    <p class="card-text">Fill out a new travel questionnaire.</p>
-                    <a href="/travelquestionaire" class="btn btn-primary">Go to Travel Questionnaire</a>
-                </div>
-            </div>
+    <div class="card">
+        <img src="/images/travelHistory.png" class="card-img-top custom-img" alt="Latest Travel History">
+        <div class="card-body">
+            <h5 class="card-title">Latest Travel History</h5>
+            <p class="card-text" id="last-filled-travel-history">
+                <span th:text="${lastFilledTravelHistory}"></span>
+            </p>
+            <a href="/travelHistory" class="btn btn-primary">Go to Travel History</a>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-12">
-            <div class="card">
-                <div class="card-body">
-                    <h5 class="card-title">First User Information</h5>
-                    <p class="card-text">
-                        Name: <span th:text="${firstUser.name}"></span><br>
-                        Email: <span th:text="${firstUser.email}"></span><br>
-                        NHS Number: <span th:text="${firstUser.nhsNumber}"></span>
-                    </p>
-                </div>
-            </div>
+    <div class="card">
+        <img src="/images/travelQuestionnaire.png" class="card-img-top custom-img" alt="New Travel Questionnaire">
+        <div class="card-body">
+            <h5 class="card-title">New Travel Questionnaire</h5>
+            <p class="card-text">Fill out a new travel questionnaire.</p>
+            <a href="/travelquestionaire" class="btn btn-primary">Go to Travel Questionnaire</a>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">First User Information</h5>
+            <p class="card-text">
+                Name: <span th:text="${firstUser.name}"></span><br>
+                Email: <span th:text="${firstUser.email}"></span><br>
+                NHS Number: <span th:text="${firstUser.nhsNumber}"></span>
+            </p>
         </div>
     </div>
 </div>
