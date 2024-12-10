@@ -64,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     // Create and insert current result display
                     currentResultDiv.innerHTML = `
                         <div class="border p-3 mb-3" style="border-radius: 8px; border: 2px solid #ddd; background-color: #f9f9f9;">
-                            <h5>Current Travel Result:</h5>
+                            <h5>Current Donor Status:</h5>
                             <p><strong>Donor Status:</strong> ${getDecisionText(decision)}</p>
                             <p><strong>Notes:</strong> ${notes}</p>
                         </div>
