@@ -9,6 +9,7 @@ import uk.ac.cardiff.group6.models.datamodel.UsersTableModel;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @SpringBootTest
 @Sql(scripts = "/import-test.sql", executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD) // Load test data
@@ -19,6 +20,11 @@ public class UserRepositoryTests {
     @Autowired
     private UserRepository userRepository;
 
+    @Test
+    public void testFindByEmail() {
+        // Check correct email is returned
+        assertEquals("testing@cardiff.ac.uk", userRepository.findByEmail("testing@cardiff.ac.uk").getEmail());
+    }
 
     @Test
     public void testSearchByName() {
