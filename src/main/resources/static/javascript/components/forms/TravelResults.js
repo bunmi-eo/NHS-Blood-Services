@@ -12,13 +12,15 @@ document.addEventListener("DOMContentLoaded", () => {
     panelContainer.setAttribute("aria-labelledby", "donorPanelLabel");
     panelContainer.innerHTML = `
     <div class="offcanvas-header">
-      <h5 class="offcanvas-title" id="donorPanelLabel">Donor Status</h5>
+      <h3 class="offcanvas-title" id="donorPanelLabel">Donor Status</h3>
       <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
     <div class="offcanvas-body">
       <div id="currentTravelResult">
         <!-- Current travel result will be inserted here -->
       </div>
+      <div class="border p-3 mb-3" style="border-radius: 8px; border: 2px solid #ddd; background-color: #f9f9f9;">
+      <h5>Set New Donor Status</h5>
       <form id="donorStatusForm">
         <div class="mb-3">
           <label for="donorStatus" class="form-label">Select Donor Status:</label>
@@ -36,6 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
         <button type="submit" class="btn btn-success">Submit</button>
       </form>
+      </div>
     </div>
   `;
 
@@ -60,9 +63,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     // Create and insert current result display
                     currentResultDiv.innerHTML = `
-                        <h3>Current Travel Result:</h3>
-                        <p><strong>Donor Status:</strong> ${getDecisionText(decision)}</p>
-                        <p><strong>Notes:</strong> ${notes}</p>
+                        <div class="border p-3 mb-3" style="border-radius: 8px; border: 2px solid #ddd; background-color: #f9f9f9;">
+                            <h5>Current Travel Result:</h5>
+                            <p><strong>Donor Status:</strong> ${getDecisionText(decision)}</p>
+                            <p><strong>Notes:</strong> ${notes}</p>
+                        </div>
                     `;
                 }
             })
