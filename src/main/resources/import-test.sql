@@ -32,3 +32,7 @@ VALUES (1, 1, 'Test'), (2, 1, 'Testing');
 INSERT INTO disease_alerts
 (disease_alerts_id, alert_level, created, end_date, start_date, country_id, disease_id, region_id)
 VALUES (1, 1, CURRENT_DATE, null, '2020-03-15', 1, 1, null), (2, 1, CURRENT_DATE, null, '2020-01-02', null, 1, 2);
+
+INSERT INTO travel_results
+(travelresultsid,decision,notes, user_id)
+VALUES (1, 2, 'Must have testing due to visiting Egypt', 1)
