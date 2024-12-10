@@ -14,33 +14,43 @@
         }
         .card {
             margin-bottom: 2rem; /* Add space between cards */
+            transition: transform 0.3s; /* Smooth transition for hover effect */
+        }
+        .card:hover {
+            transform: scale(1.05); /* Grow slightly on hover */
         }
         h1 {
             margin-bottom: 2rem; /* Add space below the heading */
+        }
+        .card-link {
+            text-decoration: none; /* Remove underline from links */
+            color: inherit; /* Inherit text color */
         }
     </style>
 </head>
 <body>
 <div class="container">
     <h1>User Dashboard</h1>
-    <div class="card">
-        <img src="/images/travelHistory.png" class="card-img-top custom-img" alt="Latest Travel History">
-        <div class="card-body">
-            <h5 class="card-title">Latest Travel History</h5>
-            <p class="card-text" id="last-filled-travel-history">
-                <span th:text="${lastFilledTravelHistory}"></span>
-            </p>
-            <a href="/travelHistory" class="btn btn-primary">Go to Travel History</a>
+    <a href="/travelHistory" class="card-link">
+        <div class="card">
+            <img src="/images/travelHistory.png" class="card-img-top custom-img" alt="Latest Travel History">
+            <div class="card-body">
+                <h5 class="card-title">Latest Travel History</h5>
+                <p class="card-text" id="last-filled-travel-history">
+                    <span th:text="${lastFilledTravelHistory}"></span>
+                </p>
+            </div>
         </div>
-    </div>
-    <div class="card">
-        <img src="/images/travelQuestionnaire.png" class="card-img-top custom-img" alt="New Travel Questionnaire">
-        <div class="card-body">
-            <h5 class="card-title">New Travel Questionnaire</h5>
-            <p class="card-text">Fill out a new travel questionnaire.</p>
-            <a href="/travelquestionaire" class="btn btn-primary">Go to Travel Questionnaire</a>
+    </a>
+    <a href="/travelquestionaire" class="card-link">
+        <div class="card">
+            <img src="/images/travelQuestionnaire.png" class="card-img-top custom-img" alt="New Travel Questionnaire">
+            <div class="card-body">
+                <h5 class="card-title">New Travel Questionnaire</h5>
+                <p class="card-text">Fill out a new travel questionnaire.</p>
+            </div>
         </div>
-    </div>
+    </a>
     <div class="card">
         <div class="card-body">
             <h5 class="card-title">First User Information</h5>
