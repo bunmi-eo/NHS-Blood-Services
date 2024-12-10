@@ -121,12 +121,38 @@ document.addEventListener("DOMContentLoaded", () => {
                     setTimeout(() => {
                         successMessage.remove();
                     }, 3000);
+
+                    // Refresh the current travel result display
+                    fetchCurrentTravelResult();
                 })
                 .catch((error) => {
                     console.error('Error:', error);
                 });
         }
     });
+
+    // Function to refresh the current travel result after submission
+    function fetchCurrentTravelResult() {
+        const userId = window.location.pathname.split('/')[2];
+        fetch(`/DonorAlerts/${userId}/currentTravelResult`)
+            .then(response => response.json())
+            .then(data => {
+                if (data) {
+                    const currentResultDiv = document.getElementById("currentTravelResult");
+                    const decision = data.decision;
+                    const notes = data.notes ? data.notes : "No additional notes";
+
+                    currentResultDiv.innerHTML = `
+                        <div class="border p-3 mb-3" style="border-radius: 8px; border: 2px solid #ddd; background-color: #f9f9f9;">
+                            <h5>Current Travel Result:</h5>
+                            <p><strong>Donor Status:</strong> ${getDecisionText(decision)}</p>
+                            <p><strong>Notes:</strong> ${notes}</p>
+                        </div>
+                    `;
+                }
+            })
+            .catch(error => console.error("Error fetching current travel result:", error));
+    }
 
     // Helper function to translate decision value into a human-readable text
     function getDecisionText(decision) {
