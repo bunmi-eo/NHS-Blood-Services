@@ -52,6 +52,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Fetch current travel result when panel opens
         const userId = window.location.pathname.split('/')[2];
+        if (!userId) {
+            alert("User ID not found.");
+            return;
+        }
+
         fetch(`/DonorAlerts/${userId}/currentTravelResult`)
             .then(response => response.json())
             .then(data => {
@@ -82,6 +87,19 @@ document.addEventListener("DOMContentLoaded", () => {
         const donorStatus = document.getElementById('donorStatus').value;
         const donorNotes = document.getElementById('donorNotes').value;
         const userId = window.location.pathname.split('/')[2];
+
+        // Check if userId exists
+        if (!userId) {
+            const warningMessage = document.createElement('div');
+            warningMessage.className = 'alert alert-danger mt-3';
+            warningMessage.textContent = 'User ID not found. Cannot submit the form.';
+            donorStatusForm.appendChild(warningMessage);
+
+            setTimeout(() => {
+                warningMessage.remove();
+            }, 3000);
+            return;
+        }
 
         if (donorStatus === "") {
             const warningMessage = document.createElement('div');
