@@ -18,16 +18,16 @@ document.addEventListener("DOMContentLoaded", () => {
       <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
     <div class="offcanvas-body">
-      <form>
+      <form id="donorStatusForm">
         <!-- Select Dropdown -->
         <div class="mb-3">
           <label for="donorStatus" class="form-label">Select Donor Status:</label>
           <select id="donorStatus" class="form-select">
             <option value="" disabled selected>Select an option</option>
-            <option>Donor can donate</option>
-            <option>Donor needs additional testing</option>
-            <option>Donor should donate in 6 months</option>
-            <option>Donor can never donate</option>
+            <option value = 1>Donor can donate</option>
+            <option value = 2>Donor needs additional testing</option>
+            <option value = 3>Donor should donate in 6 months</option>
+            <option value = 4>Donor can never donate</option>
           </select>
         </div>
 
@@ -52,5 +52,42 @@ document.addEventListener("DOMContentLoaded", () => {
         const offcanvasElement = document.querySelector("#donorPanel");
         const offcanvas = new bootstrap.Offcanvas(offcanvasElement);
         offcanvas.show();
+    });
+
+    // Handle form submission
+    const donorStatusForm = document.getElementById('donorStatusForm');
+    donorStatusForm.addEventListener('submit', (e) => {
+        e.preventDefault(); // Prevent page reload on form submit
+
+        const donorStatus = document.getElementById('donorStatus').value;
+        const donorNotes = document.getElementById('donorNotes').value;
+        const userId = window.location.pathname.split('/')[2];
+
+        // Prepare data for submission
+        const formData = {
+            userId: userId,
+            decision: donorStatus,
+            notes: donorNotes
+        };
+
+        // Send the data to the backend
+        fetch(`/DonorAlerts/${userId}/saveTravelResult`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(formData)
+        })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Success:', data);
+                // Optionally close the panel or give feedback to the user
+                const offcanvasElement = document.querySelector("#donorPanel");
+                const offcanvas = new bootstrap.Offcanvas(offcanvasElement);
+                offcanvas.hide();
+            })
+            .catch((error) => {
+                console.error('Error:', error);
+            });
     });
 });
