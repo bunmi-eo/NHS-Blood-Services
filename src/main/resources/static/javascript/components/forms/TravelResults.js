@@ -63,44 +63,60 @@ document.addEventListener("DOMContentLoaded", () => {
         const donorNotes = document.getElementById('donorNotes').value;
         const userId = window.location.pathname.split('/')[2];
 
-        // Prepare data for submission
-        const formData = {
-            userId: userId,
-            decision: donorStatus,
-            notes: donorNotes
-        };
+        // Check if the user selected a valid option from the dropdown
+        if (donorStatus === "") {
+            // Display a warning message if no valid option is selected
+            const warningMessage = document.createElement('div');
+            warningMessage.className = 'alert alert-warning mt-3';
+            warningMessage.textContent = 'Please select a valid donor status before submitting.';
 
-        // Send the data to the backend
-        fetch(`/DonorAlerts/${userId}/saveTravelResult`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(formData)
-        })
-            .then(response => response.json())
-            .then(data => {
-                console.log('Success:', data);
-                // Optionally close the panel or give feedback to the user
-                const offcanvasElement = document.querySelector("#donorPanel");
-                const offcanvas = new bootstrap.Offcanvas(offcanvasElement);
-                offcanvas.hide();
+            // Append the warning message under the form
+            donorStatusForm.appendChild(warningMessage);
 
-                // Create success message and append it below the form
-                const successMessage = document.createElement('div');
-                successMessage.className = 'alert alert-success mt-3';
-                successMessage.textContent = 'Form Submitted';
+            // Auto-hide the warning message after 3 seconds
+            setTimeout(() => {
+                warningMessage.remove();
+            }, 3000);
+        } else {
+            // Prepare data for submission if valid selection is made
+            const formData = {
+                userId: userId,
+                decision: donorStatus,
+                notes: donorNotes
+            };
 
-                // Append the success message right under the form
-                donorStatusForm.appendChild(successMessage);
-
-                // Auto-hide the message after 3 seconds
-                setTimeout(() => {
-                    successMessage.remove();
-                }, 3000);
+            // Send the data to the backend
+            fetch(`/DonorAlerts/${userId}/saveTravelResult`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
             })
-            .catch((error) => {
-                console.error('Error:', error);
-            });
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Success:', data);
+                    // Optionally close the panel or give feedback to the user
+                    const offcanvasElement = document.querySelector("#donorPanel");
+                    const offcanvas = new bootstrap.Offcanvas(offcanvasElement);
+                    offcanvas.hide();
+
+                    // Create success message and append it below the form
+                    const successMessage = document.createElement('div');
+                    successMessage.className = 'alert alert-success mt-3';
+                    successMessage.textContent = 'Form Submitted';
+
+                    // Append the success message right under the form
+                    donorStatusForm.appendChild(successMessage);
+
+                    // Auto-hide the message after 3 seconds
+                    setTimeout(() => {
+                        successMessage.remove();
+                    }, 3000);
+                })
+                .catch((error) => {
+                    console.error('Error:', error);
+                });
+        }
     });
 });
