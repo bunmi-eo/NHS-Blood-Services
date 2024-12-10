@@ -22,6 +22,11 @@ WHERE region_id IN (1, 2);
 DELETE FROM country
 WHERE country_id IN (1, 2);
 
+/* Delete test travel results*/
+DELETE FROM travel_results
+WHERE travelresultsid IN (1);
+
+
 /* Delete test user*/
 DELETE FROM users
 WHERE user_id IN (1, 2);
