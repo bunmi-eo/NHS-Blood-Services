@@ -24,4 +24,4 @@ WHERE country_id IN (1, 2);
 
 /* Delete test user*/
 DELETE FROM users
-WHERE user_id IN (1);
+WHERE user_id IN (1, 2);

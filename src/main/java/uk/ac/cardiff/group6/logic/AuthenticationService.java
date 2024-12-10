@@ -43,11 +43,11 @@ public class AuthenticationService {
             return false;
         }
 
-        // Hash the password
-        String hashedPassword = hashPassword(body.getPassword(), user.getSalt());
+        // Create a new BCrypt password encoder, to check the password
+        BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
-        // Compare the passwords
-        return user.getPassword().equals(hashedPassword);
+        // Check the password
+        return encoder.matches(body.getPassword() + user.getSalt(), user.getPassword());
     }
 
     /**
