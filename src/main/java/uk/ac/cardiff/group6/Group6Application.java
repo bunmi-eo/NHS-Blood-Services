@@ -8,7 +8,13 @@ import org.springframework.context.annotation.ComponentScan;
  * Main class for the application.
  */
 @SpringBootApplication
-@ComponentScan(basePackages = {"uk.ac.cardiff.group6.logic", "uk.ac.cardiff.group6.repositories", "uk.ac.cardiff.group6.controllers", "uk.ac.cardiff.group6.models"})
+@ComponentScan(basePackages = {
+        "uk.ac.cardiff.group6.config",
+        "uk.ac.cardiff.group6.logic",
+        "uk.ac.cardiff.group6.repositories",
+        "uk.ac.cardiff.group6.controllers",
+        "uk.ac.cardiff.group6.models"
+})
 public class Group6Application {
 
     /**
