@@ -17,6 +17,12 @@ public class TravelResultsService {
         this.travelResultsRepository = travelResultsRepository;
     }
 
+    /**
+     * Method to save or update a TravelResult
+     *
+     * @param travelResult The travel result to save or update
+     * @return The saved or updated travel result
+     */
     // Method to save or update a TravelResult
     public TravelResultsTableModel saveTravelResult(TravelResultsTableModel travelResult) {
         Optional<TravelResultsTableModel> existingResult = travelResultsRepository.findByUserId(travelResult.getUser().getUserId());
@@ -33,6 +39,12 @@ public class TravelResultsService {
         }
     }
 
+    /**
+     * Method to get the current travel result for a user
+     *
+     * @param userId The user ID
+     * @return The current travel result
+     */
     public Optional<TravelResultsTableModel> getCurrentTravelResult(Integer userId) {
         return travelResultsRepository.findByUserId(userId);
     }

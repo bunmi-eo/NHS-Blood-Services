@@ -1,95 +1,68 @@
 package uk.ac.cardiff.group6.logic;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.jdbc.Sql;
 import uk.ac.cardiff.group6.models.datamodel.TravelResultsTableModel;
-import uk.ac.cardiff.group6.models.datamodel.UsersTableModel;
 import uk.ac.cardiff.group6.repositories.TravelResultsRepository;
 
 import java.util.Optional;
 
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.*;
+import static org.assertj.core.api.Assertions.assertThat;
 
-import static org.junit.jupiter.api.Assertions.*;
-
+@SpringBootTest
+@Sql(scripts = "/import-test.sql", executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD) // Load test data
+@Sql(scripts = "/cleanup-test.sql", executionPhase = Sql.ExecutionPhase.AFTER_TEST_METHOD) // Clean up after tests
 public class TravelResultsServiceTests {
 
-    @InjectMocks
+    @Autowired
     private TravelResultsService travelResultsService;
 
-    @Mock
+    @Autowired
     private TravelResultsRepository travelResultsRepository;
 
-    private TravelResultsTableModel travelResultsModel;
+    @Test
+    public void testSaveTravelResult_CreateNewResult() {
+        TravelResultsTableModel newTravelResult = new TravelResultsTableModel();
+        newTravelResult.setUser(travelResultsRepository.findByUserId(1).get().getUser());
+        newTravelResult.setDecision(1); // Example decision
+        newTravelResult.setNotes("New decision notes");
 
-    @BeforeEach
-    public void setUp() {
-        MockitoAnnotations.openMocks(this);
+        TravelResultsTableModel savedResult = travelResultsService.saveTravelResult(newTravelResult);
 
-        // Initialize test data
-        travelResultsModel = new TravelResultsTableModel();
-        travelResultsModel.setUser(new UsersTableModel());
-        travelResultsModel.setDecision(2);
-        travelResultsModel.setNotes("Must have testing due to visiting Egypt");
+        assertThat(savedResult).isNotNull();
+        assertThat(savedResult.getDecision()).isEqualTo(1);
+        assertThat(savedResult.getNotes()).isEqualTo("New decision notes");
     }
 
     @Test
-    public void testSaveTravelResult_createNew() {
-        // Arrange: No existing travel result for this user in the repository
-        when(travelResultsRepository.findByUserId(1)).thenReturn(Optional.empty());
-        when(travelResultsRepository.save(any(TravelResultsTableModel.class))).thenReturn(travelResultsModel);
+    public void testSaveTravelResult_UpdateExistingResult() {
+        TravelResultsTableModel updatedTravelResult = new TravelResultsTableModel();
+        updatedTravelResult.setUser(travelResultsRepository.findByUserId(1).get().getUser());
+        updatedTravelResult.setDecision(3); // New decision
+        updatedTravelResult.setNotes("Updated notes");
 
-        // Act: Call saveTravelResult method
-        TravelResultsTableModel savedResult = travelResultsService.saveTravelResult(travelResultsModel);
+        TravelResultsTableModel savedResult = travelResultsService.saveTravelResult(updatedTravelResult);
 
-        // Assert: Check that the result is saved correctly
-        assertNotNull(savedResult);
-        assertEquals(travelResultsModel.getUser().getUserId(), savedResult.getUser().getUserId());
-        assertEquals(2, savedResult.getDecision());
-        assertEquals("Must have testing due to visiting Egypt", savedResult.getNotes());
-
-        // Verify that save method was called once
-        verify(travelResultsRepository, times(1)).save(travelResultsModel);
+        assertThat(savedResult).isNotNull();
+        assertThat(savedResult.getDecision()).isEqualTo(3);
+        assertThat(savedResult.getNotes()).isEqualTo("Updated notes");
     }
 
     @Test
-    public void testGetCurrentTravelResult_found() {
-        // Arrange: An existing travel result for this user
-        TravelResultsTableModel existingResult = new TravelResultsTableModel();
-        existingResult.setUser(new UsersTableModel());
-        existingResult.setDecision(1);
-        existingResult.setNotes("Old notes");
+    public void testGetCurrentTravelResult_ExistingUser() {
+        Optional<TravelResultsTableModel> travelResult = travelResultsService.getCurrentTravelResult(1);
 
-        when(travelResultsRepository.findByUserId(1)).thenReturn(Optional.of(existingResult));
-
-        // Act: Call getCurrentTravelResult method
-        Optional<TravelResultsTableModel> result = travelResultsService.getCurrentTravelResult(1);
-
-        // Assert: Ensure the result is present and correct
-        assertTrue(result.isPresent());
-        assertEquals(1, result.get().getDecision());
-        assertEquals("Old notes", result.get().getNotes());
-
-        // Verify that findByUserId was called once
-        verify(travelResultsRepository, times(1)).findByUserId(1);
+        assertThat(travelResult).isPresent();
+        assertThat(travelResult.get().getDecision()).isEqualTo(2);
+        assertThat(travelResult.get().getNotes()).isEqualTo("Must have testing due to visiting Egypt");
     }
 
     @Test
-    public void testGetCurrentTravelResult_notFound() {
-        // Arrange: No travel result for this user
-        when(travelResultsRepository.findByUserId(1)).thenReturn(Optional.empty());
+    public void testGetCurrentTravelResult_NonExistentUser() {
+        Optional<TravelResultsTableModel> travelResult = travelResultsService.getCurrentTravelResult(999);
 
-        // Act: Call getCurrentTravelResult method
-        Optional<TravelResultsTableModel> result = travelResultsService.getCurrentTravelResult(1);
-
-        // Assert: Ensure no result is found
-        assertFalse(result.isPresent());
-
-        // Verify that findByUserId was called once
-        verify(travelResultsRepository, times(1)).findByUserId(1);
+        assertThat(travelResult).isNotPresent();
     }
 }

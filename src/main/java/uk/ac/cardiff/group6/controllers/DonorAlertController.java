@@ -20,11 +20,25 @@ public class DonorAlertController {
     private final DonorAlertService donorAlertService;
     private final TravelResultsService travelResultsService;
 
+    /**
+     * Constructor for the donor alert controller
+     *
+     * @param donorAlertService The donor alert service
+     * @param travelResultsService The travel results service
+     */
     public DonorAlertController(DonorAlertService donorAlertService, TravelResultsService travelResultsService) {
         this.donorAlertService = donorAlertService;
         this.travelResultsService = travelResultsService;
     }
 
+    /**
+     * Method to get the donor alerts for a user
+     *
+     * @param userId    The user ID
+     * @param sortOrder The sort order
+     * @param model     The model
+     * @return The donor alerts page
+     */
     @GetMapping("/{userId}")
     public String getDonorAlerts(@PathVariable Integer userId,
                                  @RequestParam(value = "sort", defaultValue = "asc") String sortOrder,
@@ -34,6 +48,13 @@ public class DonorAlertController {
         return "donor-alerts";
     }
 
+    /**
+     * Method to save a travel result for a user
+     *
+     * @param userId      The user ID
+     * @param travelResult The travel result to save
+     * @return The saved travel result
+     */
     @PostMapping("/{userId}/saveTravelResult")
     public ResponseEntity<TravelResultsTableModel> saveTravelResult(@PathVariable Integer userId,
                                                                     @RequestBody TravelResultsTableModel travelResult) {
@@ -50,6 +71,12 @@ public class DonorAlertController {
         // Return the saved result as a response
         return ResponseEntity.ok(savedResult);
     }
+    /**
+     * Method to get the current travel result for a user
+     *
+     * @param userId The user ID
+     * @return The current travel result
+     */
     @GetMapping("/{userId}/currentTravelResult")
     public ResponseEntity<TravelResultsTableModel> getCurrentTravelResult(@PathVariable Integer userId) {
         Optional<TravelResultsTableModel> travelResult = travelResultsService.getCurrentTravelResult(userId);

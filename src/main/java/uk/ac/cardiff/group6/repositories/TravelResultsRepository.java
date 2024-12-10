@@ -10,6 +10,12 @@ import java.util.Optional;
 @Repository
 public interface TravelResultsRepository extends JpaRepository<TravelResultsTableModel, Integer> {
 
+    /**
+     * Find a travel result by the user ID.
+     *
+     * @param userId The user ID.
+     * @return The travel result.
+     */
     @Query("SELECT t FROM TravelResultsTableModel t WHERE t.user.userId = :userId")
     Optional<TravelResultsTableModel> findByUserId(Integer userId);
 }
