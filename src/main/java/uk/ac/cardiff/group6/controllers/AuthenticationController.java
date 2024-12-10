@@ -10,7 +10,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import org.springframework.web.servlet.ModelAndView;
 import uk.ac.cardiff.group6.logic.AuthenticationService;
+import uk.ac.cardiff.group6.models.form.DiseaseForm;
 import uk.ac.cardiff.group6.models.form.LoginForm;
 
 @Controller
@@ -23,12 +25,21 @@ public class AuthenticationController {
     }
 
     @GetMapping("/login")
-    public String getDiseaseForm(){
-        return "Login";
+    public ModelAndView getLoginForm(HttpSession session){
+        // Check if the user is already logged in
+        if (session.getAttribute("email") != null) {
+            // Redirect to the dashboard
+            return new ModelAndView("redirect:/dashboard");
+        }
+
+        // Return the login page
+        ModelAndView modelAndView = new ModelAndView("loginForm");
+        modelAndView.addObject("loginForm", new LoginForm());
+        return modelAndView;
     }
 
     @PostMapping("/login")
-    public String postDiseaseForm(
+    public String postLoginForm(
             @Valid @ModelAttribute LoginForm body,
             BindingResult bindingResult,
             HttpSession session,
