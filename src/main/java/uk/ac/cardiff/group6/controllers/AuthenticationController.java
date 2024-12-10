@@ -45,12 +45,6 @@ public class AuthenticationController {
             HttpSession session,
             Model model
     ) {
-        // Check if the form has errors
-        if (bindingResult.hasErrors()) {
-            model.addAttribute("unauthorised", "Invalid email or password");
-            return "Login";
-        }
-
         // Authenticate the user
         if (authenticationService.authenticate(body)) {
             session.setAttribute("email", body.getEmail());
