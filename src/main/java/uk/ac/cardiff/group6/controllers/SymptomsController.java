@@ -29,8 +29,8 @@ public class SymptomsController {
 
     @GetMapping("/symptoms/form")
     public ModelAndView getSymptomsForm(){
-        ModelAndView modelAndView = new ModelAndView("symptomsForm");
-        modelAndView.addObject("symptomsForm", new SymptomsForm());
+        ModelAndView modelAndView = new ModelAndView("symptoms");
+        modelAndView.addObject("symptoms", new SymptomsForm());
         return modelAndView;
     }
 
@@ -40,7 +40,7 @@ public class SymptomsController {
         DiseasesTableModel diseasesEntity = this.getDiseasesTableModel(symptomsForm,new DiseasesTableModel());
         //DiseaseSymptomsTableModel diseasesEntity = new DiseaseSymptomsTableModel();
         //symptomsService.save(diseasesEntity);
-        return "redirect:/symptoms/form";
+        return "symptoms";
     }
 
     private DiseasesTableModel getDiseasesTableModel(SymptomsForm symptomsForm, DiseasesTableModel diseasesTableModel) {

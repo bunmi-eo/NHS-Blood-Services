@@ -16,33 +16,39 @@
     <h1>NHS Wales Blood Service</h1>
     <h2>Enter the new disease symptoms information</h2>
 
-    <form id="symptomsForm" action="{/symptoms/form}" method="post" object={symptomsForm}>
-
-        <input field="{diseaseSymptomsId}" value="0" type="hidden"/>
-
-        <div class="addSymptoms">
-            <label class="form-label" >Disease Name:</label>
-            <input class="form-control" field="{name}" placeholder="Disease Name" type="text"/>
-            <div class="error-warning"></div>
-
-
+    <form id="symptoms-form" class="needs-validation" novalidate>
+        <div class="mb-3">
+            <div class="addSymptoms position-relative">
+                <label for="disease-name" class="form-label">Disease Name</label>
+                <input
+                        type="text"
+                        class="form-control"
+                        id="disease-name"
+                        placeholder="Start typing to search for a disease"
+                        autocomplete="off"
+                        required
+                >
+                <div id="disease-dropdown" class="dropdown-menu position-absolute w-100"></div>
+                <div class="error-warning invalid-feedback"></div>
+            </div>
         </div>
 
-        <div class="addSymptoms">
-            <label class="form-label">Symptoms:</label>
-            <input class="form-control" field="*{symptoms}" placeholder="Disease Symptoms" type="text"/>
-            <div class="error-warning"></div>
+        <div class="mb-3">
+            <div class="addSymptoms">
+                <label for="symptoms" class="form-label">Symptoms</label>
+                <textarea
+                        class="form-control"
+                        id="symptoms"
+                        rows="4"
+                        placeholder="Enter symptoms for the selected disease"
+                        required
+                ></textarea>
+                <div class="error-warning invalid-feedback"></div>
+            </div>
         </div>
 
-
-        <div class="addSymptoms">
-
-            <button type="submit" class="btn btn-primary" onclick="SymptomsForm.formConfirmation()">Submit</button>
-        </div>
-
-
+        <button type="submit" class="btn btn-primary">Submit</button>
     </form>
-
 
 </div>
 
