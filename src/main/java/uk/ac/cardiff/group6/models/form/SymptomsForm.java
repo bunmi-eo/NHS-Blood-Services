@@ -11,9 +11,5 @@ import lombok.NoArgsConstructor;
 public class SymptomsForm {
     private Integer diseaseId;
     private Integer diseaseSymptomsId;
-    private String code;
-    @NotEmpty(message = "Disease Name is required")
-    private String name;
-    @NotEmpty(message = "Symptoms Description is required")
     private String symptoms;
 }

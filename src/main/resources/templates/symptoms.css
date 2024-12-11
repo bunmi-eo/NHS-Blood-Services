@@ -16,6 +16,13 @@
     padding: 0;
     box-sizing: border-box;
 }
+.dropdown-menu {
+    display: block;
+    position: absolute;
+    background-color: white;
+    border: 1px solid #ccc;
+    z-index: 1000;
+}
 
 body {
     font-family: 'Arial', sans-serif;

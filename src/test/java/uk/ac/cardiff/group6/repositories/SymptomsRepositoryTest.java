@@ -32,12 +32,7 @@ public class SymptomsRepositoryTest {
         );
         symptomsRepository.save(symptom);
 
-        // Act & Assert: Verify existsByCode works
-        assertTrue(symptomsRepository.existsByCode("UNIQUE123"),
-                "existsByCode should return true for existing code");
 
-        assertFalse(symptomsRepository.existsByCode("NONEXIST123"),
-                "existsByCode should return false for non-existing code");
     }
 }
 

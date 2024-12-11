@@ -1,72 +1,45 @@
 class DiseaseSymptoms {
-    /**
-     * Searches for diseases dynamically as user types
-     */
-    static async searchForDisease() {
-        const searchInput = document.getElementById('disease-name');
-        const searchQuery = searchInput.value.trim();
-        const dropdownContainer = document.getElementById('disease-dropdown');
+    static diseases = [
+        { diseaseId: 1, name: "HIV/AIDS" },
+        { diseaseId: 2, name: "Hepatitis B" },
+        { diseaseId: 3, name: "Hepatitis C" },
+        { diseaseId: 4, name: "Syphilis" },
+        { diseaseId: 5, name: "Malaria" },
+        { diseaseId: 6, name: "Leukemia" },
+        { diseaseId: 7, name: "Lymphoma" },
+        { diseaseId: 8, name: "Sickle Cell Disease" },
+        { diseaseId: 9, name: "Chagas Disease" },
+        { diseaseId: 10, name: "Tuberculosis" },
+    ];
 
-        // Clear previous errors
-        this.clearError(searchInput);
+    static populateDiseaseDropdown() {
+        const diseaseSelect = document.getElementById('disease-name');
 
-        if (searchQuery.length >= 2) {
-            try {
-                const response = await fetch(`/api/diseases/search/${encodeURIComponent(searchQuery)}`);
-
-                if (response.ok) {
-                    const diseases = await response.json();
-
-                    if (diseases.length > 0) {
-                        // Create dropdown
-                        dropdownContainer.innerHTML = diseases.map(disease =>
-                            `<div class="dropdown-item" data-disease-id="${disease.id}">
-                                ${disease.name}
-                            </div>`
-                        ).join('');
-
-                        // Add click event listeners to dropdown items
-                        dropdownContainer.querySelectorAll('.dropdown-item').forEach(item => {
-                            item.addEventListener('click', () => {
-                                searchInput.value = item.textContent.trim();
-                                searchInput.dataset.selectedDiseaseId = item.dataset.diseaseId;
-                                dropdownContainer.innerHTML = ''; // Clear dropdown
-                            });
-                        });
-                    } else {
-                        dropdownContainer.innerHTML = '<div class="dropdown-item">No diseases found</div>';
-                    }
-                } else {
-                    this.showError(searchInput, 'Error searching for diseases');
-                }
-            } catch (error) {
-                this.showError(searchInput, 'Unable to search diseases');
-            }
-        } else {
-            dropdownContainer.innerHTML = ''; // Clear dropdown if search is too short
-        }
+        // Add each disease to the dropdown
+        this.diseases.forEach(disease => {
+            const option = document.createElement('option');
+            option.value = disease.diseaseId;
+            option.textContent = disease.name;
+            diseaseSelect.appendChild(option);
+        });
     }
 
-    /**
-     * Validates the form before submission
-     * @returns {boolean} Whether the form is valid
-     */
     static validateForm() {
-        const diseaseInput = document.getElementById('disease-name');
+        const diseaseSelect = document.getElementById('disease-name');
         const symptomsInput = document.getElementById('symptoms');
         let isValid = true;
 
-        // Clear previous errors
-        this.clearError(diseaseInput);
+        this.clearError(diseaseSelect);
         this.clearError(symptomsInput);
 
-        // Validate disease name
-        if (!diseaseInput.value.trim() || !diseaseInput.dataset.selectedDiseaseId) {
-            this.showError(diseaseInput, 'Please select a valid disease');
+        const selectedDiseaseId = parseInt(diseaseSelect.value, 10);
+        const validDisease = this.diseases.some(disease => disease.diseaseId === selectedDiseaseId);
+
+        if (!validDisease) {
+            this.showError(diseaseSelect, 'Please select a valid disease related to blood donation restrictions');
             isValid = false;
         }
 
-        // Validate symptoms
         if (!symptomsInput.value.trim()) {
             this.showError(symptomsInput, 'Please enter symptoms');
             isValid = false;
@@ -75,13 +48,7 @@ class DiseaseSymptoms {
         return isValid;
     }
 
-    /**
-     * Shows error message for a specific input
-     * @param {HTMLElement} inputElement - The input element to show error for
-     * @param {string} message - The error message to display
-     */
     static showError(inputElement, message) {
-        // Find the error-warning div next to the input
         const errorContainer = inputElement.closest('.addSymptoms').querySelector('.error-warning');
 
         if (errorContainer) {
@@ -91,10 +58,6 @@ class DiseaseSymptoms {
         }
     }
 
-    /**
-     * Clears error for a specific input
-     * @param {HTMLElement} inputElement - The input element to clear error for
-     */
     static clearError(inputElement) {
         const errorContainer = inputElement.closest('.addSymptoms').querySelector('.error-warning');
 
@@ -105,53 +68,39 @@ class DiseaseSymptoms {
         }
     }
 
-    /**
-     * Handles form submission
-     * @param {Event} event - The submit event
-     */
     static handleSubmit(event) {
         event.preventDefault();
 
         if (this.validateForm()) {
-            // Show confirmation modal
             const confirmModal = new bootstrap.Modal(document.getElementById('confirmModal'));
             confirmModal.show();
 
-            // Add event listeners to modal buttons
-            const cancelButton = document.querySelector('#confirmModal .modal-footer button:first-child');
-            const confirmButton = document.querySelector('#confirmModal .modal-footer button:last-child');
+            const cancelButton = document.querySelector('#confirmModal .modal-footer .btn-secondary');
+            const confirmButton = document.querySelector('#confirmModal .modal-footer .btn-primary');
 
-            // Remove previous event listeners to prevent multiple bindings
             cancelButton.onclick = () => confirmModal.hide();
 
             confirmButton.onclick = async () => {
                 try {
-                    const diseaseInput = document.getElementById('disease-name');
+                    const diseaseSelect = document.getElementById('disease-name');
                     const symptomsInput = document.getElementById('symptoms');
 
                     const response = await fetch('/api/symptoms/submit', {
                         method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                        },
+                        headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
-                            diseaseId: diseaseInput.dataset.selectedDiseaseId,
-                            diseaseName: diseaseInput.value.trim(),
+                            diseaseId: parseInt(diseaseSelect.value), // Ensure integer
+                            diseaseName: diseaseSelect.options[diseaseSelect.selectedIndex].text,
                             symptoms: symptomsInput.value.trim()
                         })
                     });
 
                     if (response.ok) {
-                        // Reset form and close modal
-                        diseaseInput.value = '';
-                        delete diseaseInput.dataset.selectedDiseaseId;
+                        diseaseSelect.value = '';
                         symptomsInput.value = '';
                         confirmModal.hide();
-
-                        // Optional: Show success message
                         alert('Symptoms submitted successfully');
                     } else {
-                        // Handle submission error
                         const errorText = await response.text();
                         alert(`Submission failed: ${errorText}`);
                     }
@@ -162,21 +111,13 @@ class DiseaseSymptoms {
         }
     }
 
-    /**
-     * Initialize form event listeners
-     */
     static init() {
-        const diseaseInput = document.getElementById('disease-name');
         const symptomsForm = document.getElementById('symptoms-form');
 
-        // Add event listeners
-        diseaseInput.addEventListener('input', () => this.searchForDisease());
+        this.populateDiseaseDropdown(); // Populate the dropdown with diseases
+
         symptomsForm.addEventListener('submit', (event) => this.handleSubmit(event));
     }
 }
 
-// Initialize the form when the DOM is fully loaded
-document.addEventListener('DOMContentLoaded', () => {
-    DiseaseSymptoms.init();
-});
-
+document.addEventListener('DOMContentLoaded', () => DiseaseSymptoms.init());
