@@ -15,7 +15,7 @@ public class HeaderController {
     @Autowired
     private HeaderService headerService;
 
-    @GetMapping("/search")
+    @GetMapping("/other-search")
     public String search(@RequestParam(name = "query", required = false) String query, Model model) {
         if (query == null || query.trim().isEmpty()) {
             model.addAttribute("error", "Please enter a search term.");
