@@ -13,20 +13,17 @@ public class DashboardApiController {
     @Autowired
     private FormService formService;
 
+    // In DashboardApiController
     @GetMapping("/dashboard")
     public String getDashboard(Model model) {
         UsersTableModel firstUser = formService.getFirstUser();
-        if (firstUser == null) {
-            model.addAttribute("firstUser", new UsersTableModel()); // or handle appropriately
-        } else {
-            model.addAttribute("firstUser", firstUser);
-        }
+        model.addAttribute("firstUser", firstUser);
 
-        String lastFilledTravelHistory = formService.getLastTravelDateByUserId();
-        if (lastFilledTravelHistory == null) {
+        String lastTravelDate = formService.getLastTravelDateByUserId();
+        if (lastTravelDate == null) {
             model.addAttribute("lastFilledTravelHistory", "No travel history found");
         } else {
-            model.addAttribute("lastFilledTravelHistory", lastFilledTravelHistory);
+            model.addAttribute("lastFilledTravelHistory", lastTravelDate);
         }
 
         return "dashboardTh";

@@ -17,7 +17,7 @@
             transition: transform 0.3s; /* Smooth transition for hover effect */
         }
         .card:hover {
-            transform: scale(1.05); /* Grow slightly on hover */
+            transform: scale(1.02); /* Grow slightly on hover */
         }
         h1 {
             margin-bottom: 2rem; /* Add space below the heading */
@@ -31,7 +31,7 @@
 <body>
 <div class="container">
     <h1>User Dashboard</h1>
-    <a href="/travelHistory" class="card-link">
+    <a th:href="@{/search}" class="card-link">
         <div class="card">
             <img src="/images/travelHistory.png" class="card-img-top custom-img" alt="Latest Travel History">
             <div class="card-body">
