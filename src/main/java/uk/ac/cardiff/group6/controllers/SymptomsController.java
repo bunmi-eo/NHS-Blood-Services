@@ -60,44 +60,4 @@ public class SymptomsController {
     }
 
 
-
-
-
-
-//
-//    public SymptomsController(SymptomsRepository symptomsRepository, SymptomsService SymptomsService, SymptomsRepository symptomsRepository1, SymptomsService symptomsService) {
-//        this.symptomsRepository = symptomsRepository1;
-//        this.symptomsService = symptomsService;
-//
-//    }
-//
-//    @GetMapping("/symptoms/form")
-//    public ModelAndView getSymptomsForm(){
-//        ModelAndView modelAndView = new ModelAndView("symptoms");
-//        modelAndView.addObject("symptoms", new SymptomsForm());
-//        return modelAndView;
-//    }
-//
-//    @PostMapping("/symptoms/form")
-//    public String submitForm(@Valid @ModelAttribute SymptomsForm symptomsForm, BindingResult bindingResult){
-//
-//        DiseasesTableModel diseasesEntity = this.getDiseasesTableModel(symptomsForm,new DiseasesTableModel());
-//        //DiseaseSymptomsTableModel diseasesEntity = new DiseaseSymptomsTableModel();
-//        //symptomsService.save(diseasesEntity);
-//        return "symptoms";
-//    }
-//
-//    private DiseasesTableModel getDiseasesTableModel(SymptomsForm symptomsForm, DiseasesTableModel diseasesTableModel) {
-//    return new DiseasesTableModel();}
-//
-//    private DiseaseSymptomsTableModel getDiseaseSymptomsTableModel(
-//            SymptomsForm symptomsForm,
-//            DiseasesTableModel disease
-//    ) {
-//        return new DiseaseSymptomsTableModel(
-//                0,  // diseaseSymptomId
-//                disease,  // disease (foreign key reference)
-//                symptomsForm.getSymptoms()  // symptom
-//        );
-//    }
 }
