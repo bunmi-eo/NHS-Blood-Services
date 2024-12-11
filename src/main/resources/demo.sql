@@ -43,13 +43,48 @@ INSERT INTO country (country_name) VALUES ('Romania');
 INSERT INTO country (country_name) VALUES ('Moldova');
 INSERT INTO country (country_name) VALUES ('Ukraine');
 
+/* Insert regions for France */
+INSERT INTO regions (region_name, country_id) VALUES ('Alpes-Maritimes', 17);
+INSERT INTO regions (region_name, country_id) VALUES ('Bouches-du-Rhône', 17);
+INSERT INTO regions (region_name, country_id) VALUES ('Gard', 17);
+INSERT INTO regions (region_name, country_id) VALUES ('Haute-Garonne', 17);
+INSERT INTO regions (region_name, country_id) VALUES ('Hautes-Pyrénées', 17);
+INSERT INTO regions (region_name, country_id) VALUES ('Hérault', 17);
+INSERT INTO regions (region_name, country_id) VALUES ('Pyrénées-Orientales', 17);
+INSERT INTO regions (region_name, country_id) VALUES ('Var', 17);
+INSERT INTO regions (region_name, country_id) VALUES ('Vaucluse', 17);
+INSERT INTO regions (region_name, country_id) VALUES ('Charente', 17);
+INSERT INTO regions (region_name, country_id) VALUES ('Charente-Maritime', 17);
+INSERT INTO regions (region_name, country_id) VALUES ('Gironde', 17);
+
 /* Create diseases */
-INSERT INTO diseases (name) VALUES ('Malária');
+INSERT INTO diseases (name) VALUES ('Dengue Virus');
 INSERT INTO diseases (name) VALUES ('West Nile Virus');
 
-/* Create disease alerts */
+/* Create disease alerts for West Nile*/
 INSERT INTO disease_alerts (disease_id, country_id, region_id, alert_level, start_date, end_date)
-VALUES (2, 41, null, 4, '2023-01-01', null);
+VALUES (2, null, 1, 5, '2024-05-01', '2024-11-30'),
+       (2, null, 2, 5, '2024-05-01', '2024-11-30'),
+       (2, null, 10, 5, '2024-05-01', '2024-11-30'),
+       (2, null, 11, 5, '2024-05-01', '2024-11-30'),
+       (2, null, 12, 5, '2024-05-01', '2024-11-30'),
+       (2, null, 4, 5, '2024-05-01', '2024-11-30'),
+       (2, null, 5, 5, '2024-05-01', '2024-11-30'),
+       (2, null, 6, 5, '2024-05-01', '2024-11-30'),
+       (2, null, 7, 5, '2024-05-01', '2024-11-30'),
+       (2, null, 8, 5, '2024-05-01', '2024-11-30');
+
+/* Create disease alerts for Dengue */
+INSERT INTO disease_alerts (disease_id, country_id, region_id, alert_level, start_date, end_date)
+VALUES (1, null, 1, 5, '2014-05-01', null),
+       (1, null, 2, 5, '2014-05-01', null),
+       (1, null, 3, 5, '2014-05-01', null),
+       (1, null, 4, 5, '2014-05-01', null),
+       (1, null, 5, 5, '2014-05-01', null),
+       (1, null, 6, 5, '2014-05-01', null),
+       (1, null, 7, 5, '2014-05-01', null),
+       (1, null, 8, 5, '2014-05-01', null),
+       (1, null, 9, 5, '2014-05-01', null);
 
 /* Create Users */
 INSERT INTO users
