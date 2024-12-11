@@ -17,7 +17,7 @@ public class SymptomsRepositoryTest {
     public void testExistsByCode() {
         DiseasesTableModel diseasesTableModel =
                 new DiseasesTableModel(
-                        1,
+                        3,
                         "code",
                         "Name",
                         "Symptoms",
