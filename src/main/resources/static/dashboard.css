@@ -1,0 +1,31 @@
+/* src/main/resources/static/dashboard.css */
+body {
+    background-color: #ffcccc; /* Light pale red color */
+    font-family: Arial, sans-serif; /* Set font to Arial */
+}
+.custom-img {
+    width: 100px; /* Set the desired width */
+    height: auto; /* Maintain aspect ratio */
+}
+.container {
+    max-width: 80%; /* Set the container width to 80% */
+    margin: 2rem auto; /* Center the container */
+}
+.card {
+    margin-bottom: 2rem; /* Add space between cards */
+    transition: transform 0.3s; /* Smooth transition for hover effect */
+    border: 1px solid #ccc; /* Add a border around the card */
+    padding: 1rem; /* Add padding inside the card */
+    border-radius: 5px; /* Optional: Add rounded corners */
+    background-color: #ffffff; /* Set background color to white */
+}
+.card:hover {
+    transform: scale(1.02); /* Grow slightly on hover */
+}
+h1 {
+    margin-bottom: 2rem; /* Add space below the heading */
+}
+.card-link {
+    text-decoration: none; /* Remove underline from links */
+    color: inherit; /* Inherit text color */
+}
