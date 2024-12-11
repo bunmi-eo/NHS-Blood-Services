@@ -14,6 +14,10 @@
     <script src="/javascript/pages/StaffTravelQuestionnaire.js"></script>
     <meta charset="UTF-8">
     <title>Staff Travel Questionnaire</title>
+
+    <!-- header -->
+    <link th:href="@{/style.css}" rel="stylesheet"/>
+    <div th:replace="~{fragments/header :: header}"/>
 </head>
 <body onload="StaffTravelQuestionnaire.load()">
 <div class="container-fluid p-3">
@@ -48,5 +52,10 @@
         <button id="questionnaire-submit" class="btn btn-primary" onclick="StaffTravelQuestionnaire.submitForm()">Submit Questionnaire</button>
     </div>
 </div>
+
+<!-- footer -->
+<div th:replace="~{fragments/footer :: footer-links}"></div>
+<div th:replace="~{fragments/footer :: bootstrap-js}"></div>
+
 </body>
 </html>
