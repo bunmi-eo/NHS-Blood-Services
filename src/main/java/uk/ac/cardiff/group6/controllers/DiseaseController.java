@@ -53,7 +53,7 @@ public class DiseaseController {
     }
 
     // Convert the DiseaseForm to DiseasesTableModel
-    private  DiseasesTableModel getDiseasesTableModel(DiseaseForm diseaseForm) {
+    private DiseasesTableModel getDiseasesTableModel(DiseaseForm diseaseForm) {
         DiseasesTableModel diseaseEntity = new DiseasesTableModel();
         diseaseEntity.setDiseaseId(diseaseForm.getDiseaseId());
         diseaseEntity.setName(diseaseForm.getName());
