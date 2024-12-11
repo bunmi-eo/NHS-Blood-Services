@@ -15,6 +15,10 @@
 
     <!--JavaScript-->
     <script src="/static/javascript/pages/home.js"></script>
+
+    <!-- header -->
+    <link th:href="@{/style.css}" rel="stylesheet"/>
+    <div th:replace="~{fragments/header :: header}"/>
 </head>
 <body>
 <!--<div th:method= "${home}">-->
@@ -121,6 +125,10 @@
         </div>
     </div>
 </div>
+
+<!-- footer -->
+<div th:replace="~{fragments/footer :: footer-links}"></div>
+<div th:replace="~{fragments/footer :: bootstrap-js}"></div>
 
 </body>
 </html>
