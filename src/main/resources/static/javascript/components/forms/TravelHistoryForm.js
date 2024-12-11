@@ -26,6 +26,9 @@ class TravelHistoryForm {
         else {
             document.getElementById("errors").innerHTML = ErrorFactory.renderBanner(response.status, response.statusText);
         }
+
+        // Load regions check boxes
+        TravelHistoryRegionForm.itemChange(elementId, true).then();
     }
 
     /**
@@ -45,6 +48,7 @@ class TravelHistoryForm {
         }
         // If there is only one country, then render a text input
         else if (data.length === 1) {
+            // Render the text input
             return `
                 <div id="${elementId}-dropdown-container">
                     <label for="${elementId}-dropdown-placeholder" class="form-label">Chosen Country</label>
@@ -58,7 +62,7 @@ class TravelHistoryForm {
         return `
             <div id="${elementId}-dropdown-container">
                 <label for="${elementId}-dropdown" class="form-label">Please Choose A Country</label>
-                <select class="form-select" multiple id="${elementId}-dropdown" name="${elementId}-dropdown">
+                <select class="form-select" multiple id="${elementId}-dropdown" name="${elementId}-dropdown" onchange="TravelHistoryRegionForm.itemChange('${elementId}', true)">
                     ${data.map((country) => {
                         return `
                             <option value="${country['countryId']}">${country['countryName']}</option>
@@ -107,12 +111,13 @@ class TravelHistoryForm {
             <div id="${elementId}"><div class="container-md rounded p-4 bg-light">
                 <div id="${elementId}-error"></div>
                 <label for="${elementId}-search" class="form-label">Search For A Country</label>
-                <input id="${elementId}-search" type="text" class="form-control" placeholder="Start typing a country name..." onchange="TravelHistoryForm.searchForCountry('${elementId}')"><br>
+                <input id="${elementId}-search" type="text" class="form-control" placeholder="Start typing a country name..." oninput="TravelHistoryForm.searchForCountry('${elementId}')"><br>
                 ${TravelHistoryForm.renderDropDown(elementId)}<br>
                 <label for="${elementId}-startDate" class="form-label">Arrival Date</label>
-                <input id="${elementId}-startDate" class="form-control" type="date" /><br>
+                <input id="${elementId}-startDate" class="form-control" onchange="TravelHistoryRegionForm.itemChange('${elementId}')" type="date" /><br>
                 <label for="${elementId}-endDate" class="form-label">Departure Date</label>
-                <input id="${elementId}-endDate" class="form-control" type="date" /><br>
+                <input id="${elementId}-endDate" class="form-control" onchange="TravelHistoryRegionForm.itemChange('${elementId}')" type="date" /><br>
+                <div id="${elementId}-regions"></div>
                 <button class="btn btn-danger" onclick="travelHistoryForm.deleteForm('${elementId}')">Remove Entry</button>
             </div><br></div>
             ${addButton}
@@ -143,6 +148,19 @@ class TravelHistoryForm {
                 startDate: document.getElementById(elementId+"-startDate").value,
                 endDate: document.getElementById(elementId+"-endDate").value
             });
+
+            // Get the ticked regions
+            const regions = TravelHistoryRegionForm.compileData(elementId);
+
+            // Add the regions to the data array
+            for (const region of regions) {
+                data.push({
+                    countryId: null,
+                    regionId: Number(region),
+                    startDate: document.getElementById(elementId+"-startDate").value,
+                    endDate: document.getElementById(elementId+"-endDate").value
+                });
+            }
 
             // Clear the form's error data
             document.getElementById(elementId+"-error").innerHTML = "";
