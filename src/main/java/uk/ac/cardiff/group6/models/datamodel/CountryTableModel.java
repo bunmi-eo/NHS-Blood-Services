@@ -6,6 +6,9 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/**
+ * Country data model.
+ */
 @Entity
 @Data
 @NoArgsConstructor

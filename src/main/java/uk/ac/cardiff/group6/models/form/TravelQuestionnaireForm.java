@@ -6,12 +6,18 @@ import lombok.NoArgsConstructor;
 
 import java.util.List;
 
+/**
+ * Form model for the travel questionnaire.
+ */
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 public class TravelQuestionnaireForm {
     private List<TravelArea> data;
 
+    /**
+     * Travel area form model.
+     */
     @Data
     @AllArgsConstructor
     @NoArgsConstructor

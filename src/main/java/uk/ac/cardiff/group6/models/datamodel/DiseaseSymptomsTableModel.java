@@ -5,6 +5,9 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/**
+ * Disease symptoms data model.
+ */
 @Entity
 @Data
 @NoArgsConstructor
