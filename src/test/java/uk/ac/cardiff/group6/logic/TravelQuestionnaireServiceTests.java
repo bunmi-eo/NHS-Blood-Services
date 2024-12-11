@@ -27,8 +27,10 @@ public class TravelQuestionnaireServiceTests {
     @Autowired
     private TravelHistoryRepository travelHistoryRepository;
 
+    // TODO: Write test for insert region travel data
+
     @Test
-    void insertTravelDataTest() {
+    void insertCountryTravelDataTest() {
         // Get the country IDs for the countries "Testing" and "Test"
         var countryTesting = countryRepository.searchCountryByName("test");
 
@@ -49,7 +51,7 @@ public class TravelQuestionnaireServiceTests {
                                     java.sql.Date.valueOf("2023-11-18")
                             )
                     })
-            ));
+            ), null);
         });
 
         // Check that the travel data was inserted correctly by checking the country IDs
@@ -77,7 +79,7 @@ public class TravelQuestionnaireServiceTests {
                                     java.sql.Date.valueOf("2024-11-22")
                             )
                     })
-            ));
+            ), null);
         });
 
         // Check that the duplicate travel data was not inserted

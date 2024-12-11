@@ -8,11 +8,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Search Page</title>
+
+    <!-- header -->
+    <link th:href="@{/style.css}" rel="stylesheet"/>
+    <div th:replace="~{fragments/header :: header}"/>
 </head>
 <body>
     <div class="container-xl">
         <input class="form-control" type="text" id="search-bar" oninput="SearchPage.findUsers()" placeholder="Search...">
         <ul id="search-results" class="list-group"></ul>
     </div>
+
+    <!-- footer -->
+    <div th:replace="~{fragments/footer :: footer-links}"></div>
+    <div th:replace="~{fragments/footer :: bootstrap-js}"></div>
 </body>
 </html>

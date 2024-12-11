@@ -1,40 +1,75 @@
 package uk.ac.cardiff.group6.logic;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.jdbc.Sql;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
 import uk.ac.cardiff.group6.models.datamodel.DiseasesTableModel;
 import uk.ac.cardiff.group6.repositories.DiseaseRepository;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.*;
+import static org.junit.jupiter.api.Assertions.*;
 
-@SpringBootTest
-@Sql(scripts = "/import-test.sql", executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD) // Load test data
-@Sql(scripts = "/cleanup-test.sql", executionPhase = Sql.ExecutionPhase.AFTER_TEST_METHOD) // Clean up after tests
 public class DiseaseServiceTests {
-    @Autowired
+
+    @InjectMocks
     private DiseaseService diseaseService;
 
-    @Autowired
+    @Mock
     private DiseaseRepository diseaseRepository;
 
-    @Test
-    public void insertNewDiseaseTest() {
-        // Insert a new disease
-        DiseasesTableModel newDisease = new DiseasesTableModel(
-                0,
-                "TEST123",
-                "Test Disease",
-                "Test Description",
-                new java.sql.Date(System.currentTimeMillis()));
-
-        // Save the disease using the service
-        diseaseService.save(newDisease);
-
-        // Verify that the disease was saved in the repository
-        boolean exists = diseaseRepository.existsByName("Test Disease");
-        assertTrue(exists, "The new disease should exist in the database");
+    @BeforeEach
+    void setup() {
+        MockitoAnnotations.openMocks(this);
     }
 
+    // Test the save() method to ensure it calls the repository's save() method with the correct argument
+    @Test
+    public void testSave() {
+        DiseasesTableModel disease = new DiseasesTableModel();
+        disease.setName("Test Disease");
+        diseaseService.save(disease);
+        verify(diseaseRepository, times(1)).save(disease);
+    }
+
+     // Test the existsByName() method when the repository returns true
+    @Test
+    public void testExistsByNameReturnsTrue() {
+        String testName = "Test Disease";
+        when(diseaseRepository.existsByName(testName)).thenReturn(true);
+        boolean result = diseaseService.existsByName(testName);
+        assertTrue(result);
+        verify(diseaseRepository, times(1)).existsByName(testName);
+    }
+
+    // Test the existsByName() method when the repository returns false
+    @Test
+    public void testExistsByNameReturnsFalse() {
+        String testName = "Nonexistent Disease";
+        when(diseaseRepository.existsByName(testName)).thenReturn(false);
+        boolean result = diseaseService.existsByName(testName);
+        assertFalse(result);
+        verify(diseaseRepository, times(1)).existsByName(testName);
+    }
+
+    // Test the existsByCode() method when the repository returns true
+    @Test
+    public void testExistsByCodeReturnsTrue() {
+        String testCode = "SNOMED123";
+        when(diseaseRepository.existsByCode(testCode)).thenReturn(true);
+        boolean result = diseaseService.existsByCode(testCode);
+        assertTrue(result);
+        verify(diseaseRepository, times(1)).existsByCode(testCode);
+    }
+
+    // Test the existsByCode() method when the repository returns false
+    @Test
+    public void testExistsByCodeReturnsFalse() {
+        String testCode = "UNKNOWN_CODE";
+        when(diseaseRepository.existsByCode(testCode)).thenReturn(false);
+        boolean result = diseaseService.existsByCode(testCode);
+        assertFalse(result);
+        verify(diseaseRepository, times(1)).existsByCode(testCode);
+    }
 }

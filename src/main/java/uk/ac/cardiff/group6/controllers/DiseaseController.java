@@ -37,6 +37,7 @@ public class DiseaseController {
         // Check for duplicate disease name or SNOMED CT ID
         if (diseaseService.existsByName(diseaseForm.getName())) {
             bindingResult.rejectValue("name", "error.name", "A disease with this name already exists.");
+            return "diseaseForm";
         }
 
         if (diseaseForm.getCode() != null && !diseaseForm.getCode().isEmpty() &&
@@ -45,13 +46,14 @@ public class DiseaseController {
             return "diseaseForm";
         }
 
+
         DiseasesTableModel diseaseEntity = this.getDiseasesTableModel(diseaseForm);
         diseaseService.save(diseaseEntity);
         return "redirect:/disease/form";
     }
 
     // Convert the DiseaseForm to DiseasesTableModel
-    private  DiseasesTableModel getDiseasesTableModel(DiseaseForm diseaseForm) {
+    private DiseasesTableModel getDiseasesTableModel(DiseaseForm diseaseForm) {
         DiseasesTableModel diseaseEntity = new DiseasesTableModel();
         diseaseEntity.setDiseaseId(diseaseForm.getDiseaseId());
         diseaseEntity.setName(diseaseForm.getName());
