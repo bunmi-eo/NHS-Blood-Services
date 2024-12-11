@@ -37,6 +37,7 @@ public class DiseaseController {
         // Check for duplicate disease name or SNOMED CT ID
         if (diseaseService.existsByName(diseaseForm.getName())) {
             bindingResult.rejectValue("name", "error.name", "A disease with this name already exists.");
+            return "diseaseForm";
         }
 
         if (diseaseForm.getCode() != null && !diseaseForm.getCode().isEmpty() &&
@@ -44,6 +45,7 @@ public class DiseaseController {
             bindingResult.rejectValue("code", "error.code", "A disease with this SNOMED CT ID already exists.");
             return "diseaseForm";
         }
+
 
         DiseasesTableModel diseaseEntity = this.getDiseasesTableModel(diseaseForm);
         diseaseService.save(diseaseEntity);
