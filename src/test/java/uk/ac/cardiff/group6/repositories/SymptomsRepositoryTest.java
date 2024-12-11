@@ -18,7 +18,7 @@ public class SymptomsRepositoryTest {
         DiseasesTableModel diseasesTableModel =
                 new DiseasesTableModel(
                         1,
-                        1L,
+                        "code",
                         "Name",
                         "Symptoms",
                         null);
