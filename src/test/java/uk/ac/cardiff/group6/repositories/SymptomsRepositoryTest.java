@@ -32,7 +32,10 @@
 //        );
 //        symptomsRepository.save(symptom);
 //
-//
+//@SpringBootTest PUT THIS AT THE TOP LATER
+//@Sql(scripts = "/import-test.sql", executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD)
+//@Sql(scripts = "/cleanup-test.sql", executionPhase = Sql.ExecutionPhase.AFTER_TEST_METHOD)
 //    }
 //}
 //
+
