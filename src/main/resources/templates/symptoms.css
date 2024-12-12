@@ -1,0 +1,55 @@
+/* Root Variables */
+:root {
+    --primary-blue: #e6f3ff;       /* Light blue background */
+    --secondary-blue: #b3d9ff;     /* Lighter blue for boxes and buttons */
+    --hover-blue: #80bfff;         /* Hover blue */
+    --dark-blue: #0066cc;          /* Dark blue for headers and accents */
+    --text-color: #333;            /* Dark text color for readability */
+    --border-color: #cce6ff;       /* Light blue border color */
+    --white: #ffffff;              /* White for text on dark background */
+    --error-color: #dc3545;        /* Error message color */
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--primary-blue);  /* Blue background */
+    line-height: 1.6;
+    color: var(--text-color);
+    padding: 2rem 0;
+}
+
+/* Heading Styles */
+h1 {
+    font-size: 2rem;
+    color: var(--dark-blue);        /* Dark blue for headings */
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+    color: var(--dark-blue);        /* Dark blue for subheadings */
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+/* Container Styles for Form */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: var(--white); /* White background for form */
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Box shadow for*/
+
+}
