@@ -143,6 +143,10 @@ class TravelHistoryRegionForm {
     static compileData(elementId) {
         let data = [];
 
+        if (document.getElementById(`${elementId}-regions-data`) == null) {
+            return data;
+        }
+
         // Get all the region form check boxes
         const regions = document.getElementById(`${elementId}-regions-data`).children;
 
