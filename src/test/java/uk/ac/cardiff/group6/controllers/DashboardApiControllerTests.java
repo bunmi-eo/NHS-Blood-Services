@@ -43,5 +43,4 @@ public class DashboardApiControllerTests {
         assertThat(applicationContext.containsBean("dashboardApiController")).isTrue();
     }
 
-    // Add more tests as needed to cover other endpoints and scenarios
 }
